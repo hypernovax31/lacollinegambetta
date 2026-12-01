@@ -68,3 +68,18 @@ for(const [query,options]of [['?fete=0',{}],['?fetes=0',{}],['?noel=0',{}],['?fe
 assert(/@media print/.test(read('assets/css/christmas.css')));
 assert(/prefers-reduced-motion/.test(read('assets/css/christmas.css')));
 console.log('✓ Aperçus, désactivation, limites Noël, économie de données, canvas indisponible : OK.');
+
+// Le logo ne doit pas contenir de neige figée devant son lettrage.
+{
+  const logo=new JSDOM(read('assets/cover/medaillon-logo-noel-full.svg'),{contentType:'image/svg+xml'});
+  const doc=logo.window.document;
+  assert.equal(doc.querySelectorAll('g[transform] > path[fill="#ffffff"]').length,0,'Pas de points blancs fixes sur les lettres');
+  assert(doc.querySelector('#or') && doc.querySelector('#feuillage'),'Lettrage doré et feuillage conservés');
+  assert.equal(doc.querySelectorAll('path[stroke="#ffffff"]').length,2,'Ornements blancs sous l’arbre conservés');
+  logo.window.close();
+  const t=setup('index.html','?fete=noel');
+  const F=t.w.FeteMedaillon;
+  assert(F.href(F.choisir('?fete=noel')).endsWith('?v=20261104-noel-sans-points'),'Nouvelle version du logo, sans ancien cache');
+  t.dom.window.close();
+  console.log('✓ Logo Noël : points figés retirés, autres ornements et rafraîchissement du cache préservés.');
+}

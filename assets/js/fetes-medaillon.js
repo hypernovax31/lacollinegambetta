@@ -6,7 +6,7 @@
  *  médaillon pour éviter tout flash.
  *
  *  Utilisation :
- *    <script src="assets/js/fetes-medaillon.js?v=20261011"></script>
+ *    <script src="assets/js/fetes-medaillon.js?v=20261104-noel-sans-points"></script>
  *    <script>FeteMedaillon.applique();</script>
  *    ou, pour un autre médaillon :
  *    <script>FeteMedaillon.applique({ element:'medaillon-404' });</script>
@@ -109,7 +109,7 @@
       fenetre:function (a) { return [midi(a, 12, 1), midi(a, 12, 25)]; } }
   ];
 
-  var VERSION = '20261011';
+  var VERSION = '20261104-noel-sans-points';
 
   /* ---------- date du jour à Paris ---------- */
   function aujourdhuiParis() {
