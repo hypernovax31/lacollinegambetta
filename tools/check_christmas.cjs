@@ -1,0 +1,70 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { JSDOM } = require('jsdom');
+const ROOT = path.resolve(__dirname, '..');
+const read = f => fs.readFileSync(path.join(ROOT,f),'utf8');
+const pages = ['index.html','reservation.html','mentions-legales.html','confidentialite.html','404.html'];
+function setup(file,query='',options={}) {
+  const dom = new JSDOM(read(file),{url:'https://lacollinegambetta.com/'+file+query,runScripts:'outside-only',pretendToBeVisual:true});
+  const w=dom.window,frames=new Map(),timeouts=new Map(),motionListeners=[];let id=0,seasonCheck,draws=0;
+  const motion={matches:!!options.reduced,addEventListener:(name,fn)=>motionListeners.push(fn)};
+  w.matchMedia=()=>motion;
+  w.innerWidth=390;w.innerHeight=844;w.devicePixelRatio=3;
+  Object.defineProperty(w.navigator,'connection',{value:{saveData:!!options.eco,addEventListener(){}}});
+  if(options.printView)w.document.documentElement.classList.add('carte-doc');
+  w.requestAnimationFrame=fn=>{frames.set(++id,fn);return id;};
+  w.cancelAnimationFrame=id=>frames.delete(id);
+  w.setTimeout=(fn,delay)=>{timeouts.set(++id,{fn,delay});return id;};w.clearTimeout=id=>timeouts.delete(id);
+  w.setInterval=fn=>{seasonCheck=fn;return 1;};
+  const ctx = new Proxy({}, {get:(_,k)=>k==='fill'?()=>draws++:()=>{}});
+  w.HTMLCanvasElement.prototype.getContext=()=> options.noContext?null:ctx;
+  w.eval(read('assets/js/fetes-medaillon.js'));
+  let date = new w.Date(options.date || '2026-12-15T12:00:00Z');
+  w.FeteMedaillon.aujourdhui=()=>date;
+  w.eval(read('assets/js/christmas.js'));
+  return {dom,w,frames,timeouts,motion,motionListeners,draws:()=>draws,
+    frame:()=>{for(const [id,fn]of [...frames]){frames.delete(id);fn(w.performance.now()+17);}},
+    season:iso=>{date=new w.Date(iso);seasonCheck();},
+    hidden:value=>{Object.defineProperty(w.document,'hidden',{configurable:true,value});w.document.dispatchEvent(new w.Event('visibilitychange'));}};
+}
+for(const file of pages) {
+  assert.equal((read(file).match(/src="assets\/js\/christmas\.js\?/g)||[]).length,1);
+  assert(read(file).includes('href="assets/css/christmas.css?'));
+  const t=setup(file),{w}=t;
+  assert(w.__xmas.active);
+  assert.equal(w.document.querySelectorAll('#xmas-snow').length,1);
+  assert.equal(w.document.querySelector('#xmas-snow').getAttribute('aria-hidden'),'true');
+  assert(w.__xmas.flakeCount()>=28);
+  assert.equal(t.frames.size,1);t.frame();assert(t.draws()>0);
+  w.__xmas.resume();w.__xmas.resume();assert.equal(t.frames.size,1,'Pas de boucle doublée');
+  t.hidden(true);assert.equal(t.frames.size,0);t.hidden(false);assert.equal(t.frames.size,1);
+  w.dispatchEvent(new w.Event('pagehide'));assert.equal(t.frames.size,0);
+  w.dispatchEvent(new w.Event('pageshow'));assert.equal(t.frames.size,1);
+  w.innerWidth=1440;w.innerHeight=900;w.dispatchEvent(new w.Event('resize'));
+  for(const [id,timer]of [...t.timeouts])if(timer.delay===180){t.timeouts.delete(id);timer.fn();}
+  assert.equal(w.document.querySelector('#xmas-snow').style.width,'1440px');
+  w.dispatchEvent(new w.Event('beforeprint'));assert.equal(w.document.querySelector('#xmas-snow'),null);assert.equal(t.frames.size,0);
+  w.dispatchEvent(new w.Event('afterprint'));assert.equal(w.document.querySelectorAll('#xmas-snow').length,1);
+  t.motion.matches=true;t.motionListeners.forEach(fn=>fn());assert.equal(t.frames.size,0);assert.equal(w.document.querySelector('#xmas-snow'),null);
+  t.motion.matches=false;t.motionListeners.forEach(fn=>fn());assert.equal(t.frames.size,1);
+  w.__xmas.fly({dir:'rtl',duration:1000});t.frame();assert(w.document.querySelector('#xmas-sleigh').classList.contains('flip'));
+  t.season('2026-11-15T12:00:00Z');assert.equal(w.__xmas.active,false);assert.equal(t.frames.size,0);
+  t.season('2026-12-15T12:00:00Z');assert(w.__xmas.active);assert.equal(w.document.querySelectorAll('#xmas-snow').length,1);
+  t.dom.window.close();console.log('✓ Neige et traîneau :',file,'(mobile/bureau, pause, retour, impression, mouvement réduit, calendrier)');
+}
+for(const query of ['?noel=1','?fete=noel','?fete=christmas','?xmas=1']) {
+  const t=setup('reservation.html',query,{date:'2026-10-12T12:00:00Z'});assert(t.w.__xmas.active,query);t.dom.window.close();
+}
+for(const [query,options]of [['?fete=0',{}],['?fetes=0',{}],['?noel=0',{}],['?fete=halloween',{}],['',{date:'2026-11-30T12:00:00Z'}],['',{date:'2026-12-26T12:00:00Z'}],['',{reduced:true}],['',{printView:true}]]) {
+  const t=setup('index.html',query,options);assert.equal(t.w.__xmas.active,false,query+JSON.stringify(options));assert.equal(t.frames.size,0);assert.equal(t.w.document.querySelector('#xmas-snow'),null);t.dom.window.close();
+}
+{
+  const t=setup('index.html','',{eco:true});assert.equal(t.w.__xmas.flakeCount(),18);assert.equal(t.w.document.querySelector('canvas#xmas-snow').width,468);t.dom.window.close();
+}
+{
+  const t=setup('index.html','',{noContext:true});assert.equal(t.frames.size,0);assert.equal(t.w.document.querySelector('#xmas-snow'),null);t.dom.window.close();
+}
+assert(/@media print/.test(read('assets/css/christmas.css')));
+assert(/prefers-reduced-motion/.test(read('assets/css/christmas.css')));
+console.log('✓ Aperçus, désactivation, limites Noël, économie de données, canvas indisponible : OK.');

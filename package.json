@@ -22,7 +22,9 @@
     "test:i18n:coverage": "node tools/check_i18n_coverage.cjs",
     "test:halloween": "node tools/check_halloween.cjs",
     "test:i18n:menu": "node tools/check_menu_translations.cjs",
-    "test:i18n:titles": "node tools/check_title_translations.cjs"
+    "test:i18n:titles": "node tools/check_title_translations.cjs",
+    "test:christmas": "node tools/check_christmas.cjs",
+    "test:christmas:browser": "node tools/check_christmas_browser.cjs"
   },
   "devDependencies": {
     "@fontsource/cinzel": "^5.3.0",

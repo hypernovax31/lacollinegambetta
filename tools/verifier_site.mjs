@@ -64,14 +64,16 @@ index.includes('.medallion-frame.is-load-reflection::after') &&
   index.includes("frame.classList.remove('is-load-reflection')")
   ? ok('médaillon : reflet après chargement complet, retrait avant le survol suivant')
   : ko('médaillon : reflet de chargement, fin d’animation ou mouvement réduit absent');
-const noelCanvas = d.getElementById('xmas-snow');
-noelCanvas?.parentElement === d.body &&
-  index.includes("timeZone:'Europe/Paris'") &&
-  index.includes("window.addEventListener('pageshow', seasonalReturn)") &&
-  index.includes('30 * 60 * 1000') &&
-  index.includes("query === '1' || isDecemberInParis()")
-  ? ok('Noël : activation en décembre (heure de Paris), persistance sur les deux vues et reprise après retour')
-  : ko('Noël : activation saisonnière ou reprise après navigation incomplète');
+const noelScript = lire('assets/js/christmas.js');
+const noelCss = lire('assets/css/christmas.css');
+postcss.parse(noelCss);
+d.querySelector('script[src^="assets/js/christmas.js"]') &&
+  d.querySelector('link[href^="assets/css/christmas.css"]') &&
+  noelScript.includes("F.choisir(location.search, F.aujourdhui())") &&
+  noelScript.includes("window.addEventListener('pageshow'") &&
+  noelScript.includes('30*60*1000') && !noelScript.includes('location.reload')
+  ? ok('Noël : décor partagé, calendrier commun, reprise sans rechargement')
+  : ko('Noël : chargement partagé, activation ou reprise incomplète');
 const sansDim = [...d.querySelectorAll('img')].filter((i) => !i.getAttribute('width'));
 sansDim.length === 0 ? ok('toutes les images ont width/height')
                      : ko(`${sansDim.length} image(s) sans dimensions`);
