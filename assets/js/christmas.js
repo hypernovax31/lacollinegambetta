@@ -46,19 +46,23 @@
     var hidden = document.hidden;
     var sleighTimer = 0;
     var rafId = 0, lastTime = 0;
-    var flakes = [], W = 0, H = 0, dpr = 1;
+    var flakes = [], W = 0, H = 0, dpr = 1, flakeSerial = 0;
     var sleighState = null;
 
     function rand(min,max){ return min + Math.random()*(max-min); }
     function flakeLimit(){ return lowPower ? 18 : Math.max(28, Math.min(55, Math.round(W*H/18000))); }
     function newFlake(anywhere){
-      var r = rand(0.9, 3.2);
+      // Un tiers de flocons étoilés, deux tiers de points : mélange garanti,
+      // y compris sur mobile et en économie de données.
+      var star = flakeSerial++ % 3 === 0;
+      var r = star ? rand(4.5, 9) : rand(1.1, 3.2);
       return {
         x: Math.random()*W,
         y: anywhere ? Math.random()*H : rand(-20,-2),
         r: r,
+        star: star,
         o: rand(0.45, 0.92),
-        v: rand(20, 48) * (0.6 + r/3.2),
+        v: rand(20, 48) * (0.6 + Math.min(r, 3.2)/3.2),
         sway: rand(10, 32),
         phase: Math.random()*Math.PI*2,
         freq: rand(0.4, 1.1),
@@ -144,19 +148,19 @@
         if(f.x > W+10) f.x = -10;
         if(f.x < -10) f.x = W+10;
         ctx.globalAlpha = f.o;
-        // Flocon un peu plus détaillé : petit dessin en croix pour les plus gros
-        if(f.r > 2.1){
+        // Six branches fines et arrondies, comme la référence, sans fond.
+        if(f.star){
           ctx.save();
           ctx.translate(f.x, f.y);
           ctx.rotate(f.rot);
           ctx.beginPath();
-          ctx.arc(0,0,f.r*0.55,0,Math.PI*2);
-          ctx.fill();
-          ctx.globalAlpha = f.o*0.45;
-          ctx.beginPath();
-          ctx.moveTo(-f.r,0); ctx.lineTo(f.r,0);
-          ctx.moveTo(0,-f.r); ctx.lineTo(0,f.r);
-          ctx.lineWidth = 0.7;
+          for(var branch=0;branch<3;branch++){
+            var angle=branch*Math.PI/3;
+            var dx=Math.cos(angle)*f.r, dy=Math.sin(angle)*f.r;
+            ctx.moveTo(-dx,-dy); ctx.lineTo(dx,dy);
+          }
+          ctx.lineWidth = Math.max(0.85, f.r*0.16);
+          ctx.lineCap = 'round';
           ctx.strokeStyle = '#fff';
           ctx.stroke();
           ctx.restore();

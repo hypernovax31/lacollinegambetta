@@ -7,7 +7,7 @@ const read = f => fs.readFileSync(path.join(ROOT,f),'utf8');
 const pages = ['index.html','reservation.html','mentions-legales.html','confidentialite.html','404.html'];
 function setup(file,query='',options={}) {
   const dom = new JSDOM(read(file),{url:'https://lacollinegambetta.com/'+file+query,runScripts:'outside-only',pretendToBeVisual:true});
-  const w=dom.window,frames=new Map(),timeouts=new Map(),motionListeners=[];let id=0,seasonCheck,draws=0;
+  const w=dom.window,frames=new Map(),timeouts=new Map(),motionListeners=[];let id=0,seasonCheck,draws=0,strokes=0,segments=0;
   const motion={matches:!!options.reduced,addEventListener:(name,fn)=>motionListeners.push(fn)};
   w.matchMedia=()=>motion;
   w.innerWidth=390;w.innerHeight=844;w.devicePixelRatio=3;
@@ -17,13 +17,13 @@ function setup(file,query='',options={}) {
   w.cancelAnimationFrame=id=>frames.delete(id);
   w.setTimeout=(fn,delay)=>{timeouts.set(++id,{fn,delay});return id;};w.clearTimeout=id=>timeouts.delete(id);
   w.setInterval=fn=>{seasonCheck=fn;return 1;};
-  const ctx = new Proxy({}, {get:(_,k)=>k==='fill'?()=>draws++:()=>{}});
+  const ctx = new Proxy({}, {get:(_,k)=>k==='fill'?()=>draws++:k==='stroke'?()=>strokes++:k==='lineTo'?()=>segments++:()=>{}});
   w.HTMLCanvasElement.prototype.getContext=()=> options.noContext?null:ctx;
   w.eval(read('assets/js/fetes-medaillon.js'));
   let date = new w.Date(options.date || '2026-12-15T12:00:00Z');
   w.FeteMedaillon.aujourdhui=()=>date;
   w.eval(read('assets/js/christmas.js'));
-  return {dom,w,frames,timeouts,motion,motionListeners,draws:()=>draws,
+  return {dom,w,frames,timeouts,motion,motionListeners,draws:()=>draws,strokes:()=>strokes,segments:()=>segments,
     frame:()=>{for(const [id,fn]of [...frames]){frames.delete(id);fn(w.performance.now()+17);}},
     season:iso=>{date=new w.Date(iso);seasonCheck();},
     hidden:value=>{Object.defineProperty(w.document,'hidden',{configurable:true,value});w.document.dispatchEvent(new w.Event('visibilitychange'));}};
@@ -36,7 +36,7 @@ for(const file of pages) {
   assert.equal(w.document.querySelectorAll('#xmas-snow').length,1);
   assert.equal(w.document.querySelector('#xmas-snow').getAttribute('aria-hidden'),'true');
   assert(w.__xmas.flakeCount()>=28);
-  assert.equal(t.frames.size,1);t.frame();assert(t.draws()>0);
+  assert.equal(t.frames.size,1);t.frame();assert(t.draws()>0);assert(t.strokes()>0,'Mélange de points et flocons');assert.equal(t.segments(),t.strokes()*3,'Trois traits traversants forment six branches');
   w.__xmas.resume();w.__xmas.resume();assert.equal(t.frames.size,1,'Pas de boucle doublée');
   t.hidden(true);assert.equal(t.frames.size,0);t.hidden(false);assert.equal(t.frames.size,1);
   w.dispatchEvent(new w.Event('pagehide'));assert.equal(t.frames.size,0);
