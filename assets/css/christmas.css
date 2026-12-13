@@ -11,30 +11,20 @@
 #xmas-sleigh {
   position:fixed; left:0; top:0; z-index:9980;
   display:none; pointer-events:none;
-  transform:translate3d(0,0,0);
+  background:transparent;
+  box-shadow:none;
+  transform:translate(0,0);
   will-change: transform, opacity;
-  backface-visibility:hidden;
-  transform-style:preserve-3d;
-  contain:layout style paint;
+  isolation:isolate;
 }
 #xmas-sleigh.on { display:block; }
 #xmas-sleigh img {
   display:block; width:100%; height:auto;
-  filter:drop-shadow(0 6px 18px rgba(0,0,0,.42)) drop-shadow(0 2px 6px rgba(0,0,0,.3));
-  will-change: transform;
-  transform:translateZ(0);
+  background:transparent;
+  box-shadow:none;
+  filter:none;
 }
-#xmas-sleigh.flip img { transform:translateZ(0) scaleX(-1); }
-#xmas-sleigh .trail {
-  position:absolute; top:52%; width:48%; height:32%;
-  border-radius:50%;
-  background:radial-gradient(closest-side,rgba(255,220,140,.55),rgba(255,200,100,.22) 45%,rgba(255,210,120,0) 75%);
-  filter:blur(6px);
-  will-change: transform, opacity;
-  transition: opacity 0.3s ease;
-}
-#xmas-sleigh.ltr .trail { right:88%; }
-#xmas-sleigh.rtl .trail { left:88%; }
+#xmas-sleigh.flip img { transform:scaleX(-1); }
 html.carte-doc #xmas-snow,
 html.carte-doc #xmas-sleigh { display:none !important; }
 @media print {

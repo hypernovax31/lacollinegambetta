@@ -37,7 +37,7 @@
     snow.id = 'xmas-snow'; snow.setAttribute('aria-hidden', 'true');
     var sleigh = document.createElement('div');
     sleigh.id = 'xmas-sleigh'; sleigh.setAttribute('aria-hidden', 'true');
-    sleigh.innerHTML = '<span class="trail"></span><img src="assets/noel/sleigh.svg" alt="" draggable="false" decoding="async" width="1116" height="363">';
+    sleigh.innerHTML = '<img src="assets/noel/sleigh.svg?v=20261104-transparent" alt="" draggable="false" decoding="async" width="1116" height="363">';
     var ctx;
     try { ctx = snow.getContext('2d', { alpha:true }); } catch (e) {}
     if (!ctx) return null;
@@ -118,14 +118,11 @@
       else if(progress > 0.86) fade = easeOutSine((1-progress)/0.14);
       else fade = 1;
       var scale = 0.9 + Math.sin(progress*Math.PI)*0.14;
-      var roll = Math.sin(progress*Math.PI*2.2)*1.8;
       // IMPORTANT: pas de scaleX ici, le flip est géré uniquement par CSS sur l'img
       // pour éviter marche arrière (double flip)
-      var transform = 'translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,0) rotateZ('+pitch.toFixed(2)+'deg) rotateY('+(roll*0.25).toFixed(2)+'deg) scale('+scale.toFixed(3)+')';
+      var transform = 'translate('+x.toFixed(2)+'px,'+y.toFixed(2)+'px) rotate('+pitch.toFixed(2)+'deg) scale('+scale.toFixed(3)+')';
       sleigh.style.transform = transform;
       sleigh.style.opacity = fade.toFixed(3);
-      var trail = sleigh.querySelector('.trail');
-      if(trail){ trail.style.opacity = (fade*0.7).toFixed(3); trail.style.transform = 'scale('+(0.85+fade*0.5).toFixed(2)+')'; }
       if(progress >= 1) finishSleigh();
     }
 

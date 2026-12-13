@@ -39,6 +39,19 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg
           return {width:r.width,height:r.height,pointerEvents:getComputedStyle(c).pointerEvents,count:document.querySelectorAll('#xmas-snow').length};
         });
         assert.deepEqual(state,{width:viewport.width,height:viewport.height,pointerEvents:'none',count:1});
+        // Le SVG et son conteneur ne doivent pas peindre de voile autour du dessin.
+        const alpha = await page.evaluate(async()=>{
+          const img=document.querySelector('#xmas-sleigh img');
+          await img.decode();
+          const canvas=document.createElement('canvas');canvas.width=1116;canvas.height=363;
+          const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,1116,363);
+          const corners=[[0,0],[1115,0],[0,362],[1115,362]].map(([x,y])=>ctx.getImageData(x,y,1,1).data[3]);
+          window.__xmas.fly({top:120,duration:10000,dir:'ltr'});
+          const root=document.querySelector('#xmas-sleigh');
+          return {corners,background:getComputedStyle(root).backgroundColor,imageBackground:getComputedStyle(img).backgroundColor,
+            filter:getComputedStyle(img).filter,shadow:getComputedStyle(root).boxShadow,trail:!!root.querySelector('.trail')};
+        });
+        assert.deepEqual(alpha,{corners:[0,0,0,0],background:'rgba(0, 0, 0, 0)',imageBackground:'rgba(0, 0, 0, 0)',filter:'none',shadow:'none',trail:false});
         await page.emulateMedia({reducedMotion:'reduce'});await page.waitForFunction(()=>!document.querySelector('#xmas-snow'));
         await page.emulateMedia({reducedMotion:'no-preference'});await page.waitForSelector('#xmas-snow.on');
         await page.emulateMedia({media:'print'});
