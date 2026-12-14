@@ -11,7 +11,7 @@
     var el = document.createElement('span');
     el.className = 'ny-particle ' + type;
     el.style.left = random(0,100).toFixed(2)+'%';
-    var duration = type === 'ny-balloon' ? random(15,21) : (type === 'ny-confetti' ? random(9,13) : random(4,7));
+    var duration = type === 'ny-balloon' ? random(15,21) : (type === 'ny-confetti' ? random(9,13) : random(4.5,7.8));
     el.style.setProperty('--delay',(-random(0,duration)).toFixed(2)+'s');
     el.style.setProperty('--duration',duration.toFixed(2)+'s');
     el.style.setProperty('--drift',random(-65,65).toFixed(1)+'px');
