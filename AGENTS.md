@@ -40,3 +40,5 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 - Fond transparent sans texte ni son, aucun clic intercepté, densité allégée sur mobile. Aucun décor en mouvement réduit, impression, carte ou onglet masqué. Test : `node tools/check_nouvel_an.cjs`.
 
 - Réglage Nouvel An : PC 42 confettis / 12 ballons / 144 étincelles ; mobile 24 / 6 / 80. Traversée confettis 9–13 s, ballons 15–21 s ; étincelles 4–7 s avec scintillement contrasté à deux pics, déphasé aléatoirement.
+
+- Ballons Nouvel An : aspect latex translucide, opacité variable du centre (.29) au bord (.78), reflets diffus distincts et nœud plus dense ; ne pas revenir au remplissage opaque/métallique. Conserver les six couleurs et le mouvement lent.

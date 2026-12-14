@@ -28,7 +28,27 @@
       el.style.left = ((index+.5)/total*100).toFixed(2)+'%';
       el.style.width = random(33,58).toFixed(1)+'px';
       var id = 'ny-balloon-'+index;
-      el.innerHTML = '<svg viewBox="0 0 70 150" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="'+id+'" cx="30%" cy="25%" r="80%"><stop stop-color="'+(['#fff2b4','#77737e','#ffffff','#ff98ac','#8df0c9','#a6d2ff'][index%6])+'"/><stop offset=".45" stop-color="'+color+'"/><stop offset="1" stop-color="'+(['#80551b','#09090e','#677184','#610f2e','#064c3a','#132b62'][index%6])+'"/></radialGradient></defs><path d="M35 76C22 99 46 118 33 147" fill="none" stroke="#e4d9bd" stroke-opacity=".65" stroke-width=".9"/><path d="M31 77l4-7 4 7Z" fill="'+color+'"/><path d="M35 74C22 68 7 48 7 29C7-7 63-7 63 29C63 48 48 68 35 74Z" fill="url(#'+id+')"/><path d="M17 25q0-12 10-16" fill="none" stroke="white" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/></svg>';
+      // Latex translucide : centre lumineux et mince, bord plus dense, reflet diffus.
+      var tint = ['#fff2b4','#77737e','#ffffff','#ff98ac','#8df0c9','#a6d2ff'][index%6];
+      var edge = ['#80551b','#09090e','#677184','#610f2e','#064c3a','#132b62'][index%6];
+      var outline = 'M35 74C22 68 7 48 7 29C7-7 63-7 63 29C63 48 48 68 35 74Z';
+      el.innerHTML = '<svg viewBox="0 0 70 150" xmlns="http://www.w3.org/2000/svg"><defs>'+
+        '<radialGradient id="'+id+'" cx="40%" cy="34%" r="68%">'+
+        '<stop stop-color="'+tint+'" stop-opacity=".29"/>'+
+        '<stop offset=".42" stop-color="'+color+'" stop-opacity=".44"/>'+
+        '<stop offset=".78" stop-color="'+color+'" stop-opacity=".6"/>'+
+        '<stop offset="1" stop-color="'+edge+'" stop-opacity=".78"/></radialGradient>'+
+        '<radialGradient id="'+id+'-sheen"><stop stop-color="#fffdf3" stop-opacity=".42"/>'+
+        '<stop offset=".55" stop-color="#fffdf3" stop-opacity=".12"/>'+
+        '<stop offset="1" stop-color="#fffdf3" stop-opacity="0"/></radialGradient></defs>'+
+        '<path d="M35 76C22 99 46 118 33 147" fill="none" stroke="#e4d9bd" stroke-opacity=".55" stroke-width=".7"/>'+
+        '<path d="M31 77l4-7 4 7Z" fill="'+color+'" fill-opacity=".85"/>'+
+        '<path d="'+outline+'" fill="url(#'+id+')" stroke="'+edge+'" stroke-opacity=".24" stroke-width=".6"/>'+
+        '<ellipse cx="23" cy="22" rx="9" ry="15" transform="rotate(24 23 22)" fill="url(#'+id+'-sheen)"/>'+
+        '<path d="M17 24q0-9 7-13" fill="none" stroke="#fffdf6" stroke-opacity=".23" stroke-width="1.4" stroke-linecap="round"/>'+
+        '<path d="M25 61q10 9 20-1" fill="none" stroke="'+tint+'" stroke-opacity=".14" stroke-width="1.5" stroke-linecap="round"/>'+
+        '<path d="M33 69l2 5 2-5" fill="none" stroke="'+edge+'" stroke-opacity=".35" stroke-width=".7"/></svg>';
+
     } else {
       el.style.width = random(7,16).toFixed(1)+'px';
       el.style.setProperty('--twinkle',random(.45,.95).toFixed(2)+'s');
