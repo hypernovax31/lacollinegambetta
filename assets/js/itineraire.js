@@ -40,23 +40,14 @@
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   }
 
-  /* ---------- Bonjour RATP ----------
-     Pas de lien profond public : sur téléphone on ouvre la fiche de
-     l'application, qui l'ouvre si elle est installée, sinon propose de
-     l'installer ; sur ordinateur, où l'application n'existe pas, on ouvre le
-     calculateur officiel de la RATP. */
-  function lienRatp() {
-    var ua = navigator.userAgent || '';
-    var apple = /iPad|iPhone|iPod|Macintosh/i.test(ua) ||
+  function estMobile() {
+    return /Android|iPad|iPhone|iPod/i.test(navigator.userAgent || '') ||
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    if (apple) {
-      return { web: 'https://apps.apple.com/fr/app/bonjour-ratp/id507107090',
-        detail: "Ouvre l'application, ou l'installe" };
-    }
-    if (/Android/i.test(ua)) {
-      return { web: 'https://play.google.com/store/apps/details?id=com.fabernovel.ratp&hl=fr',
-        detail: "Ouvre l'application, ou l'installe" };
-    }
+  }
+
+  /* Le calculateur web reste utilisable sur PC/Mac. Une fiche de boutique
+     n'est pas un lien profond capable de préremplir une destination. */
+  function lienRatp() {
     return { web: 'https://www.ratp.fr/itineraires', detail: 'Calculateur officiel RATP' };
   }
 
@@ -66,7 +57,7 @@
     var applis = [];
 
     /* Plans (Apple) : en tête sur iPhone / Mac, c'est l'application attendue */
-    if (estApple()) {
+    if (estApple() && estMobile()) {
       var plans = 'https://maps.apple.com/?daddr=' + adresse + '&dirflg=r';
       if (origine) plans += '&saddr=' + encodeURIComponent(origine);
       applis.push({ id: 'plans', nom: 'Plans', icone: '🍎',
@@ -90,7 +81,7 @@
     var applis = [];
 
     /* Plans (Apple) : dirflg=d pour la navigation voiture */
-    if (estApple()) {
+    if (estApple() && estMobile()) {
       var plans = 'https://maps.apple.com/?daddr=' + adresse + '&dirflg=d';
       if (origine) plans += '&saddr=' + encodeURIComponent(origine);
       applis.push({ id: 'plans', nom: 'Plans', icone: '🍎',
