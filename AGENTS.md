@@ -31,3 +31,9 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 - Test : `node tools/check_chandeleur.cjs`. Pour retirer cette proposition, retirer les deux inclusions des cinq pages et ces trois fichiers autonomes.
 
 - Chandeleur : passages de 4,8 s maximum (entrée/saut/sortie), premier délai 2–5 s puis 12–28 s. Côté et hauteur aléatoires ; poignée extérieure (miroir à gauche uniquement). Arrêter les minuteries à la sortie ou au masquage de page.
+
+## Proposition animée du Nouvel An
+
+- Décor autonome : `assets/nouvel-an/flutes.svg`, `assets/css/nouvel-an.css`, `assets/js/nouvel-an.js`, inclus dans les cinq pages principales. Retirable sans modifier les autres animations.
+- Suit le calendrier commun du 26 décembre au 1er janvier, aperçu `?fete=nouvel-an`. Deux flûtes trinquent, champagne à surface horizontale par contre-rotation dans un masque, bulles et éclat bref, fond transparent sans texte ni son.
+- Chaque passage dure 4,8 s, puis pause aléatoire 12–28 s ; position latérale et hauteur aléatoires. Pas de passage en mouvement réduit, impression, carte ou onglet masqué. Test : `node tools/check_nouvel_an.cjs`.
