@@ -11082,6 +11082,23 @@ html:not(.carte-doc) .lightbox--food-wide .lightbox__img {
 <link rel="stylesheet" href="assets/css/halloween.css?v=20261012">
 <script src="assets/js/navigation-context.js?v=20261015-all-fetes" defer></script>
 <link rel="stylesheet" href="assets/css/christmas.css?v=20261104-transparent">
+<style>
+/* Numéro de publication discret, dans le flux pour ne pas recouvrir les liens. */
+#cover-section .site-build-version {
+  display:block;
+  justify-self:end;
+  margin:0;
+  color:rgba(255,255,255,.5);
+  font:400 8px/1.2 Arial,sans-serif;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.04em;
+  direction:ltr;
+  unicode-bidi:isolate;
+  user-select:text;
+}
+@media print { #site-build-version { display:none !important; } }
+</style>
+<script src="assets/js/build-version.js?v=1" defer></script>
 </head>
 <body>
   <!-- Sélecteur de langue : un seul exemplaire pour tout le site, posé
@@ -11234,6 +11251,7 @@ html:not(.carte-doc) .lightbox--food-wide .lightbox__img {
           <a href="tel:+33143490593" class="contact-link" title="Appeler le restaurant" aria-label="Appeler le restaurant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>01 43 49 05 93</a>
           <a href="mailto:restaurant@lacollinegambetta.com" class="contact-link contact-link--mail" title="restaurant@lacollinegambetta.com" aria-label="restaurant@lacollinegambetta.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>restaurant@lacollinegambetta.com</a>
         </div>
+        <small id="site-build-version" class="site-build-version" translate="no" dir="ltr">2612141618</small>
       </div>
     </div>
   </section>

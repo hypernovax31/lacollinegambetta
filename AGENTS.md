@@ -13,3 +13,10 @@
 - Ne pas modifier ni régénérer le PDF téléchargeable sans demande explicite.
 
 Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas un service de traduction automatique des changements faits hors de ces interventions.
+
+## Version visible à chaque publication
+
+- Le pied de la page de garde affiche un code `AAMMJJHHmm`, en heure de Paris.
+- GitHub Pages/Jekyll calcule `build-version.txt` à chaque construction avec `site.time` ; `assets/js/build-version.js` lit ce fichier sans cache. Ne pas remplacer ce mécanisme par l’heure du navigateur.
+- Conserver `_config.yml` (`timezone: Europe/Paris`), le traitement Jekyll de `build-version.txt`, et le numéro discret en bas à droite. Ne pas ajouter `.nojekyll` sans remplacer ce mécanisme.
+- La valeur HTML `2612141618` est le numéro initial demandé et le repli hors ligne/aperçu sans Jekyll. La publication utilise automatiquement le nouvel horodatage, sans commit supplémentaire ni modification du PDF.
