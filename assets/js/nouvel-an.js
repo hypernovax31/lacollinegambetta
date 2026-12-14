@@ -34,10 +34,10 @@
       var outline = 'M35 74C22 68 7 48 7 29C7-7 63-7 63 29C63 48 48 68 35 74Z';
       el.innerHTML = '<svg viewBox="0 0 70 150" xmlns="http://www.w3.org/2000/svg"><defs>'+
         '<radialGradient id="'+id+'" cx="40%" cy="34%" r="68%">'+
-        '<stop stop-color="'+tint+'" stop-opacity=".29"/>'+
-        '<stop offset=".42" stop-color="'+color+'" stop-opacity=".44"/>'+
-        '<stop offset=".78" stop-color="'+color+'" stop-opacity=".6"/>'+
-        '<stop offset="1" stop-color="'+edge+'" stop-opacity=".78"/></radialGradient>'+
+        '<stop stop-color="'+tint+'" stop-opacity=".43"/>'+
+        '<stop offset=".42" stop-color="'+color+'" stop-opacity=".57"/>'+
+        '<stop offset=".78" stop-color="'+color+'" stop-opacity=".7"/>'+
+        '<stop offset="1" stop-color="'+edge+'" stop-opacity=".85"/></radialGradient>'+
         '<radialGradient id="'+id+'-sheen"><stop stop-color="#fffdf3" stop-opacity=".42"/>'+
         '<stop offset=".55" stop-color="#fffdf3" stop-opacity=".12"/>'+
         '<stop offset="1" stop-color="#fffdf3" stop-opacity="0"/></radialGradient></defs>'+

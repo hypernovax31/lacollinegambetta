@@ -10,8 +10,8 @@ vm.runInNewContext(source,{window,document,location:{search:'?fete=nouvel-an'},M
 assert(layer);assert.equal(layer.children.length,3);
 assert.deepEqual(layer.children.map(g=>g.children.length),[42,12,144]);
 for (const balloon of layer.children[1].children) {
- assert(balloon.innerHTML.includes('stop-opacity=".29"'));
- assert(balloon.innerHTML.includes('stop-opacity=".78"'));
+ assert(balloon.innerHTML.includes('stop-opacity=".43"'));
+ assert(balloon.innerHTML.includes('stop-opacity=".85"'));
  assert(balloon.innerHTML.includes('-sheen'));
 }
 const initial=layer;events.tick();assert.equal(layer,initial,'pas de doublon');
@@ -27,7 +27,7 @@ holiday='nouvel-an';carte=true;events.tick();assert.equal(layer,null);
 carte=false;window.innerWidth=390;events.tick();assert.equal(layer.children[0].children.length,24);
 assert.equal(layer.children[1].children.length,6);assert.equal(layer.children[2].children.length,80);
 for(const page of ['index.html','reservation.html','mentions-legales.html','confidentialite.html','404.html']){
- const html=fs.readFileSync(page,'utf8');assert(html.includes('nouvel-an.js?v=5'));assert(html.includes('nouvel-an.css?v=5'));
+ const html=fs.readFileSync(page,'utf8');assert(html.includes('nouvel-an.js?v=6'));assert(html.includes('nouvel-an.css?v=5'));
 }
 const css=fs.readFileSync('assets/css/nouvel-an.css','utf8');
 assert(css.includes('position:fixed;inset:0'));assert(css.includes('pointer-events:none'));assert(css.includes('60s linear infinite'));assert(css.includes('animation-delay:20s'));assert(css.includes('animation-delay:40s'));
