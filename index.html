@@ -9452,8 +9452,10 @@ html:not(.carte-doc) #boissons .price-line__name {
 html:not(.carte-doc) #boissons .price-line__price {
   grid-column:2;
   grid-row:1;
-  flex:0 0 auto;
-  align-self:center;
+  position:absolute;
+  right:max(3px, env(safe-area-inset-right, 0px));
+  bottom:4px;
+  white-space:nowrap;
   text-transform:none;
   align-self:baseline;
   min-width:0;
@@ -9469,8 +9471,10 @@ html:not(.carte-doc) #boissons .price-line__dots {
 html:not(.carte-doc) #boissons .price-line__chevron {
   grid-column:3;
   grid-row:1;
-  flex:0 0 auto;
-  align-self:center;
+  position:absolute;
+  right:max(3px, env(safe-area-inset-right, 0px));
+  bottom:4px;
+  white-space:nowrap;
   text-transform:none;
   margin-left:0;
 }
@@ -9531,8 +9535,10 @@ html:not(.carte-doc) #cocktails .hh-line__name::after {
 html:not(.carte-doc) #cocktails .hh-line__price {
   grid-column:2;
   grid-row:1;
-  flex:0 0 auto;
-  align-self:center;
+  position:absolute;
+  right:max(3px, env(safe-area-inset-right, 0px));
+  bottom:4px;
+  white-space:nowrap;
   text-transform:none;
   align-self:baseline;
   min-width:0;
@@ -9542,8 +9548,10 @@ html:not(.carte-doc) #cocktails .hh-line__price {
 html:not(.carte-doc) #cocktails .hh-line__hh {
   grid-column:3;
   grid-row:1;
-  flex:0 0 auto;
-  align-self:center;
+  position:absolute;
+  right:max(3px, env(safe-area-inset-right, 0px));
+  bottom:4px;
+  white-space:nowrap;
   text-transform:none;
   align-self:baseline;
   min-width:0;
@@ -9553,8 +9561,10 @@ html:not(.carte-doc) #cocktails .hh-line__hh {
 html:not(.carte-doc) #cocktails .hh-line__chevron {
   grid-column:4;
   grid-row:1;
-  flex:0 0 auto;
-  align-self:center;
+  position:absolute;
+  right:max(3px, env(safe-area-inset-right, 0px));
+  bottom:4px;
+  white-space:nowrap;
   text-transform:none;
 }
 html:not(.carte-doc) #cocktails .price-list__note {
@@ -11093,11 +11103,14 @@ html:not(.carte-doc) .lightbox--food-wide .lightbox__img {
 <script src="assets/js/navigation-context.js?v=20261015-all-fetes" defer></script>
 <link rel="stylesheet" href="assets/css/christmas.css?v=20261104-transparent">
 <style>
-/* Numéro de publication discret, dans le flux pour ne pas recouvrir les liens. */
+/* Version au bord physique droit du pied de garde, indépendante des liens centrés. */
+html:not(.carte-doc) #cover-more { position:relative; }
 #cover-more .site-build-version {
   display:block;
-  flex:0 0 auto;
-  align-self:center;
+  position:absolute;
+  right:max(3px, env(safe-area-inset-right, 0px));
+  bottom:4px;
+  white-space:nowrap;
   text-transform:none;
   margin:0;
   color:rgba(255,255,255,.5);
@@ -11309,7 +11322,8 @@ html:not(.carte-doc) .lightbox--food-wide .lightbox__img {
 <section id="cover-more" class="cover-more">
         <!-- quartier:garde:debut -->
         <nav class="footer-quartier footer-quartier--cover" aria-label="Dans les alentours"><span>Dans les alentours</span><span class="footer-quartier__sep" aria-hidden="true">•</span><a href="https://mairie20.paris.fr/" target="_blank" rel="noopener" title="À 100 m du restaurant">Mairie du 20ᵉ</a><span class="footer-quartier__sep" aria-hidden="true">•</span><a href="https://www.colline.fr/" target="_blank" rel="noopener" title="À 300 m du restaurant">Théâtre de la Colline</a><span class="footer-quartier__sep" aria-hidden="true">•</span><a href="https://www.paris.fr/lieux/cimetiere-du-pere-lachaise-4080" target="_blank" rel="noopener" title="À 350 m du restaurant">Père-Lachaise</a><span class="footer-quartier__sep" aria-hidden="true">•</span><a href="https://www.pavilloncarredebaudouin.fr/" target="_blank" rel="noopener" title="À 950 m du restaurant">Carré de Baudouin</a><span class="footer-quartier__sep" aria-hidden="true">•</span><a href="https://www.paris.fr/lieux/parc-de-belleville-1777" target="_blank" rel="noopener" title="À 1,3 km du restaurant">Parc de Belleville</a><span class="footer-quartier__sep" aria-hidden="true">•</span><a href="https://www.bataclan.fr/" target="_blank" rel="noopener" title="À 2,1 km du restaurant">Le Bataclan</a><span class="footer-quartier__sep" aria-hidden="true">•</span><a href="https://www.cirquedhiver.com/" target="_blank" rel="noopener" title="À 2,3 km du restaurant">Cirque d'Hiver</a><span class="footer-quartier__sep" aria-hidden="true">•</span><a href="https://www.operadeparis.fr/visites/opera-bastille" target="_blank" rel="noopener" title="À 2,6 km du restaurant">Opéra Bastille</a><span class="footer-quartier__sep" aria-hidden="true">•</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Square%20%C3%89douard-Vaillant%20Paris" target="_blank" rel="noopener noreferrer">Square Édouard-Vaillant</a><span class="footer-quartier__sep" aria-hidden="true">•</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Square%20Samuel-de-Champlain%20Paris" target="_blank" rel="noopener noreferrer">Square Samuel-de-Champlain</a><span class="footer-quartier__sep" aria-hidden="true">•</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Square%20du%20Sergent%20Aur%C3%A9lie%20Salel%20Paris" target="_blank" rel="noopener noreferrer">Square du Sergent Aurélie Salel</a><span class="footer-quartier__sep" aria-hidden="true">•</span><a href="https://tenon.aphp.fr" target="_blank" rel="noopener noreferrer">Hôpital Tenon</a></nav>
-        <nav class="legal-bottom-nav legal-bottom-nav--cover" aria-label="Informations légales"><a href="mentions-legales.html">Mentions légales</a><span aria-hidden="true">·</span><a href="confidentialite.html">Confidentialité</a><small id="site-build-version" class="site-build-version" translate="no" dir="ltr">2612141618</small></nav>
+        <nav class="legal-bottom-nav legal-bottom-nav--cover" aria-label="Informations légales"><a href="mentions-legales.html">Mentions légales</a><span aria-hidden="true">·</span><a href="confidentialite.html">Confidentialité</a></nav>
+        <small id="site-build-version" class="site-build-version" translate="no" dir="ltr">2612141618</small>
         <!-- quartier:garde:fin -->
 </section>
 <!-- cover-more:fin -->

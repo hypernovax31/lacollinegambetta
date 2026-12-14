@@ -6,8 +6,9 @@ const script=fs.readFileSync('assets/js/build-version.js','utf8');
 async function check(value,fail=false){
   const dom=new JSDOM(html,{url:'https://lacollinegambetta.com/',runScripts:'outside-only'}),w=dom.window;
   const node=w.document.querySelector('#site-build-version');
-  assert(node.closest('#cover-more .legal-bottom-nav--cover'));
-  assert.equal(node.previousElementSibling.getAttribute('href'),'confidentialite.html');
+  assert.equal(node.parentElement.id,'cover-more');
+  assert(node.previousElementSibling.matches('.legal-bottom-nav--cover'));
+  assert.equal(node.previousElementSibling.lastElementChild.getAttribute('href'),'confidentialite.html');
   assert.equal(node.parentElement.lastElementChild,node);
   assert.equal(w.document.querySelectorAll('#site-build-version').length,1);
   assert.equal(node.textContent,'2612141618');
