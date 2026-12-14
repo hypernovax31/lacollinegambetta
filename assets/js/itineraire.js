@@ -16,10 +16,8 @@
  *    Google Maps  https://www.google.com/maps/dir/?api=1&origin=…&destination=…&travelmode=transit|driving
  *    Plans        https://maps.apple.com/?saddr=…&daddr=…&dirflg=r|d   (r = transports, d = voiture)
  *    Waze         https://waze.com/ul?ll=<lat>,<lng>&q=…&navigate=yes
- *    Bonjour RATP fiche App Store (id 507107090) / fiche Play Store
- *                 (com.fabernovel.ratp) sur mobile, calculateur officiel
- *                 ratp.fr/itineraires sur ordinateur — la RATP ne publie pas
- *                 de lien profond.
+ *    RATP : /itineraires/<adresse>_<code postal ville>&Gambetta_ 75020 Paris.
+ *    Conversion GPS → adresse IGN uniquement après choix explicite de RATP.
  *  Sans origine, chaque application part d'elle-même de la position de
  *  l'appareil : le visiteur n'est jamais bloqué par un refus de localisation.
  * ========================================================================== */
@@ -49,6 +47,64 @@
      n'est pas un lien profond capable de préremplir une destination. */
   function lienRatp() {
     return { web: 'https://www.ratp.fr/itineraires', detail: 'Calculateur officiel RATP' };
+  }
+
+  var positionEnCours = Promise.resolve(null);
+
+  function demanderPosition() {
+    return new Promise(function(resolve) {
+      if (!navigator.geolocation) { resolve(null); return; }
+      var fini = false;
+      var timer = window.setTimeout(function(){ terminer(null); }, 9000);
+      function terminer(value) {
+        if (fini) return;
+        fini = true; window.clearTimeout(timer); resolve(value);
+      }
+      try {
+        navigator.geolocation.getCurrentPosition(function(pos) {
+          var lat = Number(pos.coords.latitude), lng = Number(pos.coords.longitude);
+          if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat)>90 || Math.abs(lng)>180) { terminer(null); return; }
+          terminer(Math.round(lat*1e6)/1e6 + ',' + Math.round(lng*1e6)/1e6);
+        }, function(){ terminer(null); }, {timeout:8000,maximumAge:60000,enableHighAccuracy:true});
+      } catch(e) { terminer(null); }
+    });
+  }
+
+  async function adresseRatp(position) {
+    var coordinates = position.split(',');
+    var controller = new AbortController();
+    var timer = window.setTimeout(function(){controller.abort();},5000);
+    try {
+      var url = 'https://data.geopf.fr/geocodage/reverse?index=address&limit=1&lat=' +
+        encodeURIComponent(coordinates[0]) + '&lon=' + encodeURIComponent(coordinates[1]);
+      var response = await fetch(url,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+      if (!response.ok) throw new Error('geocoding');
+      var json = await response.json();
+      var p = json.features && json.features[0] && json.features[0].properties;
+      if (!p || !p.name || !p.postcode || !p.city || typeof p.distance !== 'number' || !Number.isFinite(p.distance) || p.distance>500) throw new Error('address');
+      // Ne pas détourner le départ vers une adresse trop éloignée du GPS.
+      var depart = p.name + '_ ' + p.postcode + ' ' + p.city;
+      return 'https://www.ratp.fr/itineraires/' + encodeURIComponent(depart + '&Gambetta_ 75020 Paris');
+    } finally { window.clearTimeout(timer); }
+  }
+
+  function ouvrirRatp(event, fallback, position) {
+    event.preventDefault();
+    // Réserver l'onglet pendant le clic : sinon Safari bloque l'ouverture
+    // asynchrone après la demande d'autorisation ou l'appel IGN.
+    var onglet = window.open('about:blank','_blank');
+    if (onglet) onglet.opener = null;
+    fermer();
+    position.then(async function(origin) {
+      var destination = fallback;
+      if (origin) {
+        destination += '&origin=' + encodeURIComponent(origin);
+        try { destination = await adresseRatp(origin); } catch(e) {}
+      }
+      if (onglet) {
+        if (!onglet.closed) onglet.location.replace(destination);
+      } else window.location.assign(destination);
+    });
   }
 
   /* ---------- les applications proposées ---------- */
@@ -203,7 +259,14 @@
       lien.appendChild(detail);
       /* Pas de preventDefault : le navigateur ouvre le lien dans le nouvel
          onglet, on se contente de refermer le panneau. */
-      lien.addEventListener('click', function () { fermer(); });
+      var positionPourCeLien = positionEnCours;
+      lien.addEventListener('click', function (event) {
+        if (app.id === 'ratp') {
+          var fallback = 'https://www.google.com/maps/dir/?api=1&destination=' +
+            encodeURIComponent('Station Gambetta, Place Gambetta, 75020 Paris, France') + '&travelmode=transit';
+          ouvrirRatp(event, fallback, positionPourCeLien);
+        } else { fermer(); }
+      });
       liste.appendChild(lien);
     });
   }
@@ -215,21 +278,18 @@
     /* première passe sans position : les applications partent d'elles-mêmes
        de la position de l'appareil — le visiteur peut cliquer tout de suite */
     dejaChoisi = false;
+    positionEnCours = demanderPosition();
     remplir(applis(dest, null));
     panneau.hidden = false;
     document.documentElement.classList.add('itin-open');
     var premier = liste.querySelector('.itin__app');
     if (premier) premier.focus();
 
-    /* La position sert à pré-remplir le départ des liens : on la récupère
-       sans rien afficher, et sans rien changer si elle est refusée. */
-    if (!navigator.geolocation) return;
-    navigator.geolocation.getCurrentPosition(function (pos) {
-      var lat = Math.round(pos.coords.latitude * 1e6) / 1e6;
-      var lng = Math.round(pos.coords.longitude * 1e6) / 1e6;
-      if (panneau.hidden || dejaChoisi) return;
-      remplir(applis(dest, lat + ',' + lng));
-    }, function () {}, { timeout: 8000, maximumAge: 60000, enableHighAccuracy: false });
+    var demande = positionEnCours;
+    demande.then(function(origin) {
+      if (!origin || demande !== positionEnCours || panneau.hidden || dejaChoisi) return;
+      remplir(applis(dest, origin));
+    });
   }
 
   function fermer() {

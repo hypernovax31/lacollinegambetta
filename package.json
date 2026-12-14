@@ -26,7 +26,8 @@
     "test:christmas": "node tools/check_christmas.cjs",
     "test:christmas:browser": "node tools/check_christmas_browser.cjs",
     "build:photos:mobile": "node tools/build_mobile_food_photos.cjs",
-    "test:photos:mobile": "node tools/check_mobile_food_photos.cjs"
+    "test:photos:mobile": "node tools/check_mobile_food_photos.cjs",
+    "test:ratp:gps": "node tools/check_ratp_geolocation.cjs"
   },
   "devDependencies": {
     "@fontsource/cinzel": "^5.3.0",
