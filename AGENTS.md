@@ -27,5 +27,7 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 
 - Animation autonome : `assets/chandeleur/crepe.svg`, `assets/css/chandeleur.css`, `assets/js/chandeleur.js`, inclus dans les cinq pages principales.
 - Suit `FeteMedaillon` (28 janvier–4 février), aperçu via `?fete=chandeleur`. Ne pas forcer le décor toute l’année. Aucun changement au décor de Noël ni au logo.
-- SVG transparent sans texte, décoratif, sans interaction ; mode fixe si mouvement réduit, retrait lorsque l’onglet est masqué, masqué à l’impression et dans la carte.
+- SVG transparent sans texte, décoratif, sans interaction ; aucun passage si mouvement réduit, retrait lorsque l’onglet est masqué, masqué à l’impression et dans la carte.
 - Test : `node tools/check_chandeleur.cjs`. Pour retirer cette proposition, retirer les deux inclusions des cinq pages et ces trois fichiers autonomes.
+
+- Chandeleur : passages de 4,8 s maximum (entrée/saut/sortie), premier délai 2–5 s puis 12–28 s. Côté et hauteur aléatoires ; poignée extérieure (miroir à gauche uniquement). Arrêter les minuteries à la sortie ou au masquage de page.

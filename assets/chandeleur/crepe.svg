@@ -5,11 +5,11 @@
     <linearGradient id="brass"><stop stop-color="#ac793e"/><stop offset=".5" stop-color="#f2d49a"/><stop offset="1" stop-color="#b78949"/></linearGradient>
   </defs>
   <style>
-    .pan {transform-origin:124px 171px;animation:pan 7s infinite}
-    .flight {animation:flight 7s infinite;transform-origin:124px 159px}
-    .turn {animation:turn 7s infinite;transform-origin:124px 159px}
-    .steam {stroke:#f1d8ab;stroke-width:1.5;stroke-linecap:round;opacity:0;animation:steam 7s infinite}
-    .steam.second {animation-delay:.4s}
+    .pan {transform-origin:124px 171px;animation:pan 4.8s 1 both}
+    .flight {animation:flight 4.8s 1 both;transform-origin:124px 159px}
+    .turn {animation:turn 4.8s 1 both;transform-origin:124px 159px}
+    .steam {stroke:#f1d8ab;stroke-width:1.5;stroke-linecap:round;opacity:0;animation:steam 4.8s 1 both}
+    .steam.second {animation-delay:0s}
     @keyframes pan {0%,14%,44%,100%{transform:translateY(0) rotate(0deg)}20%{transform:translateY(4px) rotate(4deg)}24%{transform:translateY(-4px) rotate(-5deg)}37%{transform:translateY(0) rotate(0deg)}40%{transform:translateY(3px) rotate(2deg)}}
     @keyframes flight {0%,20%,40%,100%{transform:translate(0,0)}24%{transform:translate(-1px,-30px);animation-timing-function:cubic-bezier(0,.6,.4,1)}30%{transform:translate(-5px,-83px);animation-timing-function:cubic-bezier(.6,0,1,.6)}38%{transform:translate(-1px,-12px)} }
     @keyframes turn {0%,20%{transform:rotate(0deg) scaleY(1)}27%{transform:rotate(-10deg) scaleY(.16)}31%{transform:rotate(4deg) scaleY(-1)}35%{transform:rotate(8deg) scaleY(.16)}40%,100%{transform:rotate(0deg) scaleY(1)}}
