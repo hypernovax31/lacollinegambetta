@@ -32,8 +32,9 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 
 - Chandeleur : passages de 4,8 s maximum (entrée/saut/sortie), premier délai 2–5 s puis 12–28 s. Côté et hauteur aléatoires ; poignée extérieure (miroir à gauche uniquement). Arrêter les minuteries à la sortie ou au masquage de page.
 
-## Proposition animée du Nouvel An
+## Décor animé du Nouvel An
 
-- Décor autonome : `assets/nouvel-an/celebration.svg`, `assets/css/nouvel-an.css`, `assets/js/nouvel-an.js`, inclus dans les cinq pages principales. Retirable sans modifier les autres animations.
-- Suit le calendrier commun du 26 décembre au 1er janvier, aperçu `?fete=nouvel-an`. Confettis multicolores, puis six ballons (or, noir, argent, rubis, émeraude, saphir), puis étincelles scintillantes façon bougie magique ; fond transparent sans texte ni son.
-- Chaque passage dure 4,8 s, puis pause aléatoire 12–28 s ; position latérale et hauteur aléatoires. Pas de passage en mouvement réduit, impression, carte ou onglet masqué. Test : `node tools/check_nouvel_an.cjs`.
+- `assets/js/nouvel-an.js` génère de petites particules SVG, `assets/css/nouvel-an.css` les anime sur tout le viewport ; inclus dans les cinq pages principales. Indépendant des autres fêtes.
+- Suit le calendrier commun du 26 décembre au 1er janvier, aperçu `?fete=nouvel-an`.
+- En boucle continue de 27 s : 9 s de confettis multicolores qui tombent et virevoltent, 9 s de ballons hélium (or, noir, argent, rubis, émeraude, saphir) qui montent, 9 s de pluie d’étincelles scintillantes. Remplace explicitement les anciens passages latéraux de 4,8 s.
+- Fond transparent sans texte ni son, aucun clic intercepté, densité allégée sur mobile. Aucun décor en mouvement réduit, impression, carte ou onglet masqué. Test : `node tools/check_nouvel_an.cjs`.

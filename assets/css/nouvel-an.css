@@ -1,21 +1,30 @@
-/* Chaque passage inclut confettis, ballons et étincelles dans 4,8 secondes. */
+/* Trois tableaux de neuf secondes, en boucle continue sur le viewport. */
 #nouvel-an-animation {
-  position:fixed; width:clamp(190px,23vw,280px); z-index:9960;
-  pointer-events:none; user-select:none; background:transparent;
-  animation:nouvel-an-pass 4.8s both;
+  position:fixed;inset:0;z-index:9960;overflow:hidden;
+  pointer-events:none;user-select:none;background:transparent;contain:strict;
 }
-#nouvel-an-animation.from-left {
-  left:max(0px,env(safe-area-inset-left,0px)); --entry:-115%;
+#nouvel-an-animation .ny-phase {position:absolute;inset:0;opacity:0;pointer-events:none;animation:ny-phase 27s linear infinite}
+#nouvel-an-animation .ny-balloons-phase {animation-delay:9s}
+#nouvel-an-animation .ny-sparks-phase {animation-delay:18s}
+#nouvel-an-animation .ny-particle {position:absolute;top:0;display:block;animation:ny-fall var(--duration) linear var(--delay) infinite;will-change:transform}
+#nouvel-an-animation svg {display:block;width:100%;height:auto;overflow:visible}
+#nouvel-an-animation .ny-balloon {top:auto;bottom:0;animation-name:ny-rise}
+#nouvel-an-animation .ny-spark svg {animation:ny-glint var(--twinkle) ease-in-out var(--delay) infinite alternate}
+@keyframes ny-phase {
+  0%{opacity:0} 2%,31%{opacity:1} 33.333%,100%{opacity:0}
 }
-#nouvel-an-animation.from-right {
-  right:max(0px,env(safe-area-inset-right,0px)); --entry:115%;
+@keyframes ny-fall {
+  0%{transform:translate3d(0,-160px,0) rotate(0deg)}
+  25%{transform:translate3d(var(--drift),calc(25dvh - 120px),0) rotate(calc(var(--spin)*.25))}
+  50%{transform:translate3d(0,calc(50dvh - 80px),0) rotate(calc(var(--spin)*.5))}
+  75%{transform:translate3d(var(--drift),calc(75dvh - 40px),0) rotate(calc(var(--spin)*.75))}
+  100%{transform:translate3d(0,100dvh,0) rotate(var(--spin))}
 }
-#nouvel-an-animation img {display:block;width:100%;height:auto}
-@keyframes nouvel-an-pass {
-  0% {opacity:0;transform:translateY(6px)}
-  6%,92% {opacity:1;transform:translateX(0)}
-  100% {opacity:0;transform:translateY(6px)}
+@keyframes ny-rise {
+  0%{transform:translate3d(0,170px,0) rotate(-5deg)}
+  50%{transform:translate3d(var(--drift),-50dvh,0) rotate(5deg)}
+  100%{transform:translate3d(0,calc(-100dvh - 170px),0) rotate(-5deg)}
 }
-@media(max-width:600px){#nouvel-an-animation{width:190px}}
+@keyframes ny-glint {0%{opacity:.15;transform:scale(.55)}100%{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){#nouvel-an-animation{display:none!important}}
 @media print{#nouvel-an-animation{display:none!important}}

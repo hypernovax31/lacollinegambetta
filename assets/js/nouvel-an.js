@@ -1,61 +1,66 @@
-/* Passages décoratifs courts ; calendrier partagé avec les autres fêtes. */
+/* Décor SVG plein écran : confettis, ballons à l’hélium, pluie d’étincelles. */
 (function () {
   'use strict';
   if (window.__lcgNouvelAn) return;
   window.__lcgNouvelAn = true;
-  var image = null, nextTimer = 0, endTimer = 0, leaving = false;
+  var layer = null, leaving = false;
   var motion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-  function allowed() {
-    var F = window.FeteMedaillon;
-    var selected = F && F.choisir(location.search, F.aujourdhui());
-    return !leaving && !document.hidden && !(motion && motion.matches) &&
-      !document.documentElement.classList.contains('carte-doc') && selected && selected.id === 'nouvel-an';
+  var colors = ['#e8bb54','#292832','#d7dce5','#c72c50','#169873','#3975d5'];
+  function random(a,b) { return a + Math.random()*(b-a); }
+  function particle(parent, type, index) {
+    var el = document.createElement('span');
+    el.className = 'ny-particle ' + type;
+    el.style.left = random(0,100).toFixed(2)+'%';
+    el.style.setProperty('--delay',(-random(0,8)).toFixed(2)+'s');
+    el.style.setProperty('--duration',random(type === 'ny-balloon' ? 7 : 4, type === 'ny-balloon' ? 10 : 7).toFixed(2)+'s');
+    el.style.setProperty('--drift',random(-65,65).toFixed(1)+'px');
+    el.style.setProperty('--spin',random(-540,540).toFixed(1)+'deg');
+    var color = colors[index%6];
+    if (type === 'ny-confetti') {
+      var palette = ['#ffd466','#fa5a7a','#5ddbb0','#6ba8ff','#bf8af0','#f5efdf','#f2a452'];
+      color = palette[index%palette.length];
+      el.style.width = random(6,10).toFixed(1)+'px';
+      el.innerHTML = '<svg viewBox="0 0 12 20" xmlns="http://www.w3.org/2000/svg">'+
+        (index%3 ? '<path d="M2 2h8v16H2z" fill="'+color+'"/>' : '<path d="M3 1Q12 5 5 10T8 19" fill="none" stroke="'+color+'" stroke-width="3"/>')+'</svg>';
+    } else if (type === 'ny-balloon') {
+      // Répartition stratifiée : chacune des six couleurs traverse toute la largeur.
+      el.style.left = ((index+.5)/18*100).toFixed(2)+'%';
+      el.style.width = random(33,58).toFixed(1)+'px';
+      var id = 'ny-balloon-'+index;
+      el.innerHTML = '<svg viewBox="0 0 70 150" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="'+id+'" cx="30%" cy="25%" r="80%"><stop stop-color="'+(['#fff2b4','#77737e','#ffffff','#ff98ac','#8df0c9','#a6d2ff'][index%6])+'"/><stop offset=".45" stop-color="'+color+'"/><stop offset="1" stop-color="'+(['#80551b','#09090e','#677184','#610f2e','#064c3a','#132b62'][index%6])+'"/></radialGradient></defs><path d="M35 76C22 99 46 118 33 147" fill="none" stroke="#e4d9bd" stroke-opacity=".65" stroke-width=".9"/><path d="M31 77l4-7 4 7Z" fill="'+color+'"/><path d="M35 74C22 68 7 48 7 29C7-7 63-7 63 29C63 48 48 68 35 74Z" fill="url(#'+id+')"/><path d="M17 25q0-12 10-16" fill="none" stroke="white" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/></svg>';
+    } else {
+      el.style.width = random(7,16).toFixed(1)+'px';
+      el.style.setProperty('--twinkle',random(.35,.85).toFixed(2)+'s');
+      el.innerHTML = '<svg viewBox="0 0 20 32" xmlns="http://www.w3.org/2000/svg"><path d="M10 10V0" stroke="#e7b857" stroke-opacity=".45"/><path d="M10 12l1.5 6.5L18 20l-6.5 1.5L10 28l-1.5-6.5L2 20l6.5-1.5Z" fill="#ffe0a0"/><circle cx="10" cy="20" r="1.6" fill="#fffdf1"/></svg>';
+    }
+    parent.appendChild(el);
   }
-  function removeImage() {
-    if (image) image.remove();
-    image = null;
-    window.clearTimeout(endTimer); endTimer = 0;
-  }
-  function stop() {
-    removeImage();
-    window.clearTimeout(nextTimer); nextTimer = 0;
-  }
-  function schedule(first) {
-    if (!allowed() || nextTimer || image) return;
-    // Premier passage après 2–5 s, puis pauses aléatoires de 12–28 s.
-    nextTimer = window.setTimeout(show, first ? 2000 + Math.random()*3000 : 12000 + Math.random()*16000);
-  }
-  function show() {
-    nextTimer = 0;
-    if (!allowed()) return;
-    image = document.createElement('div');
-    image.id = 'nouvel-an-animation';
-    image.className = Math.random() < 0.5 ? 'from-left' : 'from-right';
-    image.style.top = (18 + Math.random()*44).toFixed(2) + 'vh';
-    image.setAttribute('aria-hidden', 'true');
-    var drawing = document.createElement('img');
-    drawing.src = 'assets/nouvel-an/celebration.svg?v=1';
-    drawing.alt = ''; drawing.draggable = false;
-    drawing.width = 320; drawing.height = 300;
-    image.appendChild(drawing);
-    document.body.appendChild(image);
-    endTimer = window.setTimeout(function () {
-      removeImage();
-      schedule(false);
-    }, 4800);
-  }
+  function remove() { if (layer) layer.remove(); layer = null; }
   function reconcile() {
-    if (!allowed()) stop(); else schedule(true);
+    var F = window.FeteMedaillon;
+    var selected = F && F.choisir(location.search,F.aujourdhui());
+    if (leaving || document.hidden || (motion && motion.matches) || document.documentElement.classList.contains('carte-doc') || !selected || selected.id !== 'nouvel-an') { remove(); return; }
+    if (layer) return;
+    layer = document.createElement('div');
+    layer.id = 'nouvel-an-animation'; layer.setAttribute('aria-hidden','true');
+    var compact = window.innerWidth < 600;
+    ['confetti','balloons','sparks'].forEach(function(phase,index) {
+      var group = document.createElement('div');
+      group.className = 'ny-phase ny-'+phase+'-phase';
+      var count = index === 1 ? 18 : (compact ? 40 : 72);
+      for (var i=0;i<count;i++) particle(group,['ny-confetti','ny-balloon','ny-spark'][index],i);
+      layer.appendChild(group);
+    });
+    document.body.appendChild(layer);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reconcile, {once:true});
-  else reconcile();
-  document.addEventListener('visibilitychange', reconcile);
-  window.addEventListener('pagehide', function () { leaving = true; stop(); });
-  window.addEventListener('pageshow', function () { leaving = false; reconcile(); });
-  window.addEventListener('popstate', reconcile);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',reconcile,{once:true}); else reconcile();
+  document.addEventListener('visibilitychange',reconcile);
+  window.addEventListener('pagehide',function(){leaving=true;remove();});
+  window.addEventListener('pageshow',function(){leaving=false;reconcile();});
+  window.addEventListener('popstate',reconcile);
   if (motion) {
-    if (motion.addEventListener) motion.addEventListener('change', reconcile);
+    if (motion.addEventListener) motion.addEventListener('change',reconcile);
     else if (motion.addListener) motion.addListener(reconcile);
   }
-  window.setInterval(reconcile, 60000);
+  window.setInterval(reconcile,60000);
 })();
