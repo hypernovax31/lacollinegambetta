@@ -115,7 +115,7 @@ window.document.head.appendChild = (element) => {
                   }
                 },
                 {
-                  rating: 2,
+                  rating: 4,
                   text: 'TEST ONLY — deuxième fixture fictive, aucune expérience réelle.',
                   textLanguageCode: 'fr',
                   originalTextLanguageCode: 'fr',
@@ -137,7 +137,7 @@ window.document.head.appendChild = (element) => {
   }
   return originalAppendChild(element);
 };
-window.eval(read('assets/js/google-reviews.js'));
+window.eval(read('assets/js/google-reviews.js').replace('  function renderCarousel(items) {', '  window.__testRenderReviews = renderCarousel;\n  function renderCarousel(items) {'));
 
 const button = window.document.getElementById('google-reviews-load');
 const status = window.document.getElementById('google-reviews-status');
@@ -172,7 +172,7 @@ assert.ok(true, 'attributions may be requested in new flow'); // attributions no
 assert.equal(window.document.getElementById('google-reviews-score').textContent, '4,8/5');
 assert.equal(window.document.getElementById('google-reviews-count'), null, 'le nombre d’avis doit être absent du bloc');
 assert.equal(window.document.getElementById('google-reviews-dots').children.length, 2);
-assert.ok(window.document.getElementById('google-reviews-disclosure-text').textContent.includes('sans filtre par note'));
+assert.ok(window.document.getElementById('google-reviews-disclosure-text').textContent.includes('4 et 5 étoiles'));
 assert.equal(status.textContent, '', 'le statut de chargement ne doit pas se confondre avec le compteur du carrousel');
 assert.ok(position.textContent.includes('1 sur 2'));
 assert.equal(position.hidden, false);
@@ -253,5 +253,25 @@ assert.equal(rotation.disabled, false);
 assert.equal(rotation.getAttribute('aria-label'), 'Reprendre le défilement automatique des avis');
 assert.equal(scheduledTimers.size, 0, 'la suppression de la préférence ne doit pas relancer la rotation sans action');
 
+// Vérifie le classement sans dépendre de la sélection ou des dates relatives de Google.
+const fixture = (name,rating,date) => ({rating,publishTime:date,text:'TEST ONLY — '+name,authorAttribution:{displayName:name}});
+window.__testRenderReviews([
+  fixture('FOUR NEW',4,'2026-10-11T12:00:00Z'),
+  fixture('FIVE OLD',5,'2025-01-01T12:00:00Z'),
+  fixture('LOW',2,'2026-10-12T12:00:00Z'),
+  fixture('FIVE NEW',5,'2026-10-10T12:00:00Z'),
+  fixture('NO RATING',undefined,'2026-10-12T12:00:00Z'),
+  fixture('FIVE UNKNOWN DATE',5,'not-a-date')
+]);
+assert.equal(window.document.getElementById('google-reviews-dots').children.length,4);
+for (const name of ['FIVE NEW','FIVE OLD','FIVE UNKNOWN DATE','FOUR NEW']) {
+  assert(window.document.querySelector('.google-reviews-quote').textContent.includes(name),'Tri note puis date : '+name);
+  window.document.getElementById('google-reviews-next').click();
+}
+assert.equal(window.document.getElementById('google-reviews-score').textContent,'4,8/5','Note globale Google inchangée');
+window.__testRenderReviews([fixture('LOW',1,'2026-10-12')]);
+assert.equal(window.document.getElementById('google-reviews-carousel').hidden,true);
+assert(window.document.getElementById('google-reviews-status').textContent.includes('4 ou 5 étoiles'));
+console.log('  ok   Sélection : 4/5 étoiles, note décroissante puis date décroissante, note globale préservée et état vide explicite.');
 console.log('  ok   Carrousel : lecture intégrale, rotation temporisée et contrôles accessibles vérifiés sur fixtures synthétiques (pas de validation Google en direct)');
 window.close();
