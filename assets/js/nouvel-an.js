@@ -34,9 +34,9 @@
     image.style.top = (18 + Math.random()*44).toFixed(2) + 'vh';
     image.setAttribute('aria-hidden', 'true');
     var drawing = document.createElement('img');
-    drawing.src = 'assets/nouvel-an/flutes.svg?v=1';
+    drawing.src = 'assets/nouvel-an/celebration.svg?v=1';
     drawing.alt = ''; drawing.draggable = false;
-    drawing.width = 280; drawing.height = 220;
+    drawing.width = 320; drawing.height = 300;
     image.appendChild(drawing);
     document.body.appendChild(image);
     endTimer = window.setTimeout(function () {

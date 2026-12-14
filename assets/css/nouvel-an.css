@@ -1,6 +1,6 @@
-/* Chaque passage inclut entrée, toast et sortie dans 4,8 secondes. */
+/* Chaque passage inclut confettis, ballons et étincelles dans 4,8 secondes. */
 #nouvel-an-animation {
-  position:fixed; width:clamp(118px,15vw,180px); z-index:9960;
+  position:fixed; width:clamp(190px,23vw,280px); z-index:9960;
   pointer-events:none; user-select:none; background:transparent;
   animation:nouvel-an-pass 4.8s both;
 }
@@ -12,10 +12,10 @@
 }
 #nouvel-an-animation img {display:block;width:100%;height:auto}
 @keyframes nouvel-an-pass {
-  0% {opacity:0;transform:translateX(var(--entry))}
-  13%,82% {opacity:1;transform:translateX(0)}
-  100% {opacity:0;transform:translateX(var(--entry))}
+  0% {opacity:0;transform:translateY(6px)}
+  6%,92% {opacity:1;transform:translateX(0)}
+  100% {opacity:0;transform:translateY(6px)}
 }
-@media(max-width:600px){#nouvel-an-animation{width:118px}}
+@media(max-width:600px){#nouvel-an-animation{width:190px}}
 @media(prefers-reduced-motion:reduce){#nouvel-an-animation{display:none!important}}
 @media print{#nouvel-an-animation{display:none!important}}

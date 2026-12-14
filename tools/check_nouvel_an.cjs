@@ -29,14 +29,17 @@ reduced=true;events.motion();assert.equal(count,0);assert.equal(timers.size,0);
 reduced=false;events.motion();fire();events.pagehide();assert.equal(count,0);assert.equal(timers.size,0);
 for(const page of ['index.html','reservation.html','mentions-legales.html','confidentialite.html','404.html']){
  const html=fs.readFileSync(page,'utf8');
- assert(html.includes('assets/js/nouvel-an.js?v=1'));
- assert(html.includes('assets/css/nouvel-an.css?v=1'));
+ assert(html.includes('assets/js/nouvel-an.js?v=2'));
+ assert(html.includes('assets/css/nouvel-an.css?v=2'));
 }
-const svg=fs.readFileSync('assets/nouvel-an/flutes.svg','utf8');
+const svg=fs.readFileSync('assets/nouvel-an/celebration.svg','utf8');
 assert(svg.includes('prefers-reduced-motion:reduce'));
 assert(!svg.includes('<script'));
 assert(!svg.includes('infinite'));
 assert(svg.includes('4.8s both'));
+for (const color of ['gold','black','silver','ruby','emerald','sapphire']) assert(svg.includes('id="'+color+'"'));
+for (const phase of ['confettis','ballons','etincelles']) assert(svg.includes('id="'+phase+'"'));
+assert(source.includes('celebration.svg?v=1'));
 const css=fs.readFileSync('assets/css/nouvel-an.css','utf8');
 assert(css.includes('nouvel-an-pass 4.8s both'));
 console.log('✓ Nouvel An : calendrier partagé, absence de doublons, pause onglet masqué, exclusion carte, cinq pages et mouvement réduit.');
