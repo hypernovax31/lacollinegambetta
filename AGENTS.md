@@ -20,3 +20,5 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 - GitHub Pages/Jekyll calcule `build-version.txt` à chaque construction avec `site.time` ; `assets/js/build-version.js` lit ce fichier sans cache. Ne pas remplacer ce mécanisme par l’heure du navigateur.
 - Conserver `_config.yml` (`timezone: Europe/Paris`), le traitement Jekyll de `build-version.txt`, et le numéro discret tout en bas de la page de garde, au bord droit de la fenêtre (marge minimale et safe-area), après les liens légaux dans `#cover-more`, sans le centrer avec « Confidentialité ». Ne pas ajouter `.nojekyll` sans remplacer ce mécanisme.
 - La valeur HTML `2612141618` est le numéro initial demandé et le repli hors ligne/aperçu sans Jekyll. La publication utilise automatiquement le nouvel horodatage, sans commit supplémentaire ni modification du PDF.
+
+- Ce numéro est un repère webmaster : conserver une police neutre très petite (6 px), fine, sans ombre, et une couleur fortement atténuée ; ne pas en faire un badge visible pour les clients.
