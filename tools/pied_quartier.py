@@ -290,7 +290,8 @@ LEGAL_COVER = ('<nav class="legal-bottom-nav legal-bottom-nav--cover"'
                ' aria-label="Informations l\u00e9gales">'
                '<a href="mentions-legales.html">Mentions l\u00e9gales</a>'
                '<span aria-hidden="true">\u00b7</span>'
-               '<a href="confidentialite.html">Confidentialit\u00e9</a></nav>')
+               '<a href="confidentialite.html">Confidentialit\u00e9</a>'
+               '<small id="site-build-version" class="site-build-version" translate="no" dir="ltr">2612141618</small></nav>')
 
 
 def entre_marqueurs(s: str, debut: str, fin: str, bloc: str) -> tuple[str, bool]:

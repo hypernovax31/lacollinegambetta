@@ -6,7 +6,10 @@ const script=fs.readFileSync('assets/js/build-version.js','utf8');
 async function check(value,fail=false){
   const dom=new JSDOM(html,{url:'https://lacollinegambetta.com/',runScripts:'outside-only'}),w=dom.window;
   const node=w.document.querySelector('#site-build-version');
-  assert(node.closest('#cover-section .cover-footer'));
+  assert(node.closest('#cover-more .legal-bottom-nav--cover'));
+  assert.equal(node.previousElementSibling.getAttribute('href'),'confidentialite.html');
+  assert.equal(node.parentElement.lastElementChild,node);
+  assert.equal(w.document.querySelectorAll('#site-build-version').length,1);
   assert.equal(node.textContent,'2612141618');
   assert.equal(node.getAttribute('translate'),'no');
   w.fetch=async(url,options)=>{assert.equal(url,'build-version.txt');assert.equal(options.cache,'no-store');if(fail)throw Error('offline');return{ok:true,text:async()=>value};};
