@@ -1,11 +1,11 @@
-/* Trois tableaux de neuf secondes, en boucle continue sur le viewport. */
+/* Trois tableaux de vingt secondes, en boucle continue sur le viewport. */
 #nouvel-an-animation {
   position:fixed;inset:0;z-index:9960;overflow:hidden;
   pointer-events:none;user-select:none;background:transparent;contain:strict;
 }
-#nouvel-an-animation .ny-phase {position:absolute;inset:0;opacity:0;pointer-events:none;animation:ny-phase 27s linear infinite}
-#nouvel-an-animation .ny-balloons-phase {animation-delay:9s}
-#nouvel-an-animation .ny-sparks-phase {animation-delay:18s}
+#nouvel-an-animation .ny-phase {position:absolute;inset:0;opacity:0;pointer-events:none;animation:ny-phase 60s linear infinite}
+#nouvel-an-animation .ny-balloons-phase {animation-delay:20s}
+#nouvel-an-animation .ny-sparks-phase {animation-delay:40s}
 #nouvel-an-animation .ny-particle {position:absolute;top:0;display:block;animation:ny-fall var(--duration) linear var(--delay) infinite;will-change:transform}
 #nouvel-an-animation svg {display:block;width:100%;height:auto;overflow:visible}
 #nouvel-an-animation .ny-balloon {top:auto;bottom:0;animation-name:ny-rise}

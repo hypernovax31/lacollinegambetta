@@ -27,8 +27,8 @@ holiday='nouvel-an';carte=true;events.tick();assert.equal(layer,null);
 carte=false;window.innerWidth=390;events.tick();assert.equal(layer.children[0].children.length,24);
 assert.equal(layer.children[1].children.length,6);assert.equal(layer.children[2].children.length,80);
 for(const page of ['index.html','reservation.html','mentions-legales.html','confidentialite.html','404.html']){
- const html=fs.readFileSync(page,'utf8');assert(html.includes('nouvel-an.js?v=5'));assert(html.includes('nouvel-an.css?v=4'));
+ const html=fs.readFileSync(page,'utf8');assert(html.includes('nouvel-an.js?v=5'));assert(html.includes('nouvel-an.css?v=5'));
 }
 const css=fs.readFileSync('assets/css/nouvel-an.css','utf8');
-assert(css.includes('position:fixed;inset:0'));assert(css.includes('pointer-events:none'));assert(css.includes('27s linear infinite'));assert(css.includes('animation-delay:9s'));assert(css.includes('animation-delay:18s'));
+assert(css.includes('position:fixed;inset:0'));assert(css.includes('pointer-events:none'));assert(css.includes('60s linear infinite'));assert(css.includes('animation-delay:20s'));assert(css.includes('animation-delay:40s'));
 console.log('✓ Nouvel An plein écran : trois phases continues, six couleurs, densité mobile, cycle de vie et cinq pages.');
