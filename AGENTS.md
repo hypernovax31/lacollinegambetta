@@ -38,3 +38,5 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 - Suit le calendrier commun du 26 décembre au 1er janvier, aperçu `?fete=nouvel-an`.
 - En boucle continue de 27 s : 9 s de confettis multicolores qui tombent et virevoltent, 9 s de ballons hélium (or, noir, argent, rubis, émeraude, saphir) qui montent, 9 s de pluie d’étincelles scintillantes. Remplace explicitement les anciens passages latéraux de 4,8 s.
 - Fond transparent sans texte ni son, aucun clic intercepté, densité allégée sur mobile. Aucun décor en mouvement réduit, impression, carte ou onglet masqué. Test : `node tools/check_nouvel_an.cjs`.
+
+- Réglage Nouvel An : PC 42 confettis / 12 ballons / 144 étincelles ; mobile 24 / 6 / 80. Traversée confettis 9–13 s, ballons 15–21 s ; étincelles 4–7 s avec scintillement contrasté à deux pics, déphasé aléatoirement.

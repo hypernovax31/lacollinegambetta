@@ -25,6 +25,12 @@
   50%{transform:translate3d(var(--drift),-50dvh,0) rotate(5deg)}
   100%{transform:translate3d(0,calc(-100dvh - 170px),0) rotate(-5deg)}
 }
-@keyframes ny-glint {0%{opacity:.15;transform:scale(.55)}100%{opacity:1;transform:scale(1)}}
+@keyframes ny-glint {
+  0%,100%{opacity:.08;transform:scale(.4)}
+  32%{opacity:.6;transform:scale(.85)}
+  46%{opacity:1;transform:scale(1.4)}
+  60%{opacity:.25;transform:scale(.6)}
+  78%{opacity:1;transform:scale(1.2)}
+}
 @media(prefers-reduced-motion:reduce){#nouvel-an-animation{display:none!important}}
 @media print{#nouvel-an-animation{display:none!important}}

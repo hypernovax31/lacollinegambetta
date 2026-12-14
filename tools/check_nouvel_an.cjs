@@ -8,7 +8,7 @@ const motion={get matches(){return reduced;},addEventListener(k,f){events.motion
 const window={innerWidth:1000,FeteMedaillon:{choisir:()=>({id:holiday}),aujourdhui:()=>({})},matchMedia:()=>motion,addEventListener(k,f){events[k]=f;},setInterval(f){events.tick=f;}};
 vm.runInNewContext(source,{window,document,location:{search:'?fete=nouvel-an'},Math});
 assert(layer);assert.equal(layer.children.length,3);
-assert.deepEqual(layer.children.map(g=>g.children.length),[72,18,72]);
+assert.deepEqual(layer.children.map(g=>g.children.length),[42,12,144]);
 const initial=layer;events.tick();assert.equal(layer,initial,'pas de doublon');
 const balloons=layer.children[1].children.map(n=>n.innerHTML).join('');
 for(const color of ['#e8bb54','#292832','#d7dce5','#c72c50','#169873','#3975d5'])assert(balloons.includes(color));
@@ -19,9 +19,10 @@ reduced=false;events.motion();assert(layer);
 events.pagehide();assert.equal(layer,null);events.pageshow();assert(layer);
 holiday='noel';events.tick();assert.equal(layer,null);
 holiday='nouvel-an';carte=true;events.tick();assert.equal(layer,null);
-carte=false;window.innerWidth=390;events.tick();assert.equal(layer.children[0].children.length,40);
+carte=false;window.innerWidth=390;events.tick();assert.equal(layer.children[0].children.length,24);
+assert.equal(layer.children[1].children.length,6);assert.equal(layer.children[2].children.length,80);
 for(const page of ['index.html','reservation.html','mentions-legales.html','confidentialite.html','404.html']){
- const html=fs.readFileSync(page,'utf8');assert(html.includes('nouvel-an.js?v=3'));assert(html.includes('nouvel-an.css?v=3'));
+ const html=fs.readFileSync(page,'utf8');assert(html.includes('nouvel-an.js?v=4'));assert(html.includes('nouvel-an.css?v=4'));
 }
 const css=fs.readFileSync('assets/css/nouvel-an.css','utf8');
 assert(css.includes('position:fixed;inset:0'));assert(css.includes('pointer-events:none'));assert(css.includes('27s linear infinite'));assert(css.includes('animation-delay:9s'));assert(css.includes('animation-delay:18s'));
