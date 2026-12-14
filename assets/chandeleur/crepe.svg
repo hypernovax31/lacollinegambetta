@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 220" fill="none">
+  <defs>
+    <linearGradient id="butter" x1="80" y1="150" x2="160" y2="176" gradientUnits="userSpaceOnUse"><stop stop-color="#fff0b2"/><stop offset=".5" stop-color="#eebd60"/><stop offset="1" stop-color="#bd742d"/></linearGradient>
+    <linearGradient id="iron" x1="70" y1="160" x2="180" y2="190" gradientUnits="userSpaceOnUse"><stop stop-color="#55505a"/><stop offset="1" stop-color="#211e29"/></linearGradient>
+    <linearGradient id="brass"><stop stop-color="#ac793e"/><stop offset=".5" stop-color="#f2d49a"/><stop offset="1" stop-color="#b78949"/></linearGradient>
+  </defs>
+  <style>
+    .pan {transform-origin:124px 171px;animation:pan 7s infinite}
+    .flight {animation:flight 7s infinite;transform-origin:124px 159px}
+    .turn {animation:turn 7s infinite;transform-origin:124px 159px}
+    .steam {stroke:#f1d8ab;stroke-width:1.5;stroke-linecap:round;opacity:0;animation:steam 7s infinite}
+    .steam.second {animation-delay:.4s}
+    @keyframes pan {0%,14%,44%,100%{transform:translateY(0) rotate(0deg)}20%{transform:translateY(4px) rotate(4deg)}24%{transform:translateY(-4px) rotate(-5deg)}37%{transform:translateY(0) rotate(0deg)}40%{transform:translateY(3px) rotate(2deg)}}
+    @keyframes flight {0%,20%,40%,100%{transform:translate(0,0)}24%{transform:translate(-1px,-30px);animation-timing-function:cubic-bezier(0,.6,.4,1)}30%{transform:translate(-5px,-83px);animation-timing-function:cubic-bezier(.6,0,1,.6)}38%{transform:translate(-1px,-12px)} }
+    @keyframes turn {0%,20%{transform:rotate(0deg) scaleY(1)}27%{transform:rotate(-10deg) scaleY(.16)}31%{transform:rotate(4deg) scaleY(-1)}35%{transform:rotate(8deg) scaleY(.16)}40%,100%{transform:rotate(0deg) scaleY(1)}}
+    @keyframes steam {0%,46%,87%,100%{opacity:0;transform:translateY(4px)}55%{opacity:.5}78%{opacity:0;transform:translateY(-15px)}}
+    @media(prefers-reduced-motion:reduce){.pan,.flight,.turn,.steam{animation:none}.steam{opacity:.25}}
+  </style>
+  <g class="pan">
+    <path d="M169 169L237 142Q244 140 246 145Q247 149 241 152L176 179" fill="url(#iron)" stroke="url(#brass)" stroke-width="2"/>
+    <path d="M234 146L240 144" stroke="#d8b371" stroke-width="2" stroke-linecap="round"/>
+    <path d="M66 167Q69 190 122 192Q174 191 183 169Z" fill="url(#iron)" stroke="#ad874f" stroke-width="1.5"/>
+    <ellipse cx="124" cy="167" rx="59" ry="17" fill="#24212a" stroke="url(#brass)" stroke-width="2.5"/>
+    <ellipse cx="124" cy="167" rx="52" ry="12" stroke="#74604d" stroke-width="1"/>
+  </g>
+  <g class="flight"><g class="turn">
+    <path d="M74 159C75 150 91 146 109 146C128 144 147 146 163 151C176 155 176 162 165 166C148 173 121 173 101 170C85 169 74 165 74 159Z" fill="url(#butter)" stroke="#be8138" stroke-width="1.4"/>
+    <path d="M81 158C92 148 144 147 162 156" stroke="#fff0bc" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+    <g fill="#ad692b" opacity=".5"><ellipse cx="96" cy="158" rx="4" ry="1.6"/><ellipse cx="128" cy="153" rx="5" ry="1.5"/><ellipse cx="148" cy="163" rx="4" ry="1.4"/><ellipse cx="116" cy="165" rx="3" ry="1.1"/><ellipse cx="157" cy="156" rx="2" ry="1"/><ellipse cx="110" cy="153" rx="1.5" ry="1"/></g>
+  </g></g>
+  <path class="steam" d="M111 137C101 129 118 124 110 115"/>
+  <path class="steam second" d="M139 136C130 128 146 122 138 113"/>
+</svg>

@@ -22,3 +22,10 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 - La valeur HTML `2612141618` est le numéro initial demandé et le repli hors ligne/aperçu sans Jekyll. La publication utilise automatiquement le nouvel horodatage, sans commit supplémentaire ni modification du PDF.
 
 - Ce numéro est un repère webmaster : conserver une police neutre très petite (6 px), fine, sans ombre, et une couleur fortement atténuée ; ne pas en faire un badge visible pour les clients.
+
+## Décor de Chandeleur
+
+- Animation autonome : `assets/chandeleur/crepe.svg`, `assets/css/chandeleur.css`, `assets/js/chandeleur.js`, inclus dans les cinq pages principales.
+- Suit `FeteMedaillon` (28 janvier–4 février), aperçu via `?fete=chandeleur`. Ne pas forcer le décor toute l’année. Aucun changement au décor de Noël ni au logo.
+- SVG transparent sans texte, décoratif, sans interaction ; mode fixe si mouvement réduit, retrait lorsque l’onglet est masqué, masqué à l’impression et dans la carte.
+- Test : `node tools/check_chandeleur.cjs`. Pour retirer cette proposition, retirer les deux inclusions des cinq pages et ces trois fichiers autonomes.

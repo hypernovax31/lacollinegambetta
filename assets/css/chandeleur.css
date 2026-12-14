@@ -1,0 +1,10 @@
+/* Décor saisonnier autonome : aucun fond, aucune interaction capturée. */
+#chandeleur-animation {
+  position:fixed; left:max(4px,env(safe-area-inset-left,0px));
+  bottom:max(20px,env(safe-area-inset-bottom,0px));
+  width:clamp(118px,15vw,180px); height:auto; z-index:9960;
+  pointer-events:none; user-select:none; background:transparent;
+}
+#chandeleur-animation[hidden] {display:none}
+@media(max-width:600px){#chandeleur-animation{width:118px;bottom:max(48px,env(safe-area-inset-bottom,0px))}}
+@media print{#chandeleur-animation{display:none!important}}
