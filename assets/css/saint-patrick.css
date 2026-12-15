@@ -13,7 +13,5 @@
 }
 @keyframes sp-clover {from{transform:perspective(240px) rotateY(-20deg) rotate(-8deg)}to{transform:perspective(240px) rotateY(65deg) rotate(15deg)}}
 @keyframes sp-coin {from{transform:perspective(240px) rotateY(0deg)}to{transform:perspective(240px) rotateY(180deg)}}
-#stpatrick-leprechaun {position:fixed;height:auto;z-index:9965;pointer-events:none;user-select:none;animation:sp-visit 6s both}
-@keyframes sp-visit {0%,100%{opacity:0}10%,86%{opacity:1}}
-@media print {#stpatrick-breeze,#stpatrick-leprechaun {display:none!important}}
-@media(prefers-reduced-motion:reduce){#stpatrick-breeze,#stpatrick-leprechaun {display:none!important}}
+@media print {#stpatrick-breeze {display:none!important}}
+@media(prefers-reduced-motion:reduce){#stpatrick-breeze {display:none!important}}

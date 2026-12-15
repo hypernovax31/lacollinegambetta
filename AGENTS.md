@@ -96,9 +96,9 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 
 - Signature Noël : trois boules uniquement, centrale dorée plus haute, latérales rubis/émeraude ; collerettes et anneaux fins, reflets doux. Ne pas rétablir rameaux de sapin ou pomme de pin à cet emplacement.
 
-## Essai Saint-Patrick — retrait intégral possible
+## Saint-Patrick — brise validée, lutin rejeté et retiré
 
-- Ajout indépendant du médaillon/signature : `assets/saint-patrick/{trefle,piece,lutin}.svg`, `assets/css/saint-patrick.css`, `assets/js/saint-patrick.js`, deux inclusions dans les cinq pages principales. Retirer ces inclusions et fichiers pour annuler l’essai sans changer les autres fêtes.
-- Brise SVG continue plein écran : 24 trèfles à trois feuilles + 3 petites pièces gravées sur PC ; 13 + 2 sur mobile. Dérive diagonale lente 18–30 s, rotation des pièces sur leur tranche, sans son, halo ni interception des clics.
-- Lutin roux en réalisme illustré, veste verte/gilet ivoire, sort d’un chapeau de feutre avec boucle laiton. Apparition de 6 s uniquement si le médaillon de garde est entièrement visible ; chapeau placé près de son bord inférieur et au-dessus du bouton. Premier délai 4–7 s, suivants 25–40 s ; retrait au scroll/resize pour ne pas masquer un autre contenu.
-- Calendrier partagé Saint-Patrick (10–20 mars), aperçu `?fete=saint-patrick`. Arrêt à la sortie/masquage de page, aucun décor si mouvement réduit, carte imprimable ou impression. Test : `node tools/check_saint_patrick.cjs`. Aucun PDF ni logo source modifié.
+- Conserver uniquement la brise de trèfles et les pièces dorées, validées par le propriétaire. **Ne pas rétablir le lutin roux ni son chapeau**, jugés insatisfaisants : SVG, CSS et logique d’apparition supprimés.
+- Fichiers : `assets/saint-patrick/{trefle,piece}.svg`, `assets/css/saint-patrick.css`, `assets/js/saint-patrick.js`, inclus dans les cinq pages principales. Aucun changement au médaillon ou à sa signature.
+- Brise SVG plein écran : 24 trèfles à trois feuilles + 3 pièces sur PC ; 13 + 2 sur mobile. Dérive diagonale lente 18–30 s, pièces tournant sur leur tranche. Aucun clic intercepté, son ou halo.
+- Calendrier 10–20 mars, aperçu `?fete=saint-patrick`. Retrait onglet masqué/page quittée ; désactivation mouvement réduit, carte imprimable et impression. Test : `node tools/check_saint_patrick.cjs`.
