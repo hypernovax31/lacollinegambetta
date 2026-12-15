@@ -31,10 +31,13 @@ assert.equal(logo.querySelectorAll('#yennayer-background rect').length,3);
 assert(logo.querySelectorAll('#yennayer-olive-leaves ellipse').length>=20,'olives présentes');
 assert(!logo.querySelector('#feuillage'),'ancien feuillage retiré');
 assert(logo.querySelector('style').textContent.includes('prefers-reduced-motion:reduce'));
-for(const page of ['index.html','reservation.html','mentions-legales.html','confidentialite.html','404.html'])assert(fs.readFileSync(page,'utf8').includes('fetes-medaillon.js?v=20261104-yennayer-v2'));
+for(const page of ['index.html','reservation.html','mentions-legales.html','confidentialite.html','404.html'])assert(fs.readFileSync(page,'utf8').includes('fetes-medaillon.js?v=20261104-yennayer-v3'));
 console.log('✓ Yennayer : 12 janvier exclusivement, priorité 2024–2040, aperçus, retour Épiphanie/couronnes, olivier/olives/ⵣ/drapeau et lettrage préservé.');
 
 assert(logo.querySelector('#yennayer-olive-tree > #yennayer-yaz > #yennayer-trunk'),'tronc et signe dans la même structure');
 assert(logo.querySelector('#yennayer-yaz #yennayer-yaz-carving'),'signe sculpté dans le tronc');
 assert(!logo.querySelector('#medaillon > #yennayer-yaz'),'aucun signe superposé derrière l’arbre');
-assert(logo.querySelectorAll('#yennayer-olive-leaves > path[fill]').length>150,'ramure ample aux feuilles distinctes');
+assert.equal(logo.querySelector('#yennayer-original-style-foliage').getAttribute('d'),original.querySelector('#feuillage').getAttribute('d'),'même dessin végétal que le logo original');
+assert.equal(logo.querySelector('#yennayer-trunk').getAttribute('fill'),'url(#lcgGold)','même matière dorée que le logo original');
+assert.deepEqual([...logo.querySelectorAll('#yennayer-background rect')].map(e=>e.getAttribute('fill')),['#0099cc','#009933','#ffdd00']);
+assert.equal(logo.querySelectorAll('#yennayer-background circle').length,0,'aucun voile ne ternit le drapeau');
