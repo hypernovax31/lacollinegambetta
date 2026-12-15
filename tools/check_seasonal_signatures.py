@@ -47,3 +47,9 @@ for group in halloween.find(".//*[@id='seasonal-signature']"):
 print('✓ Épiphanie bleu roi / Chandeleur beurre ; trois visages de citrouille originaux rétablis.')
 
 assert(epi.find(".//*[@id='texte']").get('fill')=='url(#lcgGold)'), 'texte entièrement doré'
+
+christmas=E.parse('assets/cover/medaillon-logo-noel-full.svg').getroot()
+balls=christmas.find(".//*[@id='seasonal-signature']")
+assert len(balls)==3
+assert [g.find(t('circle')).get('fill') for g in balls]==['url(#signature-ruby)','url(#signature-green)','url(#signature-gold)']
+print('✓ Noël : trois boules rubis, émeraude et or, boule centrale plus haute.')

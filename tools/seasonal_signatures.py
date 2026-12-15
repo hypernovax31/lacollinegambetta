@@ -80,6 +80,16 @@ def balloon(p,fill=G):
  path(p,'M-3 22L0 17L3 22Z',fill)
  line(p,'M0 23Q-10 31 1 37','#c8b78b',1)
  line(p,'M-13-17Q-13-26-7-28','#fff9e8',2,opacity='.6')
+def bauble(p,fill=G):
+ # Boule sphérique, collerette métallique et anneau de suspension.
+ el(p,'circle',cx=0,cy=6,r=24,fill=fill)
+ path(p,'M-7-18V-24Q0-27 7-24V-18Z',G,stroke='#9d7339',stroke_width='.7')
+ line(p,'M-3-25V-29Q0-35 3-29V-25',G,1.4)
+ line(p,'M-14-1Q-14-10-7-12','#fff0c8',2.5,opacity='.65')
+ line(p,'M-22 10Q-11 19 0 10Q11 1 22 10',G,1.3,opacity='.85')
+ for x,y in [(-12,15),(0,6),(12,15)]:
+  path(p,f'M{x} {y-2}l2 2-2 2-2-2Z','#f8df9b')
+ line(p,'M-14 24Q0 32 14 24','#704e29',.8,opacity='.3')
 def crepe(p):
  path(p,'M-31 25Q-25-5 1-29Q24-8 32 25Q0 33-31 25Z','url(#signature-amber)',stroke='#ae7832',stroke_width='1')
  path(p,'M-26 23Q-18-1 1-23L1 25Z',G)
@@ -150,7 +160,7 @@ def render(p,event):
   # Inversion de la transformation de signature : dimensions/positions d’origine.
   at(original_pumpkin,-80/1.05,-22/1.05,3/1.05);at(original_pumpkin,0,-32/1.05,3.5/1.05);at(original_pumpkin,80/1.05,-22/1.05,3/1.05)
  elif event=='beaujolais-nouveau':at(vine,-68,10,.8,-32);at(vine,68,10,.8,32);at(grapes)
- elif event=='noel':at(pine,-65,12,.8,-25);at(pine,65,12,.8,25);at(cone)
+ elif event=='noel':at(bauble,-65,12,.82,-12,fill=RED);at(bauble,65,12,.82,12,fill=GREEN);at(bauble)
  else:raise ValueError(event)
 def decorate(root,event):
  # Retirer une signature existante ou les anciens motifs au même emplacement.
