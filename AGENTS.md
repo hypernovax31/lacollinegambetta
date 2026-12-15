@@ -50,3 +50,5 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 - Affichage uniquement via `html.fete-epiphanie-active` (2–14 janvier ou `?fete=epiphanie`), masqué à l’impression et dans la carte imprimable. Préserver les clics et les traductions des titres. Test : `NODE_PATH=/home/user/.cache/i18n-test/node_modules node tools/check_epiphanie.cjs`.
 
 - Couronne de garde : largeur 76 % du cadre, centrée (gauche 12 %), haut −1 % ; le bandeau chevauche l’arc du logo intérieur (diamètre 64,5 % du cadre), plutôt que flotter au-dessus.
+
+- Reflets des cinq pierres : éclats SVG brefs, cycles longs indépendants et intervalles irréguliers (pseudo-aléatoires), sans halo global ni mouvement de la couronne. Désactivés via `prefers-reduced-motion`. Version du SVG dans le HTML à actualiser après retouche.

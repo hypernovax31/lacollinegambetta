@@ -4,7 +4,7 @@ assert.equal(d.querySelectorAll('.epiphany-crown').length,2);
 for(const target of ['.interior-header','.medallion-frame']) {
  const image=d.querySelector(target+' > .epiphany-crown');assert(image,target);
  assert.equal(image.alt,'');assert.equal(image.getAttribute('aria-hidden'),'true');
- assert.equal(image.getAttribute('src'),'assets/epiphanie/couronne.svg?v=1');
+ assert.equal(image.getAttribute('src'),'assets/epiphanie/couronne.svg?v=2');
 }
 const css=fs.readFileSync('assets/css/epiphanie.css','utf8');
 assert(css.includes('fete-epiphanie-active:not(.carte-doc)'));
@@ -19,4 +19,11 @@ const context={URLSearchParams,Intl,Date};vm.createContext(context);
 vm.runInContext(fs.readFileSync('assets/js/fetes-medaillon.js','utf8'),context);
 assert.equal(context.FeteMedaillon.choisir('?fete=epiphanie').id,'epiphanie');
 assert.equal(context.FeteMedaillon.choisir('?fete=0'),null);
-console.log('✓ Épiphanie : couronnes sur médaillon seul sur la garde et titre de la carte, décor saisonnier sans interaction ni animation, aperçu et désactivation.');
+console.log('✓ Épiphanie : couronnes sur médaillon seul sur la garde et titre de la carte, décor saisonnier sans interaction, reflets discrets, aperçu et désactivation.');
+
+const svg=fs.readFileSync('assets/epiphanie/couronne.svg','utf8');
+const crown=new JSDOM(svg,{contentType:'image/svg+xml'}).window.document;
+assert.equal(crown.querySelectorAll('.gem-reflection').length,5);
+assert(svg.includes('prefers-reduced-motion:reduce'));
+for(let i=0;i<5;i++)assert(svg.includes('@keyframes gem-light-'+i));
+console.log('✓ Cinq pierres à éclats irréguliers indépendants ; mouvement réduit respecté.');
