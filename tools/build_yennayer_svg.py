@@ -39,40 +39,59 @@ for y, color in [(0,'#289fc2'),(2000/3,'#46a355'),(4000/3,'#edcb43')]:
  ET.SubElement(background,tag('rect'),{'x':'0','y':str(y),'width':'2000','height':str(2000/3+.5),'fill':color})
 ET.SubElement(background,tag('circle'),{'cx':'999.5','cy':'999.5','r':'999.5','fill':'url(#y-patina)'})
 medal.insert(0,background)
-# ⵣ dessiné en courbes, sans dépendance à une police ; incrustation sous l'arbre.
-symbol = ET.Element(tag('g'), {'id':'yennayer-yaz','stroke':'#a51f37','stroke-width':'34','stroke-linecap':'round','fill':'none','opacity':'.72'})
-ET.SubElement(symbol,tag('path'),{'d':'M1000 440V1070M730 485C730 800 1270 800 1270 485M730 1035C730 720 1270 720 1270 1035'})
-medal.insert(1,symbol)
+# Tronc et ⵣ fusionnés : les bras du signe deviennent les charpentières et les racines.
 tree = ET.Element(tag('g'),{'id':'yennayer-olive-tree'})
-# Branches irrégulières, visibles au travers des feuilles étroites.
-branches=[('M1000 1010Q990 790 960 650Q850 520 580 490',40),('M980 790Q840 710 480 690',30),('M990 740Q1010 550 960 360',35),('M1020 860Q1140 640 1470 600',37),('M1020 720Q1210 550 1290 430',26),('M850 650Q700 570 690 410',19),('M1150 650Q1410 770 1560 740',19),('M790 720Q650 770 440 790',17),('M1080 670Q1150 470 1120 340',19)]
-for d,w in branches:
- ET.SubElement(tree,tag('path'),{'d':d,'stroke':'url(#y-bark)','stroke-width':str(w),'stroke-linecap':'round','fill':'none'})
-trunk='M873 1091Q949 1036 950 951C943 865 985 835 966 752Q954 698 968 658L1003 694Q1037 755 1009 826Q993 880 1030 916Q1061 988 1040 1037Q1076 1065 1141 1091L1048 1080L1011 1097L966 1082Z'
-ET.SubElement(tree,tag('path'),{'d':trunk,'fill':'url(#y-bark)','stroke':'#56533d','stroke-width':'3'})
-for d in ['M945 1067Q1000 1037 986 965T999 848Q1022 776 989 711','M1002 1080Q1039 1031 1013 975Q975 911 998 878','M973 1043Q1010 1002 980 942','M1005 995Q1039 974 1013 932']:
- ET.SubElement(tree,tag('path'),{'d':d,'fill':'none','stroke':'#4f4d37','stroke-width':'5','stroke-linecap':'round','opacity':'.7'})
-ET.SubElement(tree,tag('path'),{'d':'M973 1039Q1001 1017 975 971M1001 821Q1024 766 994 721','stroke':'#d5cba7','stroke-width':'4','fill':'none','opacity':'.7'})
+yaz = ET.SubElement(tree,tag('g'),{'id':'yennayer-yaz'})
+# Branches effilées, articulées au tronc plutôt que des rayons rectilignes.
+branches = [
+ 'M967 817C881 743 768 778 644 736C548 703 473 737 413 703C563 729 625 679 735 707C845 740 889 679 948 678Z',
+ 'M1033 817C1119 743 1232 778 1356 736C1452 703 1527 737 1587 703C1437 729 1375 679 1265 707C1155 740 1111 679 1052 678Z',
+ 'M960 755C850 690 818 570 730 540C651 514 626 451 608 425C663 473 702 493 763 507C874 533 894 645 985 657Z',
+ 'M1040 755C1150 690 1182 570 1270 540C1349 514 1374 451 1392 425C1337 473 1298 493 1237 507C1126 533 1106 645 1015 657Z',
+ 'M965 692C887 573 918 452 848 363C943 428 917 558 990 595Z',
+ 'M1035 692C1113 573 1082 452 1152 363C1057 428 1083 558 1010 595Z',
+ 'M977 643Q951 467 1000 300Q985 482 1023 643Z',
+ 'M770 681Q650 615 480 595Q630 604 737 634Z',
+ 'M1230 681Q1350 615 1520 595Q1370 604 1263 634Z']
+for d in branches:
+ ET.SubElement(yaz,tag('path'),{'d':d,'fill':'url(#y-bark)'})
+trunk='M680 1100C749 1077 794 1094 830 1052C878 1028 878 996 894 965C854 911 880 865 917 827C938 799 925 757 914 714L958 660C994 690 991 723 1000 747C1009 723 1006 690 1042 660L1086 714C1075 757 1062 799 1083 827C1120 865 1146 911 1106 965C1122 996 1122 1028 1170 1052C1206 1094 1251 1077 1320 1100L1149 1100C1092 1077 1065 1061 1047 1038C1037 1067 1068 1089 1100 1100L900 1100C932 1089 963 1067 953 1038C935 1061 908 1077 851 1100Z'
+ET.SubElement(yaz,tag('path'),{'id':'yennayer-trunk','d':trunk,'fill':'url(#y-bark)','stroke':'#646044','stroke-width':'2'})
+# Deux rubans de bois entrelacés, avec des réserves qui laissent respirer le tronc.
+for d in ['M948 723C1002 817 1076 818 1074 906C1075 961 999 987 1007 1035Q1014 1071 1052 1092',
+          'M1057 726C1076 796 943 842 930 895C906 962 1019 1008 978 1082']:
+ ET.SubElement(yaz,tag('path'),{'d':d,'fill':'none','stroke':'#3e4834','stroke-width':'20','stroke-linecap':'round','opacity':'.73'})
+for d in ['M940 721C994 817 1066 822 1065 905C1067 958 990 986 998 1035Q1005 1071 1044 1090',
+          'M1048 727C1067 796 934 842 921 894C897 961 1010 1007 969 1082']:
+ ET.SubElement(yaz,tag('path'),{'d':d,'fill':'none','stroke':'#d2c9a0','stroke-width':'8','stroke-linecap':'round','opacity':'.9'})
+# Le ⵣ est sculpté dans le bois : ses courbes prolongent les bifurcations.
+ET.SubElement(yaz,tag('path'),{'id':'yennayer-yaz-carving','d':'M1000 715V1026M926 750C926 849 1074 849 1074 750M926 1004C926 905 1074 905 1074 1004','stroke':'#77543b','stroke-width':'14','stroke-linecap':'round','fill':'none','opacity':'.9'})
+ET.SubElement(yaz,tag('path'),{'d':'M997 716V1024M923 750C923 845 1071 845 1071 750M923 1004C923 909 1071 909 1071 1004','stroke':'#e1cca0','stroke-width':'3','stroke-linecap':'round','fill':'none','opacity':'.8'})
 rng=random.Random(2967)
-clusters=[(490,654),(565,490),(690,414),(820,401),(973,350),(1120,353),(1275,422),(1435,505),(1510,611),(1550,735),(1375,720),(1210,640),(1030,576),(840,561),(680,620),(490,780),(640,760),(820,733),(1110,753)]
 leaves=ET.SubElement(tree,tag('g'),{'id':'yennayer-olive-leaves'})
-for cx,cy in clusters:
- for i in range(62):
-  a=rng.uniform(0,math.tau);distance=rng.uniform(10,105);x=cx+math.cos(a)*distance;y=cy+math.sin(a)*distance*.72
-  length=rng.uniform(30,63);width=rng.uniform(8,14);angle=rng.uniform(-85,85)
-  if i%4==0:
-   ET.SubElement(leaves,tag('path'),{'d':f'M{cx} {cy}L{x:.1f} {y:.1f}','stroke':'#64734b','stroke-width':'2','opacity':'.85'})
-  ET.SubElement(leaves,tag('path'),{'d':f'M{-length/2:.1f} 0Q0 {-width:.1f} {length/2:.1f} 0Q0 {width:.1f} {-length/2:.1f} 0Z','fill':'url(#y-silver)' if i%5==0 else 'url(#y-leaf)','transform':f'translate({x:.1f} {y:.1f}) rotate({angle:.1f})'})
- # Olives par paires, sous des rameaux et non au hasard dans le fond.
- if cy>400:
-  x=cx+rng.uniform(-20,20);y=cy+28
-  for j in range(2):
-   xx=x+j*19;yy=y+j*10
-   ET.SubElement(leaves,tag('path'),{'d':f'M{x:.1f} {y-25:.1f}L{xx:.1f} {yy:.1f}','stroke':'#697344','stroke-width':'2'})
-   ET.SubElement(leaves,tag('ellipse'),{'cx':f'{xx:.1f}','cy':f'{yy:.1f}','rx':'9','ry':'13','fill':'url(#y-purple-olive)' if rng.random()<.4 else 'url(#y-green-olive)','transform':f'rotate(16 {xx:.1f} {yy:.1f})'})
+# Feuillage de logo : silhouette ample, feuilles distinctes et orientations ordonnées.
+positions=[]
+for row,y0 in enumerate(range(290,860,48)):
+ for col,x0 in enumerate(range(350,1670,62)):
+  x=x0+(row%2)*31+rng.uniform(-7,7);y=y0+rng.uniform(-6,6)
+  if ((x-1000)/670)**2+((y-625)/350)**2>1: continue
+  if y>680 and abs(x-1000)<(y-680)*1.65+95: continue
+  # Réserves autour des départs des grosses branches.
+  if 560<y<710 and abs(x-1000)<40: continue
+  length=rng.uniform(52,72);width=rng.uniform(22,30)
+  angle=math.degrees(math.atan2(y-850,x-1000))+rng.uniform(-17,17)
+  ET.SubElement(leaves,tag('path'),{'d':f'M{-length/2:.1f} 0Q{-length*.08:.1f} {-width:.1f} {length/2:.1f} 0Q{length*.08:.1f} {width:.1f} {-length/2:.1f} 0Z','fill':'url(#y-silver)' if (row+col)%6==0 else 'url(#y-leaf)','transform':f'translate({x:.1f} {y:.1f}) rotate({angle:.1f})'})
+  positions.append((x,y))
+# Olives disposées sous les feuilles, en petites paires espacées.
+for x,y in positions[5::12]:
+ if y<410: continue
+ for j in range(2):
+  xx=x+9+j*14;yy=y+17+j*6
+  ET.SubElement(leaves,tag('path'),{'d':f'M{x:.1f} {y:.1f}L{xx:.1f} {yy:.1f}','stroke':'#697344','stroke-width':'2'})
+  ET.SubElement(leaves,tag('ellipse'),{'cx':f'{xx:.1f}','cy':f'{yy:.1f}','rx':'8','ry':'11','fill':'url(#y-purple-olive)' if rng.random()<.4 else 'url(#y-green-olive)','transform':f'rotate(16 {xx:.1f} {yy:.1f})'})
 # Quelques feuilles seulement portent un reflet rare ; aucun décor plein écran.
 style=ET.Element(tag('style'));style.text='''#yennayer-olive-leaves>path:nth-child(97n){animation:y-leaf-light 13.7s ease-in-out infinite}#yennayer-olive-leaves>path:nth-child(131n){animation:y-leaf-light 19.1s -6s ease-in-out infinite}@keyframes y-leaf-light{0%,85%,100%{opacity:1}90%{opacity:.58}94%{opacity:1}}@media(prefers-reduced-motion:reduce){#yennayer-olive-leaves>path{animation:none!important}}''';defs.append(style)
-medal.insert(2,tree)
+medal.insert(1,tree)
 text=root.find(".//*[@id='texte']")
 text.set('stroke','#342916');text.set('stroke-width','3');text.set('paint-order','stroke fill');text.set('stroke-linejoin','round')
 output=Path('assets/cover/medaillon-logo-yennayer.svg')
