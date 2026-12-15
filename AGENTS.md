@@ -74,3 +74,9 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 - Génération déterministe : `python3 tools/build_yennayer_svg.py`. Objet `yennayer` dans `assets/js/fetes-medaillon.js`, alias `nouvel-an-kabyle`/`nouvel-an-amazigh`. Date unique inchangée : **12 janvier**, date de Paris, priorité sur l’Épiphanie ce jour-là. Le 13 retour automatique à l’Épiphanie et ses couronnes. Logo habituel hors fêtes et autres événements inchangés.
 - Aperçu `?fete=yennayer`, forcer l’Épiphanie via `?fete=epiphanie`. Retrait complet : retirer l’objet du registre, le SVG, le générateur et le test ; l’Épiphanie reprend le 12. Actualiser la version du registre dans les cinq pages.
 - Test : `NODE_PATH=/home/user/.cache/i18n-test/node_modules node tools/check_yennayer.cjs` (dates 2024–2040, transitions et conservation des tracés originaux).
+
+## Taille du médaillon de garde et zoom
+
+- `assets/css/cover-medallion-size.css` (écran uniquement) impose un cadre carré occupant la largeur utile de son conteneur (plafond bureau conservé à 640 px). La garde grandit et le document défile si la hauteur ne suffit pas.
+- `sizeCoverMedallion()` dans `index.html` suit uniquement `cont.clientWidth` : ne jamais reprendre un budget calculé en retranchant titre/bouton/pied de la hauteur d’écran. Cela faisait rétrécir le logo au zoom ou avec de grands caractères. Exclure `carte-doc` et les vues masquées ; écritures conditionnelles pour stabiliser ResizeObserver.
+- Test logique : `node tools/check_cover_medallion_width.cjs`. Test Chromium optionnel : `tools/check_cover_medallion_size.cjs` (playwright + @sparticuz/chromium, bibliothèques système nécessaires). Dans le sandbox de cette retouche, le test navigateur n’a pas pu démarrer : `libnspr4.so` manquante ; ne pas présenter les simulations de zoom comme une validation Safari réelle.

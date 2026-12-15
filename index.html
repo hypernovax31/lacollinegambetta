@@ -11085,6 +11085,7 @@ html:not(.carte-doc) .lightbox--food-wide .lightbox__img {
 <script src="assets/js/i18n.js?v=20261104-best-recent" defer></script>
 <script src="assets/js/fetes-medaillon.js?v=20261104-yennayer-v4"></script>
 <script src="assets/js/halloween.js?v=20261101-big-leaves" defer></script>
+<link rel="stylesheet" href="assets/css/cover-medallion-size.css?v=1">
 <link rel="stylesheet" href="assets/css/epiphanie.css?v=2">
 <link rel="stylesheet" href="assets/css/mardi-gras.css?v=1">
 <script src="assets/js/mardi-gras.js?v=1" defer></script>
@@ -11640,80 +11641,23 @@ html:not(.carte-doc) #cover-more { position:relative; }
 </script>
 
 <script>
-/* Cadre doré de la page de garde : on le dimensionne en carré sur le minimum
-   (largeur disponible, hauteur disponible moins le bouton) pour qu'il reste
-   proche des bords et qu'aucun élément ne se chevauche, à toute taille. */
+/* Le médaillon suit la largeur utile, indépendamment de la hauteur restante.
+   Le zoom et les grands caractères allongent la garde au lieu de réduire le logo. */
 function sizeCoverMedallion() {
+  if (document.documentElement.classList.contains('carte-doc')) return;
   const section = document.getElementById('cover-section');
   const cont = document.querySelector('#cover-section .medallion-container');
   const frame = document.querySelector('#cover-section .medallion-frame');
-  const action = document.querySelector('#cover-section .cover-action');
   if (!section || !cont || !frame) return;
   if (section.style.display === 'none' || !section.offsetHeight) return;
-  /* MOBILE — la premiere vue doit aller du titre au bouton e-mail. Le pied
-     ajoute sous les boutons (avis, « Dans les alentours », mentions legales)
-     est donc repousse SOUS la ligne de flottaison : on allonge la page de
-     garde d'exactement la hauteur de ces trois elements. La grille reste
-     intacte (titre / medaillon / pied), rien ne bouge d'autre, donc aucun
-     risque de chevauchement : seul le bas de la page descend. */
-  const coverPage = document.querySelector('#cover-section .cover-page');
-  const coverFoot = document.querySelector('#cover-section .cover-footer');
-  if (coverPage) {
-    let rab = 0;
-    if (window.innerWidth <= 860 && coverFoot) {
-      const ecart = parseFloat(getComputedStyle(coverFoot).rowGap) || 0;
-      ['.footer-quartier--cover', '.legal-bottom-nav--cover']
-        .forEach(function (sel) {
-          const el = document.querySelector('#cover-section ' + sel);
-          if (el && el.offsetParent !== null && el.offsetHeight) {
-            rab += el.offsetHeight + ecart;
-          }
-        });
-    }
-    coverPage.style.minHeight = rab > 0 ? 'calc(100svh + ' + Math.round(rab) + 'px)' : '';
-  }
-
-  const cs = getComputedStyle(cont);
-  const rowGap = parseFloat(cs.rowGap) || 0;
-  const reserved = action ? action.offsetHeight + rowGap : 0;
-  let side;
-  if (window.innerHeight <= 560) {
-    /* Fenêtre basse (≤ 560 px) : le budget se calcule sur les VRAIS
-       voisins (titre, bouton, pied de page) rapportés à la hauteur de
-       l'ÉCRAN — jamais sur la hauteur du conteneur, qui épouserait le
-       cadre et bouclerait sur lui-même. Le médaillon prend ainsi le
-       maximum de ce qui reste ; s'il ne reste rien, la taille minimale
-       garantie ci-dessous prend le relais et la page de garde défile. */
-    const pg = document.querySelector('#cover-section .cover-page');
-    const brand = document.querySelector('#cover-section .cover-brand');
-    const foot = document.querySelector('#cover-section .cover-footer');
-    let budget = window.innerHeight - 4;
-    if (pg) {
-      const pcs = getComputedStyle(pg);
-      budget -= (parseFloat(pcs.paddingTop) || 0) + (parseFloat(pcs.paddingBottom) || 0);
-      budget -= (parseFloat(pcs.rowGap) || 0) * 3;
-    }
-    if (brand) budget -= brand.offsetHeight;
-    if (action) budget -= action.offsetHeight;
-    if (foot) budget -= foot.offsetHeight;
-    side = Math.max(0, Math.min(cont.clientWidth - 8, budget));
-  } else {
-    side = Math.max(0, Math.min(cont.clientWidth, cont.clientHeight - reserved - 2));
-  }
-  /* Le médaillon ne disparaît JAMAIS. Si le budget ne suffit pas (fenêtre
-     très basse, paysage serré), il garde une taille minimale lisible et
-     c'est la page de garde qui défile : le bouton « Menu & Carte », déjà
-     compact dans ces régimes, et le pied de page se rangent sous le
-     médaillon — la mise en page est en flux, rien ne peut se chevaucher.
-     (Avant : sous 80 px de place, le cadre était masqué, le conteneur
-     s'effondrait et les recalculs suivants le gardaient caché.) */
-  const guaranteed = Math.min(120, Math.max(60, cont.clientWidth - 8));
-  if (side < guaranteed) side = guaranteed;
+  const side = Math.max(0, Math.floor(cont.clientWidth));
+  if (!side) return;
   frame.style.display = '';
-  frame.style.width = side + 'px';
-  frame.style.height = side + 'px';
-  /* Le dimensionnement est immédiat : la couverture ne possède plus de
-     transition à attendre ni de boucle de stabilisation. */
+  if (frame.style.width !== side + 'px') frame.style.width = side + 'px';
+  if (frame.style.height !== side + 'px') frame.style.height = side + 'px';
+  const coverPage = document.querySelector('#cover-section .cover-page');
+  // Retirer un éventuel ancien budget laissé avant la mise à jour de la vue.
+  if (coverPage) coverPage.style.minHeight = '';
 }
 let __viewSyncRaf = 0;
 let __menuNavNudgeTimer = 0;
@@ -12356,13 +12300,9 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeCoverM
 if (window.ResizeObserver) {
   const coverPage = document.querySelector('#cover-section .cover-page');
   if (coverPage) new ResizeObserver(sizeCoverMedallion).observe(coverPage);
-  /* Le conteneur et le bouton « Menu & Carte » changent de taille
-     APRÈS le resize (transitions compact ↔ normal, stabilisation du
-     flex) alors que la page, elle, ne bouge pas : les observer
-     déclenche un recalcul avec les mesures FRAÎCHES dès que leurs
-     boîtes changent réellement. Le recalcul ne modifie jamais la
-     hauteur du bouton ni (en fenêtre haute) celle du conteneur : pas
-     de boucle de retour. */
+  /* Observer la largeur utile après un redimensionnement ou un changement
+     de police. La hauteur des voisins ne réduit plus le médaillon. Les
+     écritures de taille sont conditionnelles pour éviter une boucle. */
   const coverCont = document.querySelector('#cover-section .medallion-container');
   const coverAct = document.querySelector('#cover-section .medallion-container .cover-action');
   if (coverCont) new ResizeObserver(sizeCoverMedallion).observe(coverCont);
