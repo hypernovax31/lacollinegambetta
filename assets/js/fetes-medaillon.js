@@ -6,7 +6,7 @@
  *  médaillon pour éviter tout flash.
  *
  *  Utilisation :
- *    <script src="assets/js/fetes-medaillon.js?v=20261104-noel-sans-points"></script>
+ *    <script src="assets/js/fetes-medaillon.js?v=20261104-yennayer"></script>
  *    <script>FeteMedaillon.applique();</script>
  *    ou, pour un autre médaillon :
  *    <script>FeteMedaillon.applique({ element:'medaillon-404' });</script>
@@ -55,6 +55,11 @@
       alias:['nouvelan','jourdelan','reveillon','an','ny'],
       pic:function (a) { return midi(a, 1, 1); },
       fenetre:function (a) { return [midi(a - 1, 12, 26), midi(a, 1, 1)]; } },
+    /* Proposition autonome Yennayer : retirer cet objet restaure l’Épiphanie le 12. */
+    { id:'yennayer', fichier:'medaillon-logo-yennayer.svg', titre:'Yennayer — La Colline Gambetta',
+      alias:['nouvel-an-kabyle','nouvel-an-amazigh'], priorite:1,
+      pic:function (a) { return midi(a, 1, 12); },
+      fenetre:function (a) { return [midi(a, 1, 12), midi(a, 1, 12)]; } },
     { id:'epiphanie', fichier:'medaillon-logo-epiphanie.svg', titre:'Épiphanie — galette des rois',
       alias:['epiphanie','galette','rois'],
       pic:function (a) { return niemeJour(a, 1, 1, 0); },
@@ -109,7 +114,7 @@
       fenetre:function (a) { return [midi(a, 12, 1), midi(a, 12, 25)]; } }
   ];
 
-  var VERSION = '20261104-noel-sans-points';
+  var VERSION = '20261104-yennayer';
 
   /* ---------- date du jour à Paris ---------- */
   function aujourdhuiParis() {
@@ -135,7 +140,7 @@
         var w = f.fenetre(an + k);
         if (maintenant < w[0] || maintenant > w[1]) continue;
         var d = ecart(maintenant, f.pic(an + k));
-        if (d < meilleur) { meilleur = d; retenue = f; }
+        if (d < meilleur || (d === meilleur && (f.priorite || 0) > (retenue && retenue.priorite || 0))) { meilleur = d; retenue = f; }
         break;
       }
     }

@@ -79,7 +79,7 @@ console.log('✓ Aperçus, désactivation, limites Noël, économie de données,
   logo.window.close();
   const t=setup('index.html','?fete=noel');
   const F=t.w.FeteMedaillon;
-  assert(F.href(F.choisir('?fete=noel')).endsWith('?v=20261104-noel-sans-points'),'Nouvelle version du logo, sans ancien cache');
+  assert(F.href(F.choisir('?fete=noel')).endsWith('?v=20261104-yennayer'),'Nouvelle version du logo, sans ancien cache');
   t.dom.window.close();
   console.log('✓ Logo Noël : points figés retirés, autres ornements et rafraîchissement du cache préservés.');
 }

@@ -1,0 +1,35 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),{JSDOM}=require('jsdom'),vm=require('node:vm');
+const source=fs.readFileSync('assets/js/fetes-medaillon.js','utf8');
+const context={Date,Intl,URLSearchParams};vm.createContext(context);vm.runInContext(source,context);
+const F=context.FeteMedaillon;
+for(let year=2024;year<=2040;year++){
+ assert.equal(F.duJour(new Date(year,0,11,12)).id,'epiphanie');
+ assert.equal(F.duJour(new Date(year,0,12,12)).id,'yennayer','priorité le 12, même un dimanche');
+ assert.equal(F.duJour(new Date(year,0,13,12)).id,'epiphanie');
+ assert.equal(F.duJour(new Date(year,0,14,12)).id,'epiphanie');
+}
+for(const alias of ['yennayer','nouvel-an-kabyle','nouvel-an-amazigh']) assert.equal(F.choisir('?fete='+alias).id,'yennayer');
+assert.equal(F.choisir('?fete=epiphanie',new Date(2027,0,12,12)).id,'epiphanie');
+assert.equal(F.choisir('?fete=0',new Date(2027,0,12,12)),null);
+const dom=new JSDOM('<img id="medallion-web">',{url:'https://lacollinegambetta.com/',runScripts:'outside-only'});
+const w=dom.window;let tick;w.setInterval=fn=>{tick=fn;};w.__festivalDate='2027-01-11T12:00:00Z';
+w.eval(source.replace('function aujourdhuiParis() {','function aujourdhuiParis() { if(global.__festivalDate)return new Date(global.__festivalDate);'));
+w.FeteMedaillon.applique();assert(w.document.documentElement.classList.contains('fete-epiphanie-active'));
+w.__festivalDate='2027-01-12T12:00:00Z';tick();
+assert(w.document.documentElement.classList.contains('fete-yennayer-active'));
+assert(!w.document.documentElement.classList.contains('fete-epiphanie-active'),'couronnes masquées le 12');
+assert(w.document.getElementById('medallion-web').src.includes('medaillon-logo-yennayer.svg'));
+w.__festivalDate='2027-01-13T12:00:00Z';tick();assert(w.document.documentElement.classList.contains('fete-epiphanie-active'));
+assert(!w.document.documentElement.classList.contains('fete-yennayer-active'));dom.window.close();
+const svg=file=>new JSDOM(fs.readFileSync(file,'utf8'),{contentType:'image/svg+xml'}).window.document;
+const original=svg('assets/cover/medaillon-logo-noir-brillant.svg'),logo=svg('assets/cover/medaillon-logo-yennayer.svg');
+assert.equal(logo.querySelector('#texte').getAttribute('d'),original.querySelector('#texte').getAttribute('d'),'lettrage original conservé');
+const oldGold=original.querySelector('#or').getAttribute('d').match(/[Mm][^Mm]*/g);
+assert.equal(logo.querySelector('#or').getAttribute('d'),oldGold.filter((_,i)=>i!==4&&i!==5).join(''),'cercles et ornements conservés, arbre remplacé');
+assert(logo.querySelector('#yennayer-olive-tree'));assert(logo.querySelector('#yennayer-yaz'));
+assert.equal(logo.querySelectorAll('#yennayer-background rect').length,3);
+assert(logo.querySelectorAll('#yennayer-olive-leaves ellipse').length>=20,'olives présentes');
+assert(!logo.querySelector('#feuillage'),'ancien feuillage retiré');
+assert(logo.querySelector('style').textContent.includes('prefers-reduced-motion:reduce'));
+for(const page of ['index.html','reservation.html','mentions-legales.html','confidentialite.html','404.html'])assert(fs.readFileSync(page,'utf8').includes('fetes-medaillon.js?v=20261104-yennayer'));
+console.log('✓ Yennayer : 12 janvier exclusivement, priorité 2024–2040, aperçus, retour Épiphanie/couronnes, olivier/olives/ⵣ/drapeau et lettrage préservé.');

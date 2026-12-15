@@ -40,7 +40,7 @@ assert.equal(noStorage.url('home').searchParams.get('noel'), '1');
 back.dom.window.dispatchEvent(new back.dom.window.CustomEvent('lcg-lang-changed', { detail: { lang: 'es' } }));
 assert.equal(back.url('home').searchParams.get('lang'), 'es');
 for (const test of [first, back, disabled, fresh, ref, noStorage]) test.dom.window.close();
-// Vérifie les 14 fêtes et chacun des raccourcis du registre, y compris =0.
+// Vérifie toutes les fêtes et chacun des raccourcis du registre, y compris =0.
 let catalog = run('index.html');
 let count = 0;
 for (const festival of catalog.dom.window.FeteMedaillon.fetes) {
