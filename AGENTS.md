@@ -45,6 +45,8 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 
 ## Couronnes de l’Épiphanie
 
-- Demande distincte du décor plein écran : pas de pluie de couronnes. Grande couronne posée sur toute la largeur du haut du médaillon de garde ; couronne assortie au-dessus du titre « La Colline » sur la garde et l’en-tête de carte.
-- `assets/epiphanie/couronne.svg` : métal doré à reliefs, bandeau courbe, sertissages rubis/émeraude. `assets/css/epiphanie.css` ; trois images décoratives dans `index.html`, sans texte ni modification du logo source/PDF.
+- Demande distincte du décor plein écran : pas de pluie de couronnes. Grande couronne posée sur toute la largeur du haut du médaillon de garde ; aucune couronne au-dessus du titre de garde (une seule sur cette page). La couronne du titre de l’en-tête de carte reste conservée.
+- `assets/epiphanie/couronne.svg` : métal doré à reliefs, bandeau courbe, sertissages rubis/émeraude. `assets/css/epiphanie.css` ; deux images décoratives dans `index.html`, sans texte ni modification du logo source/PDF.
 - Affichage uniquement via `html.fete-epiphanie-active` (2–14 janvier ou `?fete=epiphanie`), masqué à l’impression et dans la carte imprimable. Préserver les clics et les traductions des titres. Test : `NODE_PATH=/home/user/.cache/i18n-test/node_modules node tools/check_epiphanie.cjs`.
+
+- Couronne de garde : largeur 76 % du cadre, centrée (gauche 12 %), haut −1 % ; le bandeau chevauche l’arc du logo intérieur (diamètre 64,5 % du cadre), plutôt que flotter au-dessus.
