@@ -11,9 +11,9 @@ for(const width of [167,358,612,640])for(const height of [250,420,844]){
 frame.style.width='123px';print=true;context.sizeCoverMedallion();assert.equal(frame.style.width,'123px','aucun changement en carte imprimable');
 print=false;section.style.display='none';context.sizeCoverMedallion();assert.equal(frame.style.width,'123px','garde masquée inchangée');
 const css=fs.readFileSync('assets/css/cover-medallion-size.css','utf8');
-assert(css.includes('@media screen'));assert(css.includes('width:100%!important'));assert(css.includes('aspect-ratio:1 / 1!important'));assert(!css.includes('100svh -'));assert(html.includes('cover-medallion-size.css?v=2'));
+assert(css.includes('@media screen'));assert(css.includes('width:100%!important'));assert(css.includes('aspect-ratio:1 / 1!important'));assert(!css.includes('100svh -'));assert(html.includes('cover-medallion-size.css?v=3'));
 console.log('✓ Médaillon : dimension fondée sur la largeur à toute hauteur, carré, garde défilante, exclusion impression et vue masquée.');
 
-assert(css.includes('width:min(100%,488px)!important'));
-assert(css.includes('width:min(100%,372px)!important'));
+assert(css.includes('width:min(100%,380px)!important'));
+assert(css.includes('width:min(100%,300px)!important'));
 assert(css.includes('@media (max-width:640px)'));

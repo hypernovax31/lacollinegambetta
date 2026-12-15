@@ -77,6 +77,6 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 
 ## Taille du médaillon de garde et zoom
 
-- `assets/css/cover-medallion-size.css` (écran uniquement) impose un cadre carré occupant la largeur utile de son conteneur (dimensions de référence : plafond de 488 px sur grand écran, 372 px sous 640 px de largeur). La garde grandit et le document défile si la hauteur ne suffit pas.
+- `assets/css/cover-medallion-size.css` (écran uniquement) impose un cadre carré occupant la largeur utile de son conteneur (dimensions de référence : plafond compact de 380 px sur grand écran, 300 px sous 640 px de largeur). La garde grandit et le document défile si la hauteur ne suffit pas.
 - `sizeCoverMedallion()` dans `index.html` suit uniquement `cont.clientWidth` : ne jamais reprendre un budget calculé en retranchant titre/bouton/pied de la hauteur d’écran. Cela faisait rétrécir le logo au zoom ou avec de grands caractères. Exclure `carte-doc` et les vues masquées ; écritures conditionnelles pour stabiliser ResizeObserver.
 - Test logique : `node tools/check_cover_medallion_width.cjs`. Test Chromium optionnel : `tools/check_cover_medallion_size.cjs` (playwright + @sparticuz/chromium, bibliothèques système nécessaires). Dans le sandbox de cette retouche, le test navigateur n’a pas pu démarrer : `libnspr4.so` manquante ; ne pas présenter les simulations de zoom comme une validation Safari réelle.
