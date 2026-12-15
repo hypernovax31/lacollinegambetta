@@ -9,7 +9,7 @@
   }
   html:not(.carte-doc) #cover-section .medallion-container {
     flex:0 0 auto!important;
-    width:min(100%,640px)!important;
+    width:min(100%,488px)!important;
     height:auto!important;
     min-height:0!important;
     max-height:none!important;
@@ -23,5 +23,10 @@
     max-height:none!important;
     aspect-ratio:1 / 1!important;
     flex:0 0 auto!important;
+  }
+  @media (max-width:640px) {
+    html:not(.carte-doc) #cover-section .medallion-container {
+      width:min(100%,372px)!important;
+    }
   }
 }
