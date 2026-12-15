@@ -1,1 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 105" fill="none"><defs><radialGradient id="fur" cx="40%" cy="25%"><stop stop-color="#fff9ed"/><stop offset=".5" stop-color="#dfd5c3"/><stop offset="1" stop-color="#a89d8b"/></radialGradient><linearGradient id="ear" x2="1" y2="1"><stop stop-color="#e6c4b8"/><stop offset="1" stop-color="#bb968e"/></linearGradient></defs><path d="M104 45C88 30 87 6 93 5Q106 9 114 40M113 43C110 23 119 3 125 5Q132 16 122 45" fill="url(#fur)" stroke="#b5a998" stroke-width=".8"/><path d="M102 34Q92 16 95 11Q103 16 108 35M117 34Q117 18 123 12Q126 22 121 36" stroke="url(#ear)" stroke-width="3" stroke-linecap="round"/><ellipse cx="30" cy="65" rx="13" ry="12" fill="#f5eddd"/><path d="M38 72C29 49 40 36 64 38Q84 36 96 49L108 43Q128 39 135 56L142 62Q145 69 133 72L119 75L108 86L109 94L132 96Q137 101 128 102H101L89 85L75 90Q64 100 40 100L28 97Q26 92 37 90L49 86Z" fill="url(#fur)" stroke="#b6ab9b" stroke-width=".8"/><path d="M63 61C43 57 37 79 55 88L68 90M96 62L107 79L102 94M39 95H58" stroke="#a79c89" stroke-width="1.1" stroke-linecap="round"/><ellipse cx="125" cy="56" rx="2.2" ry="2.8" fill="#443e38"/><circle cx="125.5" cy="55" r=".7" fill="#fff8e9"/><path d="M139 63L142 64L139 67Z" fill="#a87876"/><path d="M134 70Q130 73 128 70M135 68L149 65M135 70L148 72" stroke="#948b80" stroke-width=".6" stroke-linecap="round"/><path d="M47 46Q64 38 79 47M45 50L52 48M58 43L64 46" stroke="#fffaf0" stroke-width="1.2" stroke-linecap="round" opacity=".8"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" fill="none">
+<defs>
+ <radialGradient id="fur" cx="35%" cy="22%"><stop stop-color="#fff9ed"/><stop offset=".55" stop-color="#ded3c0"/><stop offset="1" stop-color="#a59a86"/></radialGradient>
+ <linearGradient id="inner-ear" x2="1" y2="1"><stop stop-color="#e6c4b8"/><stop offset="1" stop-color="#b79189"/></linearGradient>
+</defs>
+<style>
+ .rear-leg{transform-origin:57px 72px;animation:rear-stride .48s ease-in-out infinite}
+ .fore-leg{transform-origin:99px 72px;animation:fore-stride .48s ease-in-out infinite}
+ .ankle{transform-origin:56px 95px;animation:ankle .48s ease-in-out infinite}
+ .far{animation-delay:-.12s;opacity:.75}
+ .ears{transform-origin:116px 49px;animation:ears .48s ease-in-out infinite}
+ .tail{transform-origin:31px 68px;animation:tail .48s ease-in-out infinite}
+ @keyframes rear-stride{0%,100%{transform:rotate(-23deg)}42%{transform:rotate(31deg)}72%{transform:rotate(8deg)}}
+ @keyframes fore-stride{0%,100%{transform:rotate(28deg)}40%{transform:rotate(-32deg)}75%{transform:rotate(-8deg)}}
+ @keyframes ankle{0%,100%{transform:rotate(25deg)}45%{transform:rotate(-30deg)}}
+ @keyframes ears{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-10deg)}}
+ @keyframes tail{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(9deg)}}
+ @media(prefers-reduced-motion:reduce){.rear-leg,.fore-leg,.ankle,.ears,.tail{animation:none!important}}
+</style>
+<!-- Les membres éloignés passent derrière le corps. -->
+<g class="rear-leg far" fill="#b4aa97"><ellipse cx="58" cy="81" rx="13" ry="17"/><path d="M51 87L48 101L27 105Q23 111 34 112L59 108L66 91Z"/></g>
+<g class="fore-leg far"><path d="M95 69Q101 66 104 74L109 96L127 101Q134 107 124 109L100 105L90 80Z" fill="#b3a996"/></g>
+<g class="tail"><ellipse cx="31" cy="67" rx="13" ry="12" fill="#f4eddd"/><path d="M23 63Q25 58 30 58" stroke="#fffbed" stroke-width="1.4" stroke-linecap="round"/></g>
+<!-- Dos arqué et croupe : les pattes sont des pièces séparées, non un dessin figé. -->
+<path d="M37 78C26 52 44 37 65 39Q87 37 103 55L109 72Q105 90 84 93L57 94Q40 92 37 78Z" fill="url(#fur)" stroke="#b6aa96" stroke-width=".8"/>
+<path d="M44 49Q60 39 79 47" stroke="#fff9ec" stroke-width="1.5" stroke-linecap="round"/>
+<g class="rear-leg" fill="url(#fur)" stroke="#a79a85" stroke-width=".8">
+ <ellipse cx="57" cy="78" rx="18" ry="20"/>
+ <g class="ankle"><path d="M48 86Q43 95 51 99L31 103Q23 109 35 111L62 108Q69 104 66 96L65 86Z"/><path d="M33 106H49M57 98L61 91" stroke="#998e7c" stroke-width=".8"/></g>
+</g>
+<g class="fore-leg" fill="url(#fur)" stroke="#aa9d88" stroke-width=".8"><path d="M94 69Q103 65 105 76L105 96L124 100Q132 104 126 108L101 107Q94 106 94 97L90 80Z"/><path d="M110 103L123 104" stroke="#968975" stroke-width=".8"/></g>
+<!-- Cou et tête de profil, œil petit, museau et vibrisses fins. -->
+<path d="M95 66L104 47Q115 39 129 48Q137 52 138 61L148 68Q150 75 139 78L123 81Q112 83 103 76Z" fill="url(#fur)" stroke="#b3a58f" stroke-width=".8"/>
+<g class="ears"><path d="M107 51C93 35 91 10 98 7Q110 11 119 46M116 48C114 26 124 5 131 8Q138 20 126 51" fill="url(#fur)" stroke="#b7a993" stroke-width=".8"/><path d="M107 38Q97 19 100 14Q108 21 113 41M122 39Q121 23 129 15Q131 26 125 42" stroke="url(#inner-ear)" stroke-width="3" stroke-linecap="round"/></g>
+<ellipse cx="131" cy="60" rx="2" ry="2.5" fill="#443d33"/><circle cx="131.5" cy="59.2" r=".65" fill="#fff9eb"/>
+<path d="M145 69L149 70L146 73Z" fill="#a67d77"/><path d="M140 76Q136 79 132 76M139 73L157 69M139 75L156 78" stroke="#948875" stroke-width=".6" stroke-linecap="round"/>
+</svg>

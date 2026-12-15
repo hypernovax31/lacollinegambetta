@@ -8,10 +8,16 @@ const window={innerWidth:1000,innerHeight:844,FeteMedaillon:{choisir:()=>({id:ho
 function fire(){const[id,t]=[...timers][0];timers.delete(id);t.fn();return t.ms;}
 vm.runInNewContext(fs.readFileSync('assets/js/paques.js','utf8'),{window,document,location:{search:'?fete=paques'},Math:{random:()=>random,max:Math.max,min:Math.min}});
 assert.equal(nodes.length,1);assert.equal(nodes[0].children.length,31);events.tick();assert.equal(timers.size,1);
-fire();assert.equal(nodes.length,2);let track=nodes[1].children[0];assert.equal(track.children.length,4,'deux trous et deux lapins');
-assert(track.children[2].style.cssText.includes('--face:1'));assert(track.children[3].style.cssText.includes('--face:-1'));
-assert(track.children[0].src.includes('terrier.svg'));assert(track.children[2].children[0].src.includes('lapin.svg'));
-fire();assert.equal(nodes.length,1);random=.8;fire();assert.equal(nodes[1].children[0].children.length,3,'deux trous et un lapin');
+fire();assert.equal(nodes.length,2);let track=nodes[1].children[0];
+assert.equal((track.innerHTML.match(/class="easter-articulated-rabbit"/g)||[]).length,1,'un seul lapin');
+assert.equal((track.innerHTML.match(/terrier.svg/g)||[]).length,2,'deux vrais terriers');
+assert(track.innerHTML.includes('mask="url(#easter-ground-mask)"'),'passage masqué sous le sol');
+assert(track.innerHTML.includes('lapin.svg?v=2'));
+const firstDeparture=track.style['--depart'],firstArrival=track.style['--arrive'];
+assert(Number.parseFloat(track.style['--cross'])<5,'course accélérée');
+fire();assert.equal(nodes.length,1);fire();track=nodes[1].children[0];
+assert.equal(track.style['--depart'],firstArrival);assert.equal(track.style['--arrive'],firstDeparture);
+assert.equal((track.innerHTML.match(/class="easter-articulated-rabbit"/g)||[]).length,1);
 document.hidden=true;events.visibilitychange();assert.equal(nodes.length,0);assert.equal(timers.size,0);
 document.hidden=false;events.visibilitychange();assert.equal(nodes.length,1);
 reduced=true;events.motion();assert.equal(nodes.length,0);assert.equal(timers.size,0);
@@ -21,7 +27,14 @@ holiday='noel';events.tick();assert.equal(nodes.length,0);
 holiday='paques';carte=true;events.tick();assert.equal(nodes.length,0);
 carte=false;window.innerWidth=390;events.resize();assert.equal(nodes[0].children.length,19);
 for(const page of ['index.html','reservation.html','mentions-legales.html','confidentialite.html','404.html']){
- const html=fs.readFileSync(page,'utf8');assert(html.includes('paques.js?v=1'));assert(html.includes('paques.css?v=1'));
+ const html=fs.readFileSync(page,'utf8');assert(html.includes('paques.js?v=2'));assert(html.includes('paques.css?v=2'));
 }
 const css=fs.readFileSync('assets/css/paques.css','utf8');assert(css.includes('pointer-events:none'));assert(css.includes('prefers-reduced-motion:reduce'));assert(css.includes('@media print'));
-console.log('✓ Pâques : fleurs/œufs continus, un ou deux lapins, deux terriers, sens alternés, cycle de vie, densité mobile, cinq pages.');
+console.log('✓ Pâques : fleurs/œufs continus, un seul lapin articulé, deux terriers, sens alternés, cycle de vie, densité mobile, cinq pages.');
+
+const rabbit=fs.readFileSync('assets/paques/lapin.svg','utf8');
+for(const joint of ['rear-leg','fore-leg','ankle','ears'])assert(rabbit.includes('class="'+joint));
+for(const animation of ['rear-stride','fore-stride','ankle','ears'])assert(rabbit.includes('@keyframes '+animation));
+assert(css.includes('18%{transform:translate(var(--depart),var(--surface))}'));
+assert(css.includes('100%{transform:translate(var(--arrive),var(--underground))}'));
+assert(rabbit.includes('prefers-reduced-motion:reduce'));

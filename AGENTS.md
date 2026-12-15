@@ -106,6 +106,8 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 ## Décor de Pâques
 
 - `assets/paques/{oeuf,fleur,lapin,terrier}.svg`, `assets/css/paques.css`, `assets/js/paques.js`, inclus dans les cinq pages. **Aucune plume** : œufs décorés et fleurs printanières en dérive lente continue. 25 fleurs + 6 œufs PC ; 15 + 4 mobile.
-- À intervalles espacés, deux trous de terrier apparaissent dans le viewport ; un lapin traverse, ou deux passages successifs opposés, avec bondissement et miroir selon la direction. Traversées 8–11 s ; première visite 5–8 s puis pauses 23–38 s. Les sens alternent. Terriers et lapins disparaissent ensuite ; seuls œufs/fleurs restent continus.
+- À intervalles espacés, deux trous de terrier apparaissent dans le viewport ; un seul lapin par passage, avec pattes avant/arrière, chevilles et oreilles réellement animées dans le SVG. Émergence verticale, course puis plongée dans le second trou, avec masque SVG du sol et rebords au premier plan. Traversées accélérées 3,8–4,6 s ; première visite 5–8 s puis pauses 23–38 s. Les sens alternent. Terriers et lapins disparaissent ensuite ; seuls œufs/fleurs restent continus.
 - Retrait de tous les acteurs et minuteries au masquage/sortie/resize ; fond transparent, aucun clic capturé, mouvement réduit et impression respectés. Calendrier partagé Pâques (J−8 à J+7), aperçu `?fete=paques`. Aucun changement du médaillon, de sa signature, du logo original ou du PDF.
 - Test : `node tools/check_paques.cjs` ; XML des quatre SVG contrôlé. Possibilité de retirer ce décor indépendamment des autres fêtes via les deux inclusions et ces fichiers autonomes.
+
+- Pâques : ne plus faire glisser un lapin figé ni afficher deux lapins. Le même point sert au centre du trou et au départ/arrivée du trajet ; le corps doit disparaître **sous** le sol, pas en fondu hors de l’écran. Conserver les œufs/fleurs sans changement.

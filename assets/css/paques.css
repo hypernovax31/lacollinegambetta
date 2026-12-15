@@ -5,14 +5,17 @@
 @keyframes easter-fall {0%{transform:translate3d(-4vw,-100px,0) rotate(-12deg);opacity:0}8%,90%{opacity:.8}40%{transform:translate3d(9vw,40dvh,0) rotate(25deg)}100%{transform:translate3d(17vw,calc(100dvh + 100px),0) rotate(50deg);opacity:0}}
 @keyframes easter-turn {from{transform:perspective(300px) rotateY(-20deg) rotate(-9deg)}to{transform:perspective(300px) rotateY(40deg) rotate(12deg)}}
 .easter-burrows {z-index:9960;animation:easter-episode var(--episode) both}
-.easter-track {position:absolute;left:32px;right:32px;height:100px;overflow:hidden}
-.easter-hole {position:absolute;width:64px;height:auto;top:74px;z-index:3}
-.easter-hole.is-left {left:0}.easter-hole.is-right {right:0}
-.easter-rabbit {position:absolute;left:0;top:18px;width:85px;z-index:2;animation:easter-cross var(--cross) linear var(--start) both;will-change:transform}
-.easter-rabbit img {display:block;width:100%;height:auto;animation:easter-hop .7s ease-in-out infinite;transform-origin:50% 90%}
-@keyframes easter-cross {0%{transform:translateX(var(--from)) scale(.6);opacity:0}12%{transform:translateX(var(--inside-from)) scale(1);opacity:1}88%{transform:translateX(var(--inside-to)) scale(1);opacity:1}100%{transform:translateX(var(--to)) scale(.6);opacity:0}}
-@keyframes easter-hop {0%,100%{transform:translateY(8px) scaleX(var(--face)) rotate(2deg)}45%{transform:translateY(-7px) scaleX(var(--face)) rotate(-4deg)}}
+.easter-track {position:absolute;left:16px;right:16px;height:150px;overflow:visible}
+.easter-scene {display:block;width:100%;height:150px;overflow:hidden}
+.easter-runner {transform-origin:0 0;animation:easter-emerge-run-dive var(--cross) linear .35s both;will-change:transform}
+.easter-bounds {animation:easter-gallop .48s ease-in-out infinite;transform-origin:0 60px}
+@keyframes easter-emerge-run-dive {
+  0%,4%{transform:translate(var(--depart),var(--underground))}
+  18%{transform:translate(var(--depart),var(--surface))}
+  82%{transform:translate(var(--arrive),var(--surface))}
+  100%{transform:translate(var(--arrive),var(--underground))}
+}
+@keyframes easter-gallop {0%,100%{transform:translateY(2px)}45%{transform:translateY(-7px)}}
 @keyframes easter-episode {0%,100%{opacity:0}6%,94%{opacity:1}}
-@media(max-width:600px){.easter-track{left:18px;right:18px}.easter-rabbit{width:68px;top:29px}.easter-hole{width:50px;top:76px}}
 @media print {#easter-decor,.easter-burrows {display:none!important}}
 @media(prefers-reduced-motion:reduce){#easter-decor,.easter-burrows {display:none!important}}

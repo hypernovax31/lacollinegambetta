@@ -10,18 +10,27 @@
  function img(file){var image=document.createElement('img');image.src='assets/paques/'+file+'.svg?v=1';image.alt='';image.draggable=false;return image;}
  function visit(){
   next=0;if(!allowed())return;
-  var count=Math.random()<.4?2:1,duration=rand(8,11),episode=count*duration+(count-1)*.8+1;
+  // Une seule course, plus vive ; les mêmes centres servent aux trous et au trajet.
+  var duration=rand(3.8,4.6),episode=duration+.9;
   burrows=document.createElement('div');burrows.className='easter-burrows';burrows.setAttribute('aria-hidden','true');burrows.style.setProperty('--episode',episode+'s');
   var track=document.createElement('div');track.className='easter-track';
-  track.style.top=Math.max(12,Math.min(window.innerHeight-120,window.innerHeight*rand(.32,.66)))+'px';
-  var compact=window.innerWidth<600,width=Math.max(80,window.innerWidth-(compact?36:64));
-  ['left','right'].forEach(function(side){var hole=img('terrier');hole.className='easter-hole is-'+side;track.appendChild(hole);});
+  track.style.top=Math.max(12,Math.min(window.innerHeight-160,window.innerHeight*rand(.32,.63)))+'px';
+  var width=Math.max(160,window.innerWidth-32),ground=108;
+  var left=38,right=width-38,rabbitWidth=window.innerWidth<600?76:96,rabbitHeight=rabbitWidth*.75;
   lastDirection=!lastDirection;
-  for(var i=0;i<count;i++){
-   var right=i? !lastDirection:lastDirection,rabbit=document.createElement('div');rabbit.className='easter-rabbit';
-   rabbit.style.cssText='--cross:'+duration+'s;--start:'+(i*(duration+.8)+.4)+'s;--from:'+(right?-85:width)+'px;--to:'+(right?width:-85)+'px;--inside-from:'+(right?8:width-85)+'px;--inside-to:'+(right?width-85:8)+'px;--face:'+(right?1:-1)+';';
-   rabbit.appendChild(img('lapin'));track.appendChild(rabbit);
-  }
+  var departure=lastDirection?left:right,arrival=lastDirection?right:left;
+  track.style.setProperty('--depart',departure+'px');track.style.setProperty('--arrive',arrival+'px');
+  track.style.setProperty('--surface',(ground-rabbitHeight+3)+'px');track.style.setProperty('--underground',(ground+15)+'px');
+  track.style.setProperty('--cross',duration+'s');
+  // Le masque cache le corps sous le sol ; seules les ouvertures elliptiques le laissent passer.
+  function hole(x){return '<image href="assets/paques/terrier.svg?v=1" x="'+(x-35)+'" y="88" width="70" height="29.4"/>';}
+  function lip(x){return '<path d="M'+(x-29)+' 108Q'+x+' 123 '+(x+29)+' 108L'+(x+27)+' 115Q'+x+' 129 '+(x-27)+' 115Z" fill="#71563c"/><path d="M'+(x-28)+' 109Q'+x+' 123 '+(x+28)+' 109" fill="none" stroke="#ae8a61" stroke-width="1"/>';}
+  track.innerHTML='<svg class="easter-scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' 150" width="'+width+'" height="150">'+
+   '<defs><mask id="easter-ground-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="'+width+'" height="150"><rect width="'+width+'" height="108" fill="white"/>'+
+   '<ellipse cx="'+left+'" cy="108" rx="26" ry="9" fill="white"/><ellipse cx="'+right+'" cy="108" rx="26" ry="9" fill="white"/></mask></defs>'+
+   hole(left)+hole(right)+'<g mask="url(#easter-ground-mask)"><g class="easter-runner"><g class="easter-bounds"><g transform="scale('+(lastDirection?1:-1)+' 1)">'+
+   '<image class="easter-articulated-rabbit" href="assets/paques/lapin.svg?v=2" x="'+(-rabbitWidth/2)+'" y="0" width="'+rabbitWidth+'" height="'+rabbitHeight+'"/></g></g></g></g>'+
+   lip(left)+lip(right)+'</svg>';
   burrows.appendChild(track);document.body.appendChild(burrows);
   end=window.setTimeout(function(){if(burrows)burrows.remove();burrows=null;end=0;plan(false);},episode*1000);
  }
