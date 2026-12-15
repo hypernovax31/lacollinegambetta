@@ -82,3 +82,12 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 - Test logique : `node tools/check_cover_medallion_width.cjs`. Test Chromium optionnel : `tools/check_cover_medallion_size.cjs` (playwright + @sparticuz/chromium, bibliothèques système nécessaires). Dans le sandbox de cette retouche, le test navigateur n’a pas pu démarrer : `libnspr4.so` manquante ; ne pas présenter les simulations de zoom comme une validation Safari réelle.
 
 - Cascade taille médaillon : l’ancienne règle `#cover-section .cover-brand + .medallion-container` a une classe de plus que `#cover-section .medallion-container`. Les règles finales doivent utiliser `#cover-section .cover-page .medallion-container` pour atteindre cette spécificité, puis gagner par ordre de chargement. Média mobile à plat (`@media screen and (max-width:640px)`), pas imbriqué.
+
+## Signatures SVG des 15 fêtes à la place des grains de café
+
+- `tools/seasonal_signatures.py` régénère uniquement les petits motifs en bas des 15 médaillons de fête. Le logo habituel conserve ses trois grains. Les anciens grains (sous-chemins 6–11 de la source) et anciens groupes de motifs placés vers y=1745/1755 sont retirés avant insertion ; opération idempotente.
+- Signature fixe `#seasonal-signature` centrée en (1000,1777), échelle 1,05 ; trois éléments, centre plus haut, aucun texte ni halo. Définitions locales préfixées `signature-`. Ne pas modifier les arbres, fonds ou lettrages en retouchant ces motifs.
+- Motifs validés : ballons or/argent/noir ; couronne/amandes ; blé/olives ; crêpes pliées ; bouton de rose/pétales ; masque/serpentins ; trèfles à trois feuilles ; œufs ; rose/boutons ; clé de sol/notes ; cocarde/rubans ; houblon/orge ; citrouille/feuilles mortes ; raisin/feuilles de vigne ; pomme de pin/sapin.
+- Le générateur Yennayer appelle `decorate(root,'yennayer')` pour préserver sa signature à chaque reconstruction. Retoucher le dessin de fête dans le module, pas seulement dans le SVG généré.
+- Test : `python3 tools/check_seasonal_signatures.py`. `tools/seasonal_signatures_baseline.json` contient les empreintes XML canoniques hors motifs, prises avant cette campagne : prouve que les autres parties de chaque logo ne changent pas. Ne pas régénérer aveuglément ces empreintes pour faire passer un test.
+- Après retouche, actualiser la version du registre de fêtes dans les cinq pages et les URLs d’images de `preview-fetes.html`. Aucun PDF à régénérer.

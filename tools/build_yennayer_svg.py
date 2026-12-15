@@ -37,6 +37,9 @@ medal.insert(1,tree)
 # Feuillage et typographie restent strictement ceux du restaurant.
 text=root.find(".//*[@id='texte']")
 text.set('stroke','#342916');text.set('stroke-width','3');text.set('paint-order','stroke fill');text.set('stroke-linejoin','round')
+# Conserver aussi la signature de fête lors d’une reconstruction.
+from seasonal_signatures import decorate
+decorate(root, 'yennayer')
 output=Path('assets/cover/medaillon-logo-yennayer.svg')
 ET.ElementTree(root).write(output,encoding='utf-8',xml_declaration=True)
 print(f'✓ {output} ({output.stat().st_size:,} octets) ; arbre original, fond tricolore et fibres ⵣ')

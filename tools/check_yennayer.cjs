@@ -25,7 +25,7 @@ const svg=file=>new JSDOM(fs.readFileSync(file,'utf8'),{contentType:'image/svg+x
 const original=svg('assets/cover/medaillon-logo-noir-brillant.svg'),logo=svg('assets/cover/medaillon-logo-yennayer.svg');
 assert.equal(logo.querySelector('#texte').getAttribute('d'),original.querySelector('#texte').getAttribute('d'),'lettrage original conservé');
 const oldGold=original.querySelector('#or').getAttribute('d').match(/[Mm][^Mm]*/g);
-assert.equal(logo.querySelector('#or').getAttribute('d'),oldGold.filter((_,i)=>i!==4&&i!==5).join(''),'cercles et ornements conservés, arbre remplacé');
+assert.equal(logo.querySelector('#or').getAttribute('d'),oldGold.slice(0,4).join(''),'cercles et ornements conservés, arbre remplacé');
 assert(logo.querySelector('#yennayer-original-tree #yennayer-yaz'));
 assert.equal(logo.querySelectorAll('#yennayer-background rect').length,3);
 assert.equal(logo.querySelector('#feuillage').getAttribute('d'),original.querySelector('#feuillage').getAttribute('d'),'feuillage original restauré');
@@ -34,5 +34,5 @@ assert(logo.querySelector('#yennayer-yaz #yennayer-yaz-fibres'),'fibres ⵣ int�
 assert.equal(logo.querySelector('#yennayer-yaz-fibres').getAttribute('stroke'),'url(#lcgGold)');
 assert.deepEqual([...logo.querySelectorAll('#yennayer-background rect')].map(e=>e.getAttribute('fill')),['#0099cc','#009933','#ffdd00']);
 assert.equal(logo.querySelectorAll('#yennayer-background circle').length,0,'aucun voile sur le drapeau');
-for(const page of ['index.html','reservation.html','mentions-legales.html','confidentialite.html','404.html'])assert(fs.readFileSync(page,'utf8').includes('fetes-medaillon.js?v=20261104-yennayer-v4'));
+for(const page of ['index.html','reservation.html','mentions-legales.html','confidentialite.html','404.html'])assert(fs.readFileSync(page,'utf8').includes('fetes-medaillon.js?v=20261104-signatures-v1'));
 console.log('✓ Yennayer : 12 janvier exclusivement, priorité, retour Épiphanie, arbre/collines/feuillage originaux, fibres ⵣ et drapeau.');
