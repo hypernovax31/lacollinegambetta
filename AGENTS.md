@@ -59,3 +59,10 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 - Cupidon SVG autonome (`cupidon.svg`, ailes à rémiges, boucles, drapé ivoire, arc doré) apparaît 4,6 s ponctuellement. Premier passage 7–11 s, suivants 28–45 s. Visible uniquement si le médaillon de garde est entièrement dans le viewport ; pétales seuls sur les autres pages.
 - Flèche SVG (`fleche.svg`) dirigée vers le cœur du médaillon : coordonnées recalculées à la décoche, vol 850 ms et petit battement dessiné à l’impact. Annuler acteurs/trajectoire au scroll ou redimensionnement ; aucun changement du logo source ou PDF.
 - Calendrier partagé 5–16 février ou `?fete=saint-valentin`. Aucune interaction capturée ni texte ajouté ; retrait/annulation onglet masqué et page quittée, pas de décor si mouvement réduit, carte imprimable ou impression. Test : `node tools/check_saint_valentin.cjs`.
+
+## Proposition Mardi gras — entièrement retirable
+
+- Décor SVG plein écran continu, sans séquences : serpentins satinés et rares masques vénitiens (yeux véritablement ajourés via `fill-rule=evenodd`), palette or/violet/émeraude/rubis. Aucun texte ni son ; aucune modification du logo saisonnier existant.
+- Fichiers autonomes : `assets/mardi-gras/masque.svg`, `assets/mardi-gras/serpentin.svg`, `assets/js/mardi-gras.js`, `assets/css/mardi-gras.css`. Deux inclusions dans chacune des cinq pages principales ; retirer ces inclusions et fichiers suffit à supprimer cette proposition sans toucher aux autres fêtes.
+- Suit le calendrier partagé Mardi gras (J−4 à J+1), aperçu `?fete=mardi-gras`. 28 serpentins et 5 masques sur PC, 16 et 3 sur mobile ; densité adaptée au franchissement de 600 px. Chute des rubans 16–26 s, masques 24–34 s ; dérive et oscillation avec départs décalés.
+- Décor transparent, sans interception des clics ; retiré sur onglet masqué/page quittée, désactivé en mouvement réduit, impression et carte imprimable. Test : `node tools/check_mardi_gras.cjs`.

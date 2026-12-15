@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 140" fill="none">
+<defs><linearGradient id="satin" x1="7" y1="0" x2="29" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#87511c"/><stop offset=".25" stop-color="#d8a451"/><stop offset=".5" stop-color="#fff0bb"/><stop offset=".75" stop-color="#d6a04a"/><stop offset="1" stop-color="#915b25"/></linearGradient></defs>
+<!-- Ruban courbe : revers sombres aux changements de direction. -->
+<path d="M20 3C-3 12 36 23 21 34S1 53 20 65S35 84 19 97S5 118 22 136" stroke="#98612b" stroke-width="5" stroke-linecap="round"/>
+<path d="M20 3C-3 12 36 23 21 34S1 53 20 65S35 84 19 97S5 118 22 136" stroke="url(#satin)" stroke-width="4" stroke-linecap="round"/>
+<path d="M20 3Q7 9 17 16M21 34Q9 42 12 48M20 65Q32 73 27 80M19 97Q8 108 13 116" stroke="#fff4cf" stroke-opacity=".65" stroke-width=".8" stroke-linecap="round"/>
+<path d="M21 27Q27 31 21 35M13 55L20 65M25 90L19 97M15 125L22 136" stroke="#8d571e" stroke-opacity=".7" stroke-width="2.4"/>
+</svg>
