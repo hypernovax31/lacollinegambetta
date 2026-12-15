@@ -95,3 +95,10 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 - Correction après revue : Épiphanie sur fond bleu roi lumineux (`#3569dc` → `#18388a`), lettres remplies d’or (`url(#lcgGold)`, pas d’intérieur brun), Chandeleur conserve le fond beurre/caramel. Empreinte hors motif Épiphanie mise à jour uniquement pour ce fond autorisé. Halloween : restaurer les **trois têtes de citrouille originales**, visages/yeux jaunes/dents compris, positions et échelles d’origine ; `ORIGINAL_PUMPKIN` dans le générateur. Ne pas remettre citrouille sans visage et feuilles mortes en signature.
 
 - Signature Noël : trois boules uniquement, centrale dorée plus haute, latérales rubis/émeraude ; collerettes et anneaux fins, reflets doux. Ne pas rétablir rameaux de sapin ou pomme de pin à cet emplacement.
+
+## Essai Saint-Patrick — retrait intégral possible
+
+- Ajout indépendant du médaillon/signature : `assets/saint-patrick/{trefle,piece,lutin}.svg`, `assets/css/saint-patrick.css`, `assets/js/saint-patrick.js`, deux inclusions dans les cinq pages principales. Retirer ces inclusions et fichiers pour annuler l’essai sans changer les autres fêtes.
+- Brise SVG continue plein écran : 24 trèfles à trois feuilles + 3 petites pièces gravées sur PC ; 13 + 2 sur mobile. Dérive diagonale lente 18–30 s, rotation des pièces sur leur tranche, sans son, halo ni interception des clics.
+- Lutin roux en réalisme illustré, veste verte/gilet ivoire, sort d’un chapeau de feutre avec boucle laiton. Apparition de 6 s uniquement si le médaillon de garde est entièrement visible ; chapeau placé près de son bord inférieur et au-dessus du bouton. Premier délai 4–7 s, suivants 25–40 s ; retrait au scroll/resize pour ne pas masquer un autre contenu.
+- Calendrier partagé Saint-Patrick (10–20 mars), aperçu `?fete=saint-patrick`. Arrêt à la sortie/masquage de page, aucun décor si mouvement réduit, carte imprimable ou impression. Test : `node tools/check_saint_patrick.cjs`. Aucun PDF ni logo source modifié.

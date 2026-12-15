@@ -1,0 +1,19 @@
+/* Essai retirable sans toucher aux médaillons ni aux autres fêtes. */
+#stpatrick-breeze {position:fixed;inset:0;z-index:9955;overflow:hidden;pointer-events:none;user-select:none;contain:strict}
+#stpatrick-breeze .sp-particle {position:absolute;top:0;display:block;animation:sp-breeze var(--duration) linear var(--delay) infinite;will-change:transform}
+#stpatrick-breeze img {display:block;width:100%;height:auto;animation:sp-clover var(--sway) ease-in-out var(--delay) infinite alternate}
+#stpatrick-breeze .sp-coin img {animation-name:sp-coin}
+@keyframes sp-breeze {
+  0%{transform:translate3d(-5vw,-100px,0) rotate(-25deg);opacity:0}
+  8%{opacity:var(--opacity)}
+  35%{transform:translate3d(15vw,30dvh,0) rotate(35deg)}
+  65%{transform:translate3d(8vw,65dvh,0) rotate(-12deg)}
+  92%{opacity:var(--opacity)}
+  100%{transform:translate3d(30vw,calc(100dvh + 100px),0) rotate(70deg);opacity:0}
+}
+@keyframes sp-clover {from{transform:perspective(240px) rotateY(-20deg) rotate(-8deg)}to{transform:perspective(240px) rotateY(65deg) rotate(15deg)}}
+@keyframes sp-coin {from{transform:perspective(240px) rotateY(0deg)}to{transform:perspective(240px) rotateY(180deg)}}
+#stpatrick-leprechaun {position:fixed;height:auto;z-index:9965;pointer-events:none;user-select:none;animation:sp-visit 6s both}
+@keyframes sp-visit {0%,100%{opacity:0}10%,86%{opacity:1}}
+@media print {#stpatrick-breeze,#stpatrick-leprechaun {display:none!important}}
+@media(prefers-reduced-motion:reduce){#stpatrick-breeze,#stpatrick-leprechaun {display:none!important}}
