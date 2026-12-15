@@ -8,7 +8,21 @@ const window={innerWidth:1000,innerHeight:844,FeteMedaillon:{choisir:()=>({id:ho
 function fire(){const[id,t]=[...timers][0];timers.delete(id);t.fn();return t.ms;}
 vm.runInNewContext(fs.readFileSync('assets/js/paques.js','utf8'),{window,document,location:{search:'?fete=paques'},Math:{random:()=>random,max:Math.max,min:Math.min}});
 assert.equal(nodes.length,1);assert.equal(nodes[0].children.length,31);events.tick();assert.equal(timers.size,1);
+// Régression scroll mobile : aucun nouveau nœud, tirage aléatoire ou timer sur resize de hauteur.
+const originalLayer=nodes[0],originalParticles=originalLayer.children.slice(),originalTimers=[...timers.keys()];
+const originalMid=originalLayer.style['--fall-mid'],originalEnd=originalLayer.style['--fall-end'];
+for(const height of [780,730,844,790,844]){
+ window.innerHeight=height;events.resize();
+ assert.equal(nodes[0],originalLayer,'le scroll ne recrée pas le décor');
+ assert.deepEqual(nodes[0].children,originalParticles);
+ assert.equal(nodes[0].style['--fall-mid'],originalMid);assert.equal(nodes[0].style['--fall-end'],originalEnd);
+ assert.deepEqual([...timers.keys()],originalTimers);
+}
 fire();assert.equal(nodes.length,2);let track=nodes[1].children[0];
+const runningBurrows=nodes[1],runningTimers=[...timers.keys()];
+window.innerHeight=760;events.resize();assert.equal(nodes[1],runningBurrows,'le scroll ne coupe pas le lapin');
+assert.deepEqual([...timers.keys()],runningTimers);
+
 assert.equal((track.innerHTML.match(/class="easter-articulated-rabbit"/g)||[]).length,1,'un seul lapin');
 assert.equal((track.innerHTML.match(/terrier.svg/g)||[]).length,2,'deux vrais terriers');
 assert(track.innerHTML.includes('mask="url(#easter-ground-mask)"'),'passage masqué sous le sol');
@@ -27,7 +41,7 @@ holiday='noel';events.tick();assert.equal(nodes.length,0);
 holiday='paques';carte=true;events.tick();assert.equal(nodes.length,0);
 carte=false;window.innerWidth=390;events.resize();assert.equal(nodes[0].children.length,19);
 for(const page of ['index.html','reservation.html','mentions-legales.html','confidentialite.html','404.html']){
- const html=fs.readFileSync(page,'utf8');assert(html.includes('paques.js?v=2'));assert(html.includes('paques.css?v=2'));
+ const html=fs.readFileSync(page,'utf8');assert(html.includes('paques.js?v=3'));assert(html.includes('paques.css?v=3'));
 }
 const css=fs.readFileSync('assets/css/paques.css','utf8');assert(css.includes('pointer-events:none'));assert(css.includes('prefers-reduced-motion:reduce'));assert(css.includes('@media print'));
 console.log('✓ Pâques : fleurs/œufs continus, un seul lapin articulé, deux terriers, sens alternés, cycle de vie, densité mobile, cinq pages.');
@@ -38,3 +52,7 @@ for(const animation of ['rear-stride','fore-stride','ankle','ears'])assert(rabbi
 assert(css.includes('18%{transform:translate(var(--depart),var(--surface))}'));
 assert(css.includes('100%{transform:translate(var(--arrive),var(--underground))}'));
 assert(rabbit.includes('prefers-reduced-motion:reduce'));
+
+assert(!css.includes('dvh'),'aucune distance animée dépendante du viewport dynamique');
+assert(css.includes('var(--fall-mid)'));assert(css.includes('var(--fall-end)'));
+console.log('✓ Scroll mobile : hauteur variable sans redémarrage des particules ni du lapin, distances stables.');

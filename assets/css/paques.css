@@ -2,7 +2,7 @@
 #easter-decor {contain:strict}
 .easter-particle {position:absolute;top:0;animation:easter-fall var(--duration) linear var(--delay) infinite;will-change:transform}
 .easter-particle img {display:block;width:100%;height:auto;animation:easter-turn var(--turn) ease-in-out var(--delay) infinite alternate}
-@keyframes easter-fall {0%{transform:translate3d(-4vw,-100px,0) rotate(-12deg);opacity:0}8%,90%{opacity:.8}40%{transform:translate3d(9vw,40dvh,0) rotate(25deg)}100%{transform:translate3d(17vw,calc(100dvh + 100px),0) rotate(50deg);opacity:0}}
+@keyframes easter-fall {0%{transform:translate3d(-4vw,-100px,0) rotate(-12deg);opacity:0}8%,90%{opacity:.8}40%{transform:translate3d(9vw,var(--fall-mid),0) rotate(25deg)}100%{transform:translate3d(17vw,var(--fall-end),0) rotate(50deg);opacity:0}}
 @keyframes easter-turn {from{transform:perspective(300px) rotateY(-20deg) rotate(-9deg)}to{transform:perspective(300px) rotateY(40deg) rotate(12deg)}}
 .easter-burrows {z-index:9960;animation:easter-episode var(--episode) both}
 .easter-track {position:absolute;left:16px;right:16px;height:150px;overflow:visible}

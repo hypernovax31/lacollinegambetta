@@ -111,3 +111,5 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 - Test : `node tools/check_paques.cjs` ; XML des quatre SVG contrôlé. Possibilité de retirer ce décor indépendamment des autres fêtes via les deux inclusions et ces fichiers autonomes.
 
 - Pâques : ne plus faire glisser un lapin figé ni afficher deux lapins. Le même point sert au centre du trou et au départ/arrivée du trajet ; le corps doit disparaître **sous** le sol, pas en fondu hors de l’écran. Conserver les œufs/fleurs sans changement.
+
+- Correctif scroll mobile Pâques : ne jamais reconstruire le décor sur un `resize` de hauteur seule (barre d’adresse mobile). Distance de chute figée en pixels à la création via `--fall-mid`/`--fall-end`, sans `dvh` animé. Seul un changement de largeur reconstruit le décor. Test de régression : plusieurs variations de hauteur doivent conserver les mêmes particules, distances, terriers et minuteries.

@@ -1,7 +1,7 @@
 /* Décor SVG de Pâques : œufs, fleurs et lapins entre deux terriers. */
 (function(){
  'use strict';if(window.__lcgEaster)return;window.__lcgEaster=true;
- var layer=null,burrows=null,next=0,end=0,leaving=false,lastDirection=false;
+ var layer=null,burrows=null,next=0,end=0,leaving=false,lastDirection=false,layoutWidth=window.innerWidth;
  var motion=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
  function rand(a,b){return a+Math.random()*(b-a);}
  function allowed(){var F=window.FeteMedaillon,f=F&&F.choisir(location.search,F.aujourdhui());return !leaving&&!document.hidden&&!(motion&&motion.matches)&&!document.documentElement.classList.contains('carte-doc')&&f&&f.id==='paques';}
@@ -37,6 +37,11 @@
  function reconcile(){
   if(!allowed()){clearVisit();if(layer)layer.remove();layer=null;return;}if(layer)return;
   layer=document.createElement('div');layer.id='easter-decor';layer.setAttribute('aria-hidden','true');
+  // Distance figée pendant le défilement : la barre mobile ne doit pas déplacer les particules.
+  layoutWidth=window.innerWidth;
+  var fallHeight=window.innerHeight;
+  layer.style.setProperty('--fall-mid',(fallHeight*.4)+'px');
+  layer.style.setProperty('--fall-end',(fallHeight+100)+'px');
   var compact=window.innerWidth<600,flowers=compact?15:25,eggs=compact?4:6;
   for(var i=0;i<flowers+eggs;i++){
    var egg=i>=flowers,p=document.createElement('span'),duration=rand(18,29);p.className='easter-particle';
@@ -48,7 +53,12 @@
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',reconcile,{once:true});else reconcile();
  document.addEventListener('visibilitychange',reconcile);
  window.addEventListener('pagehide',function(){leaving=true;reconcile();});window.addEventListener('pageshow',function(){leaving=false;reconcile();});window.addEventListener('popstate',reconcile);
- window.addEventListener('resize',function(){clearVisit();if(layer)layer.remove();layer=null;reconcile();},{passive:true});
+ window.addEventListener('resize',function(){
+  // Safari/Chrome mobiles émettent resize lorsque leurs barres se rétractent au scroll.
+  // Seul un vrai changement de largeur (rotation, redimensionnement) recrée le décor.
+  if(window.innerWidth===layoutWidth)return;
+  layoutWidth=window.innerWidth;clearVisit();if(layer)layer.remove();layer=null;reconcile();
+ },{passive:true});
  if(motion){if(motion.addEventListener)motion.addEventListener('change',reconcile);else if(motion.addListener)motion.addListener(reconcile);}
  window.setInterval(reconcile,60000);
 })();
