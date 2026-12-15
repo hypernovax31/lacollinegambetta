@@ -52,3 +52,10 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 - Couronne de garde : largeur 76 % du cadre, centrée (gauche 12 %), haut −1 % ; le bandeau chevauche l’arc du logo intérieur (diamètre 64,5 % du cadre), plutôt que flotter au-dessus.
 
 - Reflets des cinq pierres : éclats SVG brefs, cycles longs indépendants et intervalles irréguliers (pseudo-aléatoires), sans halo global ni mouvement de la couronne. Désactivés via `prefers-reduced-motion`. Version du SVG dans le HTML à actualiser après retouche.
+
+## Saint-Valentin : pétales et Cupidon
+
+- Décor continu plein écran de pétales SVG veloutés (38 PC / 22 mobile), chute lente 13–22 s, bascule 3D et couleurs rubis/rose. `assets/saint-valentin/petale.svg`, `assets/css/saint-valentin.css`, `assets/js/saint-valentin.js`, inclus dans les cinq pages.
+- Cupidon SVG autonome (`cupidon.svg`, ailes à rémiges, boucles, drapé ivoire, arc doré) apparaît 4,6 s ponctuellement. Premier passage 7–11 s, suivants 28–45 s. Visible uniquement si le médaillon de garde est entièrement dans le viewport ; pétales seuls sur les autres pages.
+- Flèche SVG (`fleche.svg`) dirigée vers le cœur du médaillon : coordonnées recalculées à la décoche, vol 850 ms et petit battement dessiné à l’impact. Annuler acteurs/trajectoire au scroll ou redimensionnement ; aucun changement du logo source ou PDF.
+- Calendrier partagé 5–16 février ou `?fete=saint-valentin`. Aucune interaction capturée ni texte ajouté ; retrait/annulation onglet masqué et page quittée, pas de décor si mouvement réduit, carte imprimable ou impression. Test : `node tools/check_saint_valentin.cjs`.
