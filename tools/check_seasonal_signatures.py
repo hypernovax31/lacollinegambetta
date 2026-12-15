@@ -31,3 +31,17 @@ for event,file in CATALOG.items():
  print('✓ Signature et intégrité hors motif :',event)
 assert hashlib.sha256(Path('assets/cover/medaillon-logo-noir-brillant.svg').read_bytes()).hexdigest()==baseline['original-logo-sha256']
 print('✓ Logo original inchangé ; aucun PDF touché par le générateur.')
+
+# Les deux périodes dorées doivent maintenant se distinguer par leur fond.
+epi=E.parse('assets/cover/medaillon-logo-epiphanie.svg').getroot()
+crepe=E.parse('assets/cover/medaillon-logo-chandeleur.svg').getroot()
+assert [x.get('stop-color') for x in epi.find(".//*[@id='lcgDisc']")]==['#304b78','#22345c','#17223e','#0e1429']
+assert [x.get('stop-color') for x in crepe.find(".//*[@id='lcgDisc']")]==['#fffbe0','#ffec8b','#e9b44c','#b68a20']
+from seasonal_signatures import ORIGINAL_PUMPKIN
+head=E.fromstring(ORIGINAL_PUMPKIN)
+halloween=E.parse('assets/cover/medaillon-logo-halloween.svg').getroot()
+for group in halloween.find(".//*[@id='seasonal-signature']"):
+ assert len(group)==len(head)
+ for actual,expected in zip(group,head):
+  assert actual.tag==expected.tag and actual.attrib==expected.attrib, 'citrouilles originales conservées'
+print('✓ Épiphanie bleu nuit / Chandeleur beurre ; trois visages de citrouille originaux rétablis.')

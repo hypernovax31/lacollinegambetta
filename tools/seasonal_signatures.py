@@ -127,6 +127,9 @@ def cone(p):
   for j in range(n):
    x=(j-(n-1)/2)*12
    path(p,f'M{x-7} {y}Q{x} {y-6} {x+7} {y}Q{x+5} {y+10} {x} {y+10}Q{x-5} {y+10} {x-7} {y}Z',G,stroke='#855b30',stroke_width='.8')
+ORIGINAL_PUMPKIN = '<ns0:g xmlns:ns0="http://www.w3.org/2000/svg">\n  <ns0:ellipse rx="14" ry="12" fill="url(#lcgPumpkin)" stroke="#0a0200" stroke-width="0.6" />\n  <ns0:path d="M-10,0 Q0,-2.8 10,0 Q0,2.8 -10,0" fill="none" stroke="#3a1500" stroke-width="0.5" opacity="0.9" />\n  <ns0:rect x="-1.7" y="-13" width="3.4" height="5" rx="1.2" fill="#1e3a0f" stroke="#0f1f05" stroke-width="0.4" />\n  <ns0:path d="M-7,-3 L-4,2 L-2,-1 Z" fill="#0a0000" /><ns0:path d="M7,-3 L2,-1 L4,2 Z" fill="#0a0000" />\n  <ns0:circle cx="-4.5" cy="-0.2" r="1.4" fill="#ffef00" opacity="0.98" /><ns0:circle cx="4.5" cy="-0.2" r="1.4" fill="#ffef00" opacity="0.98" />\n  <ns0:path d="M-6,5.5 Q0,8.5 6,5.5 Q3,7 0,6.8 Q-3,7 -6,5.5 Z" fill="#0a0000" />\n  <ns0:path d="M-3,6.2 L-2,7.5 L-1,6.3 L0,7.6 L1,6.3 L2,7.5 L3,6.2" fill="#f5f5f5" opacity="0.95" />\n</ns0:g>\n'
+def original_pumpkin(p):
+ for child in E.fromstring(ORIGINAL_PUMPKIN): p.append(child)
 def render(p,event):
  def at(fn,x=0,y=0,scale=1,angle=0,*args,**kwargs):
   g=el(p,'g',transform=f'translate({x} {y}) rotate({angle}) scale({scale})');fn(g,*args,**kwargs)
@@ -143,7 +146,9 @@ def render(p,event):
  elif event=='fete-de-la-musique':at(note,-65,12,.8,-10);at(note,65,12,.8,10);at(note,scale=.9,clef=True)
  elif event=='14-juillet':at(ribbon,-66,18,.75,-20,fill='#2257a0');at(ribbon,66,18,.75,20,fill=RED);at(cockade)
  elif event=='oktoberfest':at(wheat,-64,10,.8,-24);at(wheat,64,10,.8,24);at(hop)
- elif event=='halloween':at(autumn_leaf,-68,14,.75,-40,fill='url(#signature-amber)');at(autumn_leaf,68,14,.75,40,fill=RED);at(pumpkin)
+ elif event=='halloween':
+  # Inversion de la transformation de signature : dimensions/positions d’origine.
+  at(original_pumpkin,-80/1.05,-22/1.05,3/1.05);at(original_pumpkin,0,-32/1.05,3.5/1.05);at(original_pumpkin,80/1.05,-22/1.05,3/1.05)
  elif event=='beaujolais-nouveau':at(vine,-68,10,.8,-32);at(vine,68,10,.8,32);at(grapes)
  elif event=='noel':at(pine,-65,12,.8,-25);at(pine,65,12,.8,25);at(cone)
  else:raise ValueError(event)

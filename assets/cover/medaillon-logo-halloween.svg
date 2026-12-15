@@ -24,4 +24,25 @@
 <radialGradient id="signature-grape" cx="30%" cy="20%"><stop stop-color="#d2a8ce" /><stop offset=".4" stop-color="#824b8c" /><stop offset="1" stop-color="#382443" /></radialGradient>
 <radialGradient id="signature-amber" cx="30%" cy="20%"><stop stop-color="#ffd08a" /><stop offset=".5" stop-color="#d98737" /><stop offset="1" stop-color="#874623" /></radialGradient>
 <radialGradient id="signature-black" cx="30%" cy="20%"><stop stop-color="#8b8393" /><stop offset=".4" stop-color="#3c3543" /><stop offset="1" stop-color="#17161f" /></radialGradient>
-</defs><g id="seasonal-signature" data-event="halloween" transform="translate(1000 1777) scale(1.05)" aria-hidden="true"><g transform="translate(-68 14) rotate(-40) scale(0.75)"><path d="M0 29L-5 19L-18 19L-15 8L-28 0L-17-7L-20-18L-8-16L0-30L8-16L20-18L17-7L28 0L15 8L18 19L5 19Z" fill="url(#signature-amber)" /><path d="M0 27V-22M0 12L-15 0M0 1L13-11" fill="none" stroke="#f4cb8c" stroke-width="1" stroke-linecap="round" opacity=".7" /></g><g transform="translate(68 14) rotate(40) scale(0.75)"><path d="M0 29L-5 19L-18 19L-15 8L-28 0L-17-7L-20-18L-8-16L0-30L8-16L20-18L17-7L28 0L15 8L18 19L5 19Z" fill="url(#signature-ruby)" /><path d="M0 27V-22M0 12L-15 0M0 1L13-11" fill="none" stroke="#f4cb8c" stroke-width="1" stroke-linecap="round" opacity=".7" /></g><g transform="translate(0 0) rotate(0) scale(1)"><ellipse cx="-17" cy="5" rx="12" ry="24" fill="url(#signature-amber)" stroke="#a55d2e" stroke-width="1" /><ellipse cx="17" cy="5" rx="12" ry="24" fill="url(#signature-amber)" stroke="#a55d2e" stroke-width="1" /><ellipse cx="-8" cy="5" rx="15" ry="24" fill="url(#signature-amber)" stroke="#a55d2e" stroke-width="1" /><ellipse cx="8" cy="5" rx="15" ry="24" fill="url(#signature-amber)" stroke="#a55d2e" stroke-width="1" /><ellipse cx="0" cy="5" rx="13" ry="24" fill="url(#signature-amber)" stroke="#a55d2e" stroke-width="1" /><path d="M-4-17Q-9-30 1-33L7-28Q1-24 4-18Z" fill="url(#signature-green)" /><path d="M0-17Q-5 4 0 26" fill="none" stroke="#ffe0a1" stroke-width="1" stroke-linecap="round" opacity=".5" /></g></g></svg>
+</defs><g id="seasonal-signature" data-event="halloween" transform="translate(1000 1777) scale(1.05)" aria-hidden="true"><g transform="translate(-76.19047619047619 -20.952380952380953) rotate(0) scale(2.857142857142857)"><ellipse rx="14" ry="12" fill="url(#lcgPumpkin)" stroke="#0a0200" stroke-width="0.6" />
+  <path d="M-10,0 Q0,-2.8 10,0 Q0,2.8 -10,0" fill="none" stroke="#3a1500" stroke-width="0.5" opacity="0.9" />
+  <rect x="-1.7" y="-13" width="3.4" height="5" rx="1.2" fill="#1e3a0f" stroke="#0f1f05" stroke-width="0.4" />
+  <path d="M-7,-3 L-4,2 L-2,-1 Z" fill="#0a0000" /><path d="M7,-3 L2,-1 L4,2 Z" fill="#0a0000" />
+  <circle cx="-4.5" cy="-0.2" r="1.4" fill="#ffef00" opacity="0.98" /><circle cx="4.5" cy="-0.2" r="1.4" fill="#ffef00" opacity="0.98" />
+  <path d="M-6,5.5 Q0,8.5 6,5.5 Q3,7 0,6.8 Q-3,7 -6,5.5 Z" fill="#0a0000" />
+  <path d="M-3,6.2 L-2,7.5 L-1,6.3 L0,7.6 L1,6.3 L2,7.5 L3,6.2" fill="#f5f5f5" opacity="0.95" />
+</g><g transform="translate(0 -30.476190476190474) rotate(0) scale(3.333333333333333)"><ellipse rx="14" ry="12" fill="url(#lcgPumpkin)" stroke="#0a0200" stroke-width="0.6" />
+  <path d="M-10,0 Q0,-2.8 10,0 Q0,2.8 -10,0" fill="none" stroke="#3a1500" stroke-width="0.5" opacity="0.9" />
+  <rect x="-1.7" y="-13" width="3.4" height="5" rx="1.2" fill="#1e3a0f" stroke="#0f1f05" stroke-width="0.4" />
+  <path d="M-7,-3 L-4,2 L-2,-1 Z" fill="#0a0000" /><path d="M7,-3 L2,-1 L4,2 Z" fill="#0a0000" />
+  <circle cx="-4.5" cy="-0.2" r="1.4" fill="#ffef00" opacity="0.98" /><circle cx="4.5" cy="-0.2" r="1.4" fill="#ffef00" opacity="0.98" />
+  <path d="M-6,5.5 Q0,8.5 6,5.5 Q3,7 0,6.8 Q-3,7 -6,5.5 Z" fill="#0a0000" />
+  <path d="M-3,6.2 L-2,7.5 L-1,6.3 L0,7.6 L1,6.3 L2,7.5 L3,6.2" fill="#f5f5f5" opacity="0.95" />
+</g><g transform="translate(76.19047619047619 -20.952380952380953) rotate(0) scale(2.857142857142857)"><ellipse rx="14" ry="12" fill="url(#lcgPumpkin)" stroke="#0a0200" stroke-width="0.6" />
+  <path d="M-10,0 Q0,-2.8 10,0 Q0,2.8 -10,0" fill="none" stroke="#3a1500" stroke-width="0.5" opacity="0.9" />
+  <rect x="-1.7" y="-13" width="3.4" height="5" rx="1.2" fill="#1e3a0f" stroke="#0f1f05" stroke-width="0.4" />
+  <path d="M-7,-3 L-4,2 L-2,-1 Z" fill="#0a0000" /><path d="M7,-3 L2,-1 L4,2 Z" fill="#0a0000" />
+  <circle cx="-4.5" cy="-0.2" r="1.4" fill="#ffef00" opacity="0.98" /><circle cx="4.5" cy="-0.2" r="1.4" fill="#ffef00" opacity="0.98" />
+  <path d="M-6,5.5 Q0,8.5 6,5.5 Q3,7 0,6.8 Q-3,7 -6,5.5 Z" fill="#0a0000" />
+  <path d="M-3,6.2 L-2,7.5 L-1,6.3 L0,7.6 L1,6.3 L2,7.5 L3,6.2" fill="#f5f5f5" opacity="0.95" />
+</g></g></svg>
