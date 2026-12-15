@@ -1,0 +1,17 @@
+/* Couronnes fixes, sans pluie ni changement du logo : uniquement à l’Épiphanie. */
+.epiphany-crown {display:none!important;pointer-events:none;user-select:none}
+html.fete-epiphanie-active:not(.carte-doc) .epiphany-crown {display:block!important;height:auto;object-fit:contain}
+html.fete-epiphanie-active:not(.carte-doc) #cover-section .medallion-frame {
+  overflow:visible;
+  margin-top:clamp(64px,18vw,120px);
+}
+html.fete-epiphanie-active:not(.carte-doc) .epiphany-crown--medallion {
+  position:absolute;z-index:5;width:100%;max-width:none;
+  left:0;top:-28%;
+}
+html.fete-epiphanie-active:not(.carte-doc) #titre-principal > .epiphany-crown--title,
+html.fete-epiphanie-active:not(.carte-doc) .interior-header > .epiphany-crown--title {
+  position:relative;width:clamp(200px,32vw,380px);max-width:90%;
+  margin:0 auto -3px;align-self:end;justify-self:center;
+}
+@media print {.epiphany-crown {display:none!important}}

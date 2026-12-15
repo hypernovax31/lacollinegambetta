@@ -42,3 +42,9 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 - Réglage Nouvel An : PC 42 confettis / 12 ballons / 144 étincelles ; mobile 24 / 6 / 80. Traversée confettis 9–13 s, ballons 15–21 s ; étincelles 4,5–7,8 s avec scintillement contrasté à deux pics, déphasé aléatoirement.
 
 - Ballons Nouvel An : aspect latex translucide, opacité variable du centre (.43) au bord (.85), reflets diffus distincts et nœud plus dense ; ne pas revenir au remplissage opaque/métallique. Conserver les six couleurs et le mouvement lent.
+
+## Couronnes de l’Épiphanie
+
+- Demande distincte du décor plein écran : pas de pluie de couronnes. Grande couronne posée sur toute la largeur du haut du médaillon de garde ; couronne assortie au-dessus du titre « La Colline » sur la garde et l’en-tête de carte.
+- `assets/epiphanie/couronne.svg` : métal doré à reliefs, bandeau courbe, sertissages rubis/émeraude. `assets/css/epiphanie.css` ; trois images décoratives dans `index.html`, sans texte ni modification du logo source/PDF.
+- Affichage uniquement via `html.fete-epiphanie-active` (2–14 janvier ou `?fete=epiphanie`), masqué à l’impression et dans la carte imprimable. Préserver les clics et les traductions des titres. Test : `NODE_PATH=/home/user/.cache/i18n-test/node_modules node tools/check_epiphanie.cjs`.
