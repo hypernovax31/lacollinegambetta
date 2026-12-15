@@ -34,5 +34,5 @@ assert(logo.querySelector('#yennayer-yaz #yennayer-yaz-fibres'),'fibres ⵣ int�
 assert.equal(logo.querySelector('#yennayer-yaz-fibres').getAttribute('stroke'),'url(#lcgGold)');
 assert.deepEqual([...logo.querySelectorAll('#yennayer-background rect')].map(e=>e.getAttribute('fill')),['#0099cc','#009933','#ffdd00']);
 assert.equal(logo.querySelectorAll('#yennayer-background circle').length,0,'aucun voile sur le drapeau');
-for(const page of ['index.html','reservation.html','mentions-legales.html','confidentialite.html','404.html'])assert(fs.readFileSync(page,'utf8').includes('fetes-medaillon.js?v=20261104-signatures-v2'));
+for(const page of ['index.html','reservation.html','mentions-legales.html','confidentialite.html','404.html'])assert(fs.readFileSync(page,'utf8').includes('fetes-medaillon.js?v=20261104-signatures-v3'));
 console.log('✓ Yennayer : 12 janvier exclusivement, priorité, retour Épiphanie, arbre/collines/feuillage originaux, fibres ⵣ et drapeau.');

@@ -35,7 +35,7 @@ print('✓ Logo original inchangé ; aucun PDF touché par le générateur.')
 # Les deux périodes dorées doivent maintenant se distinguer par leur fond.
 epi=E.parse('assets/cover/medaillon-logo-epiphanie.svg').getroot()
 crepe=E.parse('assets/cover/medaillon-logo-chandeleur.svg').getroot()
-assert [x.get('stop-color') for x in epi.find(".//*[@id='lcgDisc']")]==['#304b78','#22345c','#17223e','#0e1429']
+assert [x.get('stop-color') for x in epi.find(".//*[@id='lcgDisc']")]==['#3569dc','#2454c4','#1c43a6','#18388a']
 assert [x.get('stop-color') for x in crepe.find(".//*[@id='lcgDisc']")]==['#fffbe0','#ffec8b','#e9b44c','#b68a20']
 from seasonal_signatures import ORIGINAL_PUMPKIN
 head=E.fromstring(ORIGINAL_PUMPKIN)
@@ -44,4 +44,6 @@ for group in halloween.find(".//*[@id='seasonal-signature']"):
  assert len(group)==len(head)
  for actual,expected in zip(group,head):
   assert actual.tag==expected.tag and actual.attrib==expected.attrib, 'citrouilles originales conservées'
-print('✓ Épiphanie bleu nuit / Chandeleur beurre ; trois visages de citrouille originaux rétablis.')
+print('✓ Épiphanie bleu roi / Chandeleur beurre ; trois visages de citrouille originaux rétablis.')
+
+assert(epi.find(".//*[@id='texte']").get('fill')=='url(#lcgGold)'), 'texte entièrement doré'
