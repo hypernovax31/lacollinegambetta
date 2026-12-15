@@ -102,3 +102,10 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 - Fichiers : `assets/saint-patrick/{trefle,piece}.svg`, `assets/css/saint-patrick.css`, `assets/js/saint-patrick.js`, inclus dans les cinq pages principales. Aucun changement au médaillon ou à sa signature.
 - Brise SVG plein écran : 24 trèfles à trois feuilles + 3 pièces sur PC ; 13 + 2 sur mobile. Dérive diagonale lente 18–30 s, pièces tournant sur leur tranche. Aucun clic intercepté, son ou halo.
 - Calendrier 10–20 mars, aperçu `?fete=saint-patrick`. Retrait onglet masqué/page quittée ; désactivation mouvement réduit, carte imprimable et impression. Test : `node tools/check_saint_patrick.cjs`.
+
+## Décor de Pâques
+
+- `assets/paques/{oeuf,fleur,lapin,terrier}.svg`, `assets/css/paques.css`, `assets/js/paques.js`, inclus dans les cinq pages. **Aucune plume** : œufs décorés et fleurs printanières en dérive lente continue. 25 fleurs + 6 œufs PC ; 15 + 4 mobile.
+- À intervalles espacés, deux trous de terrier apparaissent dans le viewport ; un lapin traverse, ou deux passages successifs opposés, avec bondissement et miroir selon la direction. Traversées 8–11 s ; première visite 5–8 s puis pauses 23–38 s. Les sens alternent. Terriers et lapins disparaissent ensuite ; seuls œufs/fleurs restent continus.
+- Retrait de tous les acteurs et minuteries au masquage/sortie/resize ; fond transparent, aucun clic capturé, mouvement réduit et impression respectés. Calendrier partagé Pâques (J−8 à J+7), aperçu `?fete=paques`. Aucun changement du médaillon, de sa signature, du logo original ou du PDF.
+- Test : `node tools/check_paques.cjs` ; XML des quatre SVG contrôlé. Possibilité de retirer ce décor indépendamment des autres fêtes via les deux inclusions et ces fichiers autonomes.
