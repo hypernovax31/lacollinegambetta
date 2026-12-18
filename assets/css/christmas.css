@@ -1,0 +1,34 @@
+/* ===== Noël fluide : neige 60fps + traîneau Père Noël ultra-fluide =====
+   Décor partagé, calendrier Noël du site ou ?fete=noel, pause si onglet caché,
+   sans son. Rendu en requestAnimationFrame 60fps pour fluidité maximale. */
+#xmas-snow {
+  position:fixed; inset:0; z-index:9970;
+  display:none; width:100%; height:100%;
+  pointer-events:none;
+  will-change: opacity;
+}
+#xmas-snow.on { display:block; }
+#xmas-sleigh {
+  position:fixed; left:0; top:0; z-index:9980;
+  display:none; pointer-events:none;
+  background:transparent;
+  box-shadow:none;
+  transform:translate(0,0);
+  will-change: transform, opacity;
+  isolation:isolate;
+}
+#xmas-sleigh.on { display:block; }
+#xmas-sleigh img {
+  display:block; width:100%; height:auto;
+  background:transparent;
+  box-shadow:none;
+  filter:none;
+}
+#xmas-sleigh.flip img { transform:scaleX(-1); }
+html.carte-doc #xmas-snow,
+html.carte-doc #xmas-sleigh { display:none !important; }
+@media print {
+  #xmas-snow, #xmas-sleigh { display:none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) { #xmas-snow, #xmas-sleigh { display:none !important; } }

@@ -1,0 +1,115 @@
+# Consignes de maintenance du site
+
+## Traductions obligatoires à chaque modification
+
+À la demande du propriétaire, chaque ajout ou modification de texte du site doit inclure, dans la même livraison, ses traductions dans les 14 langues proposées : en, es, de, it, pt, nl, ar, zh, uk, ja, ko, pl, tr, hi. Le français reste la langue source.
+
+- Mettre à jour `assets/js/i18n.js` et les dictionnaires spécifiques concernés (widgets, horaires, etc.).
+- Vérifier les clés correspondant aux nœuds texte réels : modifier le balisage peut scinder une phrase et invalider une traduction existante.
+- Couvrir les titres, boutons, descriptions, messages, infobulles et libellés d'accessibilité lorsque le moteur les prend en charge ; compléter sa prise en charge si nécessaire.
+- Vérifier la présence des traductions pour les textes touchés dans les 14 langues, ainsi que le retour au français.
+- Actualiser la version du fichier de traductions dans le HTML lorsqu'il change pour éviter les anciennes traductions en cache.
+- Les noms propres, marques, adresses et valeurs numériques ne nécessitent pas de traduction artificielle.
+- Ne pas modifier ni régénérer le PDF téléchargeable sans demande explicite.
+
+Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas un service de traduction automatique des changements faits hors de ces interventions.
+
+## Version visible à chaque publication
+
+- Le pied de la page de garde affiche un code `AAMMJJHHmm`, en heure de Paris.
+- GitHub Pages/Jekyll calcule `build-version.txt` à chaque construction avec `site.time` ; `assets/js/build-version.js` lit ce fichier sans cache. Ne pas remplacer ce mécanisme par l’heure du navigateur.
+- Conserver `_config.yml` (`timezone: Europe/Paris`), le traitement Jekyll de `build-version.txt`, et le numéro discret tout en bas de la page de garde, au bord droit de la fenêtre (marge minimale et safe-area), après les liens légaux dans `#cover-more`, sans le centrer avec « Confidentialité ». Ne pas ajouter `.nojekyll` sans remplacer ce mécanisme.
+- La valeur HTML `2612141618` est le numéro initial demandé et le repli hors ligne/aperçu sans Jekyll. La publication utilise automatiquement le nouvel horodatage, sans commit supplémentaire ni modification du PDF.
+
+- Ce numéro est un repère webmaster : conserver une police neutre très petite (6 px), fine, sans ombre, et une couleur fortement atténuée ; ne pas en faire un badge visible pour les clients.
+
+## Décor de Chandeleur
+
+- Animation autonome : `assets/chandeleur/crepe.svg`, `assets/css/chandeleur.css`, `assets/js/chandeleur.js`, inclus dans les cinq pages principales.
+- Suit `FeteMedaillon` (28 janvier–4 février), aperçu via `?fete=chandeleur`. Ne pas forcer le décor toute l’année. Aucun changement au décor de Noël ni au logo.
+- SVG transparent sans texte, décoratif, sans interaction ; aucun passage si mouvement réduit, retrait lorsque l’onglet est masqué, masqué à l’impression et dans la carte.
+- Test : `node tools/check_chandeleur.cjs`. Pour retirer cette proposition, retirer les deux inclusions des cinq pages et ces trois fichiers autonomes.
+
+- Chandeleur : passages de 4,8 s maximum (entrée/saut/sortie), premier délai 2–5 s puis 12–28 s. Côté et hauteur aléatoires ; poignée extérieure (miroir à gauche uniquement). Arrêter les minuteries à la sortie ou au masquage de page.
+
+## Décor animé du Nouvel An
+
+- `assets/js/nouvel-an.js` génère de petites particules SVG, `assets/css/nouvel-an.css` les anime sur tout le viewport ; inclus dans les cinq pages principales. Indépendant des autres fêtes.
+- Suit le calendrier commun du 26 décembre au 1er janvier, aperçu `?fete=nouvel-an`.
+- En boucle continue de 93 s : 31 s de confettis multicolores qui tombent et virevoltent, 31 s de ballons hélium (or, noir, argent, rubis, émeraude, saphir) qui montent, 31 s de pluie d’étincelles scintillantes. Remplace explicitement les anciens passages latéraux de 4,8 s.
+- Fond transparent sans texte ni son, aucun clic intercepté, densité allégée sur mobile. Aucun décor en mouvement réduit, impression, carte ou onglet masqué. Test : `node tools/check_nouvel_an.cjs`.
+
+- Réglage Nouvel An : PC 42 confettis / 12 ballons / 144 étincelles ; mobile 24 / 6 / 80. Traversée confettis 9–13 s, ballons 15–21 s ; étincelles 4,5–7,8 s avec scintillement contrasté à deux pics, déphasé aléatoirement.
+
+- Ballons Nouvel An : aspect latex translucide, opacité variable du centre (.43) au bord (.85), reflets diffus distincts et nœud plus dense ; ne pas revenir au remplissage opaque/métallique. Conserver les six couleurs et le mouvement lent.
+
+## Couronnes de l’Épiphanie
+
+- Demande distincte du décor plein écran : pas de pluie de couronnes. Grande couronne posée sur toute la largeur du haut du médaillon de garde ; aucune couronne au-dessus du titre de garde (une seule sur cette page). La couronne du titre de l’en-tête de carte reste conservée.
+- `assets/epiphanie/couronne.svg` : métal doré à reliefs, bandeau courbe, sertissages rubis/émeraude. `assets/css/epiphanie.css` ; deux images décoratives dans `index.html`, sans texte ni modification du logo source/PDF.
+- Affichage uniquement via `html.fete-epiphanie-active` (2–14 janvier ou `?fete=epiphanie`), masqué à l’impression et dans la carte imprimable. Préserver les clics et les traductions des titres. Test : `NODE_PATH=/home/user/.cache/i18n-test/node_modules node tools/check_epiphanie.cjs`.
+
+- Couronne de garde : largeur 76 % du cadre, centrée (gauche 12 %), haut −1 % ; le bandeau chevauche l’arc du logo intérieur (diamètre 64,5 % du cadre), plutôt que flotter au-dessus.
+
+- Reflets des cinq pierres : éclats SVG brefs, cycles longs indépendants et intervalles irréguliers (pseudo-aléatoires), sans halo global ni mouvement de la couronne. Désactivés via `prefers-reduced-motion`. Version du SVG dans le HTML à actualiser après retouche.
+
+## Saint-Valentin : pétales et Cupidon
+
+- Décor continu plein écran de pétales SVG veloutés (38 PC / 22 mobile), chute lente 13–22 s, bascule 3D et couleurs rubis/rose. `assets/saint-valentin/petale.svg`, `assets/css/saint-valentin.css`, `assets/js/saint-valentin.js`, inclus dans les cinq pages.
+- Cupidon SVG autonome (`cupidon.svg`, ailes à rémiges, boucles, drapé ivoire, arc doré) apparaît 4,6 s ponctuellement. Premier passage 7–11 s, suivants 28–45 s. Visible uniquement si le médaillon de garde est entièrement dans le viewport ; pétales seuls sur les autres pages.
+- Flèche SVG (`fleche.svg`) dirigée vers le cœur du médaillon : coordonnées recalculées à la décoche, vol 850 ms et petit battement dessiné à l’impact. Annuler acteurs/trajectoire au scroll ou redimensionnement ; aucun changement du logo source ou PDF.
+- Calendrier partagé 5–16 février ou `?fete=saint-valentin`. Aucune interaction capturée ni texte ajouté ; retrait/annulation onglet masqué et page quittée, pas de décor si mouvement réduit, carte imprimable ou impression. Test : `node tools/check_saint_valentin.cjs`.
+
+## Proposition Mardi gras — entièrement retirable
+
+- Décor SVG plein écran continu, sans séquences : serpentins satinés et rares masques vénitiens (yeux véritablement ajourés via `fill-rule=evenodd`), palette or/violet/émeraude/rubis. Aucun texte ni son ; aucune modification du logo saisonnier existant.
+- Fichiers autonomes : `assets/mardi-gras/masque.svg`, `assets/mardi-gras/serpentin.svg`, `assets/js/mardi-gras.js`, `assets/css/mardi-gras.css`. Deux inclusions dans chacune des cinq pages principales ; retirer ces inclusions et fichiers suffit à supprimer cette proposition sans toucher aux autres fêtes.
+- Suit le calendrier partagé Mardi gras (J−4 à J+1), aperçu `?fete=mardi-gras`. 28 serpentins et 5 masques sur PC, 16 et 3 sur mobile ; densité adaptée au franchissement de 600 px. Chute des rubans 16–26 s, masques 24–34 s ; dérive et oscillation avec départs décalés.
+- Décor transparent, sans interception des clics ; retiré sur onglet masqué/page quittée, désactivé en mouvement réduit, impression et carte imprimable. Test : `node tools/check_mardi_gras.cjs`.
+
+## Proposition Yennayer — arbre original restauré, retrait possible
+
+- La version d’olivier redessinée est annulée. `assets/cover/medaillon-logo-yennayer.svg` repart des tracés exacts de l’arbre, des collines, du feuillage et du lettrage du logo restaurant original. Seuls le fond tricolore et les fibres dorées ⵣ du tronc sont adaptés. Aucun changement au logo source ou PDF.
+- Fond bleu `#0099cc`, vert `#009933`, jaune `#ffdd00`, sans voile sombre. Le ⵣ utilise les mêmes filets dorés que le tronc pour former une fusion graphique, pas un emblème posé derrière. Pas d’olivier massif ni de grappes ajoutées.
+- Génération déterministe : `python3 tools/build_yennayer_svg.py`. Objet `yennayer` dans `assets/js/fetes-medaillon.js`, alias `nouvel-an-kabyle`/`nouvel-an-amazigh`. Date unique inchangée : **12 janvier**, date de Paris, priorité sur l’Épiphanie ce jour-là. Le 13 retour automatique à l’Épiphanie et ses couronnes. Logo habituel hors fêtes et autres événements inchangés.
+- Aperçu `?fete=yennayer`, forcer l’Épiphanie via `?fete=epiphanie`. Retrait complet : retirer l’objet du registre, le SVG, le générateur et le test ; l’Épiphanie reprend le 12. Actualiser la version du registre dans les cinq pages.
+- Test : `NODE_PATH=/home/user/.cache/i18n-test/node_modules node tools/check_yennayer.cjs` (dates 2024–2040, transitions et conservation des tracés originaux).
+
+## Taille du médaillon de garde et zoom
+
+- `assets/css/cover-medallion-size.css` (écran uniquement) impose un cadre carré occupant la largeur utile de son conteneur (dimensions de référence : plafond compact de 380 px sur grand écran, 300 px sous 640 px de largeur). La garde grandit et le document défile si la hauteur ne suffit pas.
+- `sizeCoverMedallion()` dans `index.html` suit uniquement `cont.clientWidth` : ne jamais reprendre un budget calculé en retranchant titre/bouton/pied de la hauteur d’écran. Cela faisait rétrécir le logo au zoom ou avec de grands caractères. Exclure `carte-doc` et les vues masquées ; écritures conditionnelles pour stabiliser ResizeObserver.
+- Test logique : `node tools/check_cover_medallion_width.cjs`. Test Chromium optionnel : `tools/check_cover_medallion_size.cjs` (playwright + @sparticuz/chromium, bibliothèques système nécessaires). Dans le sandbox de cette retouche, le test navigateur n’a pas pu démarrer : `libnspr4.so` manquante ; ne pas présenter les simulations de zoom comme une validation Safari réelle.
+
+- Cascade taille médaillon : l’ancienne règle `#cover-section .cover-brand + .medallion-container` a une classe de plus que `#cover-section .medallion-container`. Les règles finales doivent utiliser `#cover-section .cover-page .medallion-container` pour atteindre cette spécificité, puis gagner par ordre de chargement. Média mobile à plat (`@media screen and (max-width:640px)`), pas imbriqué.
+
+## Signatures SVG des 15 fêtes à la place des grains de café
+
+- `tools/seasonal_signatures.py` régénère uniquement les petits motifs en bas des 15 médaillons de fête. Le logo habituel conserve ses trois grains. Les anciens grains (sous-chemins 6–11 de la source) et anciens groupes de motifs placés vers y=1745/1755 sont retirés avant insertion ; opération idempotente.
+- Signature fixe `#seasonal-signature` centrée en (1000,1777), échelle 1,05 ; trois éléments, centre plus haut, aucun texte ni halo. Définitions locales préfixées `signature-`. Ne pas modifier les arbres, fonds ou lettrages en retouchant ces motifs.
+- Motifs validés : ballons or/argent/noir ; couronne/amandes ; blé/olives ; crêpes pliées ; bouton de rose/pétales ; masque/serpentins ; trèfles à trois feuilles ; œufs ; rose/boutons ; clé de sol/notes ; cocarde/rubans ; houblon/orge ; citrouille/feuilles mortes ; raisin/feuilles de vigne ; trois boules de Noël (rubis, or, émeraude).
+- Le générateur Yennayer appelle `decorate(root,'yennayer')` pour préserver sa signature à chaque reconstruction. Retoucher le dessin de fête dans le module, pas seulement dans le SVG généré.
+- Test : `python3 tools/check_seasonal_signatures.py`. `tools/seasonal_signatures_baseline.json` contient les empreintes XML canoniques hors motifs, prises avant cette campagne : prouve que les autres parties de chaque logo ne changent pas. Ne pas régénérer aveuglément ces empreintes pour faire passer un test.
+- Après retouche, actualiser la version du registre de fêtes dans les cinq pages et les URLs d’images de `preview-fetes.html`. Aucun PDF à régénérer.
+
+- Correction après revue : Épiphanie sur fond bleu roi lumineux (`#3569dc` → `#18388a`), lettres remplies d’or (`url(#lcgGold)`, pas d’intérieur brun), Chandeleur conserve le fond beurre/caramel. Empreinte hors motif Épiphanie mise à jour uniquement pour ce fond autorisé. Halloween : restaurer les **trois têtes de citrouille originales**, visages/yeux jaunes/dents compris, positions et échelles d’origine ; `ORIGINAL_PUMPKIN` dans le générateur. Ne pas remettre citrouille sans visage et feuilles mortes en signature.
+
+- Signature Noël : trois boules uniquement, centrale dorée plus haute, latérales rubis/émeraude ; collerettes et anneaux fins, reflets doux. Ne pas rétablir rameaux de sapin ou pomme de pin à cet emplacement.
+
+## Saint-Patrick — brise validée, lutin rejeté et retiré
+
+- Conserver uniquement la brise de trèfles et les pièces dorées, validées par le propriétaire. **Ne pas rétablir le lutin roux ni son chapeau**, jugés insatisfaisants : SVG, CSS et logique d’apparition supprimés.
+- Fichiers : `assets/saint-patrick/{trefle,piece}.svg`, `assets/css/saint-patrick.css`, `assets/js/saint-patrick.js`, inclus dans les cinq pages principales. Aucun changement au médaillon ou à sa signature.
+- Brise SVG plein écran : 24 trèfles à trois feuilles + 3 pièces sur PC ; 13 + 2 sur mobile. Dérive diagonale lente 18–30 s, pièces tournant sur leur tranche. Aucun clic intercepté, son ou halo.
+- Calendrier 10–20 mars, aperçu `?fete=saint-patrick`. Retrait onglet masqué/page quittée ; désactivation mouvement réduit, carte imprimable et impression. Test : `node tools/check_saint_patrick.cjs`.
+
+## Décor de Pâques
+
+- `assets/paques/{oeuf,fleur,lapin,terrier}.svg`, `assets/css/paques.css`, `assets/js/paques.js`, inclus dans les cinq pages. **Aucune plume** : œufs décorés et fleurs printanières en dérive lente continue. 25 fleurs + 6 œufs PC ; 15 + 4 mobile.
+- À intervalles espacés, deux trous de terrier apparaissent dans le viewport ; un seul lapin par passage, avec pattes avant/arrière, chevilles et oreilles réellement animées dans le SVG. Émergence verticale, course puis plongée dans le second trou, avec masque SVG du sol et rebords au premier plan. Traversées accélérées 3,8–4,6 s ; première visite 5–8 s puis pauses 23–38 s. Les sens alternent. Terriers et lapins disparaissent ensuite ; seuls œufs/fleurs restent continus.
+- Retrait de tous les acteurs et minuteries au masquage/sortie/resize ; fond transparent, aucun clic capturé, mouvement réduit et impression respectés. Calendrier partagé Pâques (J−8 à J+7), aperçu `?fete=paques`. Aucun changement du médaillon, de sa signature, du logo original ou du PDF.
+- Test : `node tools/check_paques.cjs` ; XML des quatre SVG contrôlé. Possibilité de retirer ce décor indépendamment des autres fêtes via les deux inclusions et ces fichiers autonomes.
+
+- Pâques : ne plus faire glisser un lapin figé ni afficher deux lapins. Le même point sert au centre du trou et au départ/arrivée du trajet ; le corps doit disparaître **sous** le sol, pas en fondu hors de l’écran. Conserver les œufs/fleurs sans changement.
+
+- Correctif scroll mobile Pâques : ne jamais reconstruire le décor sur un `resize` de hauteur seule (barre d’adresse mobile). Distance de chute figée en pixels à la création via `--fall-mid`/`--fall-end`, sans `dvh` animé. Seul un changement de largeur reconstruit le décor. Test de régression : plusieurs variations de hauteur doivent conserver les mêmes particules, distances, terriers et minuteries.

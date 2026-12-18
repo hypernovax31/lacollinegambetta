@@ -1,0 +1,34 @@
+/* Le zoom doit agrandir le logo, pas le sacrifier au budget vertical.
+   Hauteur naturelle : si titre + cercle + pied dépassent, le document défile. */
+@media screen {
+  html:not(.carte-doc) #cover-section,
+  html:not(.carte-doc) #cover-section .cover-page {
+    height:auto!important;
+    max-height:none!important;
+    overflow:visible!important;
+  }
+  html:not(.carte-doc) #cover-section .cover-page .medallion-container {
+    flex:0 0 auto!important;
+    width:min(100%,380px)!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:visible!important;
+  }
+  html:not(.carte-doc) #cover-section .medallion-container .medallion-frame {
+    width:100%!important;
+    max-width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    aspect-ratio:1 / 1!important;
+    flex:0 0 auto!important;
+  }
+}
+/* Même spécificité que l’ancienne règle .cover-brand + .medallion-container,
+   puis priorité par l’ordre de chargement. Média à plat pour Safari. */
+@media screen and (max-width:640px) {
+  html:not(.carte-doc) #cover-section .cover-page .medallion-container {
+    width:min(100%,300px)!important;
+  }
+}

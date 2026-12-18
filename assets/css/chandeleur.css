@@ -1,0 +1,23 @@
+/* Chaque passage inclut entrée, saut et sortie dans 4,8 secondes. */
+#chandeleur-animation {
+  position:fixed; width:clamp(118px,15vw,180px); z-index:9960;
+  pointer-events:none; user-select:none; background:transparent;
+  animation:chandeleur-pass 4.8s both;
+}
+#chandeleur-animation.from-left {
+  left:max(0px,env(safe-area-inset-left,0px)); --entry:-115%;
+}
+#chandeleur-animation.from-right {
+  right:max(0px,env(safe-area-inset-right,0px)); --entry:115%;
+}
+#chandeleur-animation img {display:block;width:100%;height:auto}
+/* Le SVG a sa poignée à droite : miroir uniquement sur le bord gauche. */
+#chandeleur-animation.from-left img {transform:scaleX(-1)}
+@keyframes chandeleur-pass {
+  0% {opacity:0;transform:translateX(var(--entry))}
+  13%,82% {opacity:1;transform:translateX(0)}
+  100% {opacity:0;transform:translateX(var(--entry))}
+}
+@media(max-width:600px){#chandeleur-animation{width:118px}}
+@media(prefers-reduced-motion:reduce){#chandeleur-animation{display:none!important}}
+@media print{#chandeleur-animation{display:none!important}}

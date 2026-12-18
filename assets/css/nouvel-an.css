@@ -1,0 +1,36 @@
+/* Trois tableaux de trente secondes minimum, en boucle continue sur le viewport. */
+#nouvel-an-animation {
+  position:fixed;inset:0;z-index:9960;overflow:hidden;
+  pointer-events:none;user-select:none;background:transparent;contain:strict;
+}
+#nouvel-an-animation .ny-phase {position:absolute;inset:0;opacity:0;pointer-events:none;animation:ny-phase 93s linear infinite}
+#nouvel-an-animation .ny-balloons-phase {animation-delay:31s}
+#nouvel-an-animation .ny-sparks-phase {animation-delay:62s}
+#nouvel-an-animation .ny-particle {position:absolute;top:0;display:block;animation:ny-fall var(--duration) linear var(--delay) infinite;will-change:transform}
+#nouvel-an-animation svg {display:block;width:100%;height:auto;overflow:visible}
+#nouvel-an-animation .ny-balloon {top:auto;bottom:0;animation-name:ny-rise}
+#nouvel-an-animation .ny-spark svg {animation:ny-glint var(--twinkle) ease-in-out var(--delay) infinite alternate}
+@keyframes ny-phase {
+  0%{opacity:0} 2%,31%{opacity:1} 33.333%,100%{opacity:0}
+}
+@keyframes ny-fall {
+  0%{transform:translate3d(0,-160px,0) rotate(0deg)}
+  25%{transform:translate3d(var(--drift),calc(25dvh - 120px),0) rotate(calc(var(--spin)*.25))}
+  50%{transform:translate3d(0,calc(50dvh - 80px),0) rotate(calc(var(--spin)*.5))}
+  75%{transform:translate3d(var(--drift),calc(75dvh - 40px),0) rotate(calc(var(--spin)*.75))}
+  100%{transform:translate3d(0,100dvh,0) rotate(var(--spin))}
+}
+@keyframes ny-rise {
+  0%{transform:translate3d(0,170px,0) rotate(-5deg)}
+  50%{transform:translate3d(var(--drift),-50dvh,0) rotate(5deg)}
+  100%{transform:translate3d(0,calc(-100dvh - 170px),0) rotate(-5deg)}
+}
+@keyframes ny-glint {
+  0%,100%{opacity:.08;transform:scale(.4)}
+  32%{opacity:.6;transform:scale(.85)}
+  46%{opacity:1;transform:scale(1.4)}
+  60%{opacity:.25;transform:scale(.6)}
+  78%{opacity:1;transform:scale(1.2)}
+}
+@media(prefers-reduced-motion:reduce){#nouvel-an-animation{display:none!important}}
+@media print{#nouvel-an-animation{display:none!important}}

@@ -1,0 +1,17 @@
+/* Carnaval SVG continu : serpentins dominants, masques rares et ajourés. */
+#mardi-gras-decor {position:fixed;inset:0;z-index:9955;overflow:hidden;pointer-events:none;user-select:none;contain:strict}
+#mardi-gras-decor .mg-particle {position:absolute;top:0;display:block;animation:mg-drift var(--duration) linear var(--delay) infinite;will-change:transform}
+#mardi-gras-decor img {display:block;width:100%;height:auto;animation:mg-sway var(--sway) ease-in-out var(--delay) infinite alternate}
+#mardi-gras-decor .mg-ribbon img {transform-origin:50% 10%;animation-name:mg-ribbon-turn}
+@keyframes mg-drift {
+  0%{transform:translate3d(0,-180px,0) rotate(-10deg);opacity:0}
+  8%{opacity:var(--opacity)}
+  35%{transform:translate3d(var(--drift),35dvh,0) rotate(9deg)}
+  70%{transform:translate3d(calc(var(--drift)*.3),70dvh,0) rotate(-7deg);opacity:var(--opacity)}
+  92%{opacity:var(--opacity)}
+  100%{transform:translate3d(var(--drift),calc(100dvh + 180px),0) rotate(12deg);opacity:0}
+}
+@keyframes mg-sway {from{transform:perspective(400px) rotateY(-18deg) rotate(-7deg)}to{transform:perspective(400px) rotateY(24deg) rotate(7deg)}}
+@keyframes mg-ribbon-turn {from{transform:perspective(300px) rotateY(-36deg) rotate(-9deg) scaleY(.94)}to{transform:perspective(300px) rotateY(45deg) rotate(10deg) scaleY(1.04)}}
+@media print {#mardi-gras-decor {display:none!important}}
+@media(prefers-reduced-motion:reduce){#mardi-gras-decor {display:none!important}}

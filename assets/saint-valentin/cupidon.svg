@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 240" fill="none">
+<defs>
+ <radialGradient id="skin" cx="30%" cy="25%" r="80%"><stop stop-color="#ffe9d4"/><stop offset=".55" stop-color="#efbd9d"/><stop offset="1" stop-color="#bf8069"/></radialGradient>
+ <linearGradient id="ivory" x2=".8" y2="1"><stop stop-color="#fffdf3"/><stop offset=".55" stop-color="#ece4d7"/><stop offset="1" stop-color="#aaa0a6"/></linearGradient>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#9e6428"/><stop offset=".35" stop-color="#ffe9a7"/><stop offset=".65" stop-color="#c89441"/><stop offset="1" stop-color="#80501e"/></linearGradient>
+ <radialGradient id="hair" cx="35%" cy="20%"><stop stop-color="#f8d98e"/><stop offset=".6" stop-color="#c8974a"/><stop offset="1" stop-color="#95642e"/></radialGradient>
+</defs>
+<style>.wing{transform-origin:112px 125px;animation:wing 1.7s ease-in-out infinite alternate}.rear{animation-delay:-.7s}@keyframes wing{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}@media(prefers-reduced-motion:reduce){.wing{animation:none}}</style>
+<!-- Ailes : longues rémiges superposées, articulation au niveau de l’omoplate. -->
+<g class="wing rear" opacity=".85" fill="url(#ivory)" stroke="#bcb0a4" stroke-width=".8">
+ <path d="M121 130C94 103 102 57 136 27C144 62 157 103 130 134Z"/>
+ <path d="M124 123Q126 69 137 38Q149 87 131 126Z"/><path d="M117 115Q112 75 130 48Q130 94 124 121Z"/>
+</g>
+<g class="wing" fill="url(#ivory)" stroke="#bcb0a4" stroke-width=".9" stroke-linejoin="round">
+ <path d="M117 133C84 129 55 100 29 42C67 54 108 71 121 102Q128 120 117 133Z"/>
+ <path d="M110 124Q63 105 29 42Q60 66 103 104Z"/><path d="M115 122Q74 91 50 48Q82 67 112 103Z"/>
+ <path d="M118 117Q93 86 76 59Q110 76 122 104Z"/><path d="M116 131Q76 126 49 83Q87 114 113 115Z"/>
+ <path d="M119 130Q96 128 86 111Q110 116 119 114"/>
+ <path d="M39 53Q74 90 101 105M59 60Q90 91 110 105" stroke="white" stroke-opacity=".8"/>
+</g>
+<!-- Jambes et pieds, posture en suspension. -->
+<g fill="url(#skin)" stroke="#b9826c" stroke-width="1">
+ <path d="M112 161Q100 173 87 188L62 191Q51 190 48 198Q51 205 64 201L92 200Q111 188 126 175Z"/>
+ <path d="M133 164Q147 170 145 183L136 205Q139 211 150 213Q157 219 149 223Q133 223 125 213Q121 209 125 198L129 183L116 176Z"/>
+</g>
+<!-- Drapé ivoire, plis et liseré d’or. -->
+<path d="M108 143Q126 151 139 143L147 168L135 182L114 174L101 180L99 164Z" fill="url(#ivory)" stroke="#d0bc9e"/>
+<path d="M109 149L105 168M122 154L116 171M133 153L137 172M101 177L113 171L135 179L145 166" stroke="#b6a18b" stroke-width="1.2"/>
+<path d="M107 146Q125 153 140 146" stroke="url(#gold)" stroke-width="3"/>
+<!-- Torse, cou, bras avant tenant l’arc. -->
+<path d="M118 102Q103 113 105 130L109 148Q125 155 138 145L145 118L135 101Z" fill="url(#skin)" stroke="#bd896f"/>
+<path d="M134 112Q144 107 151 114L171 122L203 118Q212 117 214 124Q211 130 203 129L169 133L143 125" fill="url(#skin)" stroke="#bd896f"/>
+<path d="M124 101L124 111Q135 116 140 106L138 96" fill="url(#skin)"/>
+<!-- Visage de trois quarts : nez, menton, oreille et modelé de la joue. -->
+<path d="M112 73Q115 53 137 58Q155 62 154 79L160 89L154 93Q153 108 140 109Q122 108 117 94Q106 94 108 83Q108 78 113 80Z" fill="url(#skin)" stroke="#bb8067"/>
+<path d="M111 83Q117 80 117 89" stroke="#bb8067" stroke-width="1.2"/>
+<path d="M143 81Q147 79 150 82" stroke="#896244" stroke-width="1.3" stroke-linecap="round"/>
+<ellipse cx="148" cy="84" rx="1.2" ry="1.7" fill="#554b45"/>
+<path d="M147 97q4 2 7-1" stroke="#a25b58" stroke-width="1.1" stroke-linecap="round"/>
+<ellipse cx="144" cy="91" rx="5" ry="3" fill="#d98d82" opacity=".25"/>
+<!-- Boucles sculptées, sans contour noir. -->
+<g fill="url(#hair)" stroke="#ab7c3d" stroke-width=".8">
+ <path d="M110 81Q98 67 112 58Q109 44 124 47Q133 36 143 49Q159 46 160 60Q163 71 152 74Q146 65 140 68Q132 78 123 70Q122 83 116 87Z"/>
+ <circle cx="117" cy="61" r="8"/><circle cx="128" cy="53" r="8"/><circle cx="142" cy="55" r="8"/><circle cx="151" cy="64" r="7"/><circle cx="111" cy="73" r="6"/>
+</g>
+<path d="M113 59q5-6 10-1M124 50q7-5 10 2M139 52q5-2 8 3M148 61q5 1 4 5" stroke="#ffe5a9" stroke-width="1.3" stroke-linecap="round"/>
+<!-- Bras replié vers la corde, arc courbe et poignée de cuir. -->
+<path d="M116 115Q109 119 119 132L137 143Q143 145 148 138L165 123Q168 117 162 115L139 131L127 117" fill="url(#skin)" stroke="#bd896f"/>
+<path d="M211 68Q249 120 211 174" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/>
+<path d="M211 68L163 121L211 174" stroke="#f1ddac" stroke-width="1"><animate attributeName="d" begin="1.45s" dur=".18s" values="M211 68L163 121L211 174;M211 68L215 121L211 174;M211 68L211 121L211 174" fill="freeze"/></path>
+<path d="M230 113L230 132" stroke="#8d5740" stroke-width="4"/>
+<path d="M202 120q9-6 12 1q2 7-9 8" fill="url(#skin)" stroke="#bd896f"/>
+</svg>
