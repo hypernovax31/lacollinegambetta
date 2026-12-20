@@ -34,7 +34,7 @@
       // Motif stable : aucune variation aléatoire pendant les interactions.
       var name=button.id||button.className,hash=0;
       for(var i=0;i<name.length;i++)hash=(hash+name.charCodeAt(i))%3;
-      cap.style.backgroundImage='url("assets/noel-original/bouton-neige-'+hash+'.svg?v=1")';
+      cap.style.backgroundImage='url("assets/noel-original/bouton-neige-'+hash+'.svg?v=2")';
       button.appendChild(cap);
     });
   }

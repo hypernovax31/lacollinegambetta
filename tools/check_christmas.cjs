@@ -104,7 +104,9 @@ for(const dir of ['ltr','rtl']){
 console.log('✓ Noël validé : bouton et cinq cadeaux au clic, deux sens, cap, nettoyage et retrait hors Noël.');
 
 const snowCSS=read('assets/css/christmas.css');
-assert(snowCSS.includes('position:absolute;inset:0;border-radius:inherit;'),'neige contenue dans le contour du bouton');
+assert(snowCSS.includes('position:absolute;inset:-1px;border-radius:inherit;'),'neige contenue dans le contour du bouton');
 assert(snowCSS.includes('background-position:center -4px'),'assise commune des amas');
 assert(!/\.xmas-button-snow\s*\{[^}]*top:-/.test(snowCSS),'aucun amas déporté hors du bouton');
 console.log('✓ Congères boutons : découpage aux coins arrondis, sans débordement flottant.');
+
+for(let i=0;i<3;i++)assert(read('assets/noel-original/bouton-neige-'+i+'.svg').includes('M0 0H100V15'),'neige pleine dès le bord supérieur');

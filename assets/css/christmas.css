@@ -49,7 +49,7 @@ html.carte-doc #xmas-gifts {display:none!important}
 .xmas-button-snow {
   /* Le fond est découpé par la silhouette exacte du bouton (notamment les pilules).
      Aucun fragment ne doit flotter au-dessus d'un coin arrondi. */
-  position:absolute;inset:0;border-radius:inherit;
+  position:absolute;inset:-1px;border-radius:inherit;
   display:block;overflow:hidden;
   background-repeat:no-repeat;background-size:100% 14px;background-position:center -4px;
   pointer-events:none!important;user-select:none;z-index:2;

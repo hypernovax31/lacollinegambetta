@@ -128,3 +128,5 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 - Position relative ajoutée uniquement aux contrôles statiques, dimensions inchangées, pointer-events none ; contrôles dynamiques et traductions suivis via MutationObserver groupé par frame. Pas de calcul sur scroll/resize. Neige statique conservée en mouvement réduit, retirée hors Noël/en impression/carte-doc. Cache Noël `202612-button-snow-v2`.
 
 - Correction congères boutons : motif peint dans un span `inset:0; border-radius:inherit` suivant exactement les angles du bouton ; aucune partie positionnée hors du contrôle ni ombre détachée. Style posé sur le bord comme « Menu et carte », sans lévitation sur les pilules. Cache Noël `202612-button-snow-v3`.
+
+- Suppression du vide supérieur des congères : les trois motifs sont désormais opaques dès y=0 sur toute leur largeur ; seul le contour inférieur est irrégulier. Span `inset:-1px` pour recouvrir également le trait de bordure sans changer la taille du bouton. Cache motifs v2, intégration Noël `202612-button-snow-v4`.
