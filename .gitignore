@@ -37,3 +37,6 @@ image-search/
 /qr_code_*.png
 /chateau-la-gabare-cave-bokeh.jpg
 /cotes-du-rhone-les-3-garcons-cave-bokeh.jpg
+
+# Références de travail locales, jamais publiées
+/references/

@@ -115,7 +115,7 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 - Correctif scroll mobile Pâques : ne jamais reconstruire le décor sur un `resize` de hauteur seule (barre d’adresse mobile). Distance de chute figée en pixels à la création via `--fall-mid`/`--fall-end`, sans `dvh` animé. Seul un changement de largeur reconstruit le décor. Test de régression : plusieurs variations de hauteur doivent conserver les mêmes particules, distances, terriers et minuteries.
 
 ## Traîneau original validé
-- Le Père Noël et les rennes de `assets/noel-original/traineau.svg?v=4` sont validés par le propriétaire : utiliser ce dessin dans le décor Noël, ne pas restaurer l’ancien. Aucun tracé ou code Movix importé. Les références Movix ne doivent pas être incluses dans le site.
+- Le Père Noël et les rennes de `assets/noel-original/traineau.svg?v=4` sont validés par le propriétaire : utiliser ce dessin dans le décor Noël, ne pas restaurer l’ancien. Création originale ; les références externes de travail ne doivent être ni versionnées ni publiées.
 - `assets/js/christmas.js` conserve neige, calendrier, parcours, miroir et protections existantes ; le traîneau est maintenant un bouton qui projette cinq cadeaux à chaque clic/toucher/activation clavier. Le point de sortie suit le sac, inversé dans le sens retour. Cap de 50 acteurs, suppression en fin d’animation/masquage/sortie du thème.
 - Intégration sur les cinq pages avec cache `202612-original-v1`. Aucun autre thème ni logo de Noël modifié. Test `tools/check_christmas.cjs` et atelier `tools/check_noel_original.cjs`.
 
@@ -132,3 +132,5 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 - Suppression du vide supérieur des congères : les trois motifs sont désormais opaques dès y=0 sur toute leur largeur ; seul le contour inférieur est irrégulier. Span `inset:-1px` pour recouvrir également le trait de bordure sans changer la taille du bouton. Cache motifs v2, intégration Noël `202612-button-snow-v4`.
 
 - Noël : les deux anciennes courbes blanches ondulées traversant les collines (`M520,1050…` et `M620,1080…`) sont supprimées à la demande du propriétaire. Préserver les collines dorées et les nouveaux amas sur l’arbre/couronne. Générateur et baseline mis à jour uniquement pour ce retrait ciblé. Cache médaillons `202612-snow-v6`.
+
+- Communication et publication : ne pas citer de sites tiers utilisés comme références visuelles dans le site, les aperçus ou la documentation. Conserver les références de travail hors du dépôt publié. Cette règle ne dispense pas de respecter les licences et attributions obligatoires des dépendances réellement utilisées.
