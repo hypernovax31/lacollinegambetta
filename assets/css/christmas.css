@@ -47,13 +47,15 @@ html.carte-doc #xmas-gifts {display:none!important}
 /* Congères statiques : ancrées au bouton, sans toucher à ses dimensions ou pseudo-éléments. */
 .xmas-snow-anchor {position:relative}
 .xmas-button-snow {
-  position:absolute;left:1px;right:1px;top:-5px;height:14px;
-  display:block;background-repeat:no-repeat;background-size:100% 100%;
+  /* Le fond est découpé par la silhouette exacte du bouton (notamment les pilules).
+     Aucun fragment ne doit flotter au-dessus d'un coin arrondi. */
+  position:absolute;inset:0;border-radius:inherit;
+  display:block;overflow:hidden;
+  background-repeat:no-repeat;background-size:100% 14px;background-position:center -4px;
   pointer-events:none!important;user-select:none;z-index:2;
-  filter:drop-shadow(0 1px 1px #364e602d);
 }
-/* Boutons compacts : dépôt plus mince, texte et pictogrammes dégagés. */
-.lang-option > .xmas-button-snow {top:-3px;height:9px;opacity:.94}
-@media(max-width:600px){.xmas-button-snow{top:-4px;height:12px}}
+/* Même assise que Menu et carte, couche allégée sur les petits contrôles. */
+.lang-option > .xmas-button-snow {background-size:100% 10px;background-position:center -2px;opacity:.94}
+@media(max-width:600px){.xmas-button-snow{background-size:100% 12px;background-position:center -3px}}
 @media print{.xmas-button-snow{display:none!important}}
 html.carte-doc .xmas-button-snow{display:none!important}
