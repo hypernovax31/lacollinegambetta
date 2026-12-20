@@ -35,9 +35,9 @@
   function start() {
     var snow = document.createElement('canvas');
     snow.id = 'xmas-snow'; snow.setAttribute('aria-hidden', 'true');
-    var sleigh = document.createElement('div');
-    sleigh.id = 'xmas-sleigh'; sleigh.setAttribute('aria-hidden', 'true');
-    sleigh.innerHTML = '<img src="assets/noel/sleigh.svg?v=20261104-transparent" alt="" draggable="false" decoding="async" width="1116" height="363">';
+    var sleigh = document.createElement('button');
+    sleigh.id = 'xmas-sleigh'; sleigh.type='button'; sleigh.setAttribute('aria-label', '🎅 🎁');
+    sleigh.innerHTML = '<img src="assets/noel-original/traineau.svg?v=4" alt="" draggable="false" decoding="async" width="900" height="330">';
     var ctx;
     try { ctx = snow.getContext('2d', { alpha:true }); } catch (e) {}
     if (!ctx) return null;
@@ -48,6 +48,34 @@
     var rafId = 0, lastTime = 0;
     var flakes = [], W = 0, H = 0, dpr = 1, flakeSerial = 0;
     var sleighState = null;
+    var giftLayer=document.createElement('div'),giftAnimations=new Set();
+    giftLayer.id='xmas-gifts';giftLayer.setAttribute('aria-hidden','true');document.body.appendChild(giftLayer);
+ function giftSVG(color){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 46"><path d="M4 16H36V43Q20 47 4 43Z" fill="'+color+'"/><path d="M3 13H37V21H3Z" fill="'+color+'" stroke="#fff1cd" stroke-width="1"/><path d="M17 14H23V45H17Z" fill="#f5d79d"/><path d="M20 14Q2 13 7 4Q13-1 20 14Q25-2 33 5Q38 14 20 14" fill="none" stroke="#f5d79d" stroke-width="3"/><path d="M7 24V39" stroke="#fff" opacity=".18" stroke-width="2"/></svg>';}
+
+    function clearGifts(){
+      giftAnimations.forEach(function(a){a.cancel();});giftAnimations.clear();
+      while(giftLayer.firstChild)giftLayer.removeChild(giftLayer.firstChild);
+    }
+    function scatterGifts(){
+      if(hidden || !sleighState || (motion && motion.matches))return;
+      var art=sleigh.querySelector('img'),rect=art.getBoundingClientRect();
+      var x=rect.left+rect.width*(sleighState.ltr ? .17 : .83),y=rect.top+rect.height*.49;
+      for(var i=0;i<5;i++){
+        if(giftAnimations.size>=50)break;
+        var gift=document.createElement('div');gift.className='xmas-gift';
+        gift.innerHTML=giftSVG(['#b93c53','#276d67','#596ba5','#b0793e','#8b5790'][i]);giftLayer.appendChild(gift);
+        if(typeof gift.animate!=='function'){gift.remove();continue;}
+        var vx=rand(-155,155),vy=rand(-400,-230),spin=rand(-450,450),duration=rand(1.8,2.4),frames=[];
+        for(var j=0;j<=40;j++){
+          var t=duration*j/40;
+          frames.push({offset:j/40,transform:'translate('+(x+vx*t)+'px,'+(y+vy*t+420*t*t)+'px) rotate('+(spin*t)+'deg)',opacity:j<32?1:(40-j)/8});
+        }
+        var animation=gift.animate(frames,{duration:duration*1000,easing:'linear',fill:'forwards'});giftAnimations.add(animation);
+        (function(a,node){a.onfinish=function(){giftAnimations.delete(a);node.remove();};})(animation,gift);
+      }
+    }
+    sleigh.addEventListener('click',scatterGifts);
+
 
     function rand(min,max){ return min + Math.random()*(max-min); }
     function flakeLimit(){ return lowPower ? 18 : Math.max(28, Math.min(55, Math.round(W*H/18000))); }
@@ -214,6 +242,7 @@
 
     function pause(){
       hidden = true;
+      clearGifts();
       if(rafId){ cancelAnimationFrame(rafId); rafId=0; }
       clearTimeout(sleighTimer); sleighTimer=0;
       if(sleighState && sleighState.pausedAt == null) sleighState.pausedAt = performance.now();
@@ -235,7 +264,7 @@
     scheduleSleigh(8000);
     return { fly:fly, pause:pause, resume:resume, count:function(){return flakes.length;},
       resize:resizeSnow, power:function(){lowPower=powerSaving(); resizeSnow();},
-      destroy:function(){ pause(); snow.remove(); sleigh.remove(); } };
+      destroy:function(){ pause(); sleigh.removeEventListener('click',scatterGifts); snow.remove(); sleigh.remove(); giftLayer.remove(); } };
   }
   document.addEventListener('visibilitychange', reconcile);
   window.addEventListener('pageshow', function(){ leaving=false; api.resume(); });

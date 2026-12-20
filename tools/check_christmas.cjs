@@ -83,3 +83,19 @@ console.log('✓ Aperçus, désactivation, limites Noël, économie de données,
   t.dom.window.close();
   console.log('✓ Logo Noël : points figés retirés, autres ornements et rafraîchissement du cache préservés.');
 }
+
+// Intégration de la version originale validée : cadeaux dans les deux sens.
+for(const dir of ['ltr','rtl']){
+ const t=setup('index.html','?fete=noel'),w=t.w,animations=[];
+ w.Element.prototype.animate=function(frames,options){const a={cancel(){this.cancelled=true;}};animations.push(a);assert.equal(frames.length,41);assert(options.duration>=1800);return a;};
+ w.__xmas.fly({dir,duration:19000});
+ const button=w.document.querySelector('#xmas-sleigh');
+ assert.equal(button.tagName,'BUTTON');assert(button.querySelector('img').src.includes('noel-original/traineau.svg?v=4'));
+ button.click();assert.equal(w.document.querySelectorAll('.xmas-gift').length,5);
+ for(let i=0;i<15;i++)button.click();assert.equal(w.document.querySelectorAll('.xmas-gift').length,50);
+ animations[0].onfinish();assert.equal(w.document.querySelectorAll('.xmas-gift').length,49);
+ t.hidden(true);assert.equal(w.document.querySelectorAll('.xmas-gift').length,0);assert(animations[1].cancelled);
+ w.history.replaceState({},'', '/index.html');t.season('2026-11-15T12:00:00Z');assert.equal(w.document.querySelector('#xmas-gifts'),null);
+ t.dom.window.close();
+}
+console.log('✓ Noël validé : bouton et cinq cadeaux au clic, deux sens, cap, nettoyage et retrait hors Noël.');

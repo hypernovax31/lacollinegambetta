@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330">
+<defs>
+ <linearGradient id="ruby" x2=".2" y2="1"><stop stop-color="#f66458"/><stop offset=".45" stop-color="#bf283c"/><stop offset="1" stop-color="#70192f"/></linearGradient>
+ <linearGradient id="brass" x2="0" y2="1"><stop stop-color="#fff2bc"/><stop offset=".45" stop-color="#deb45f"/><stop offset="1" stop-color="#95602c"/></linearGradient>
+ <radialGradient id="skin"><stop stop-color="#ffe1bd"/><stop offset="1" stop-color="#d59379"/></radialGradient>
+ <linearGradient id="deer" x2="0" y2="1"><stop stop-color="#b88656"/><stop offset="1" stop-color="#70442f"/></linearGradient>
+ <g id="deer-body">
+  <!-- Gabarit de profil : tronc 116 × 52, tête 39 × 27, membres ~85. -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <g class="hind far"><path d="M43 64L27 94L42 118L20 140" stroke="#674932" stroke-width="6"/><path d="M20 140L12 143" stroke="#332d27" stroke-width="5"/></g>
+   <g class="front far"><path d="M115 67L125 98L108 122L119 144" stroke="#674932" stroke-width="5"/><path d="M119 144L127 145" stroke="#332d27" stroke-width="5"/></g>
+  </g>
+  <!-- Croupe, thorax et encolure reliés dans une silhouette continue. -->
+  <path d="M19 51C15 32 32 22 52 25C76 27 94 30 112 24C125 17 126-4 137-14Q145-20 152-12L159 5C158 19 149 40 140 55C137 74 119 83 97 82L52 80C30 79 19 70 19 51Z" fill="url(#deer)" stroke="#705037" stroke-width="1.3"/>
+  <path d="M26 37Q45 23 68 35M31 42Q46 34 59 38" fill="none" stroke="#d1ac78" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M22 45Q9 47 6 34Q17 31 25 39" fill="#a57b53" stroke="#705037" stroke-width="1"/>
+  <path d="M142 10Q151 12 151 23L137 52Q126 69 112 72Q130 49 133 28Z" fill="#d8c39e"/>
+  <path d="M126 48Q136 52 133 61L128 74L122 80L124 67L117 73L122 61L115 64Z" fill="#e6d7b9"/>
+  <!-- Tête plus petite que le thorax, chanfrein et museau allongés. -->
+  <path d="M138-14Q138-26 149-28Q159-29 164-18L168-9L183-3Q191 1 187 7Q182 12 169 7L155 3L148 15L137 7Z" fill="url(#deer)" stroke="#705037" stroke-width="1.2"/>
+  <path d="M168-7L183-2Q190 1 186 6L172 4L165 0Z" fill="#c9a67c"/>
+  <path d="M185-2Q191-1 188 4L183 4L182 0Z" fill="#40342d"/>
+  <path d="M144-20Q126-35 126-24Q128-15 141-14M156-24Q170-43 173-33Q173-23 162-18" fill="#b68a5d" stroke="#705037" stroke-width="1"/>
+  <path d="M141-19L130-26M161-23L169-32" stroke="#dfc49a" stroke-width="1.7" stroke-linecap="round"/>
+  <g fill="none" stroke="#bfa57d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M145-26Q133-43 139-66L137-79M137-51L122-59L118-70M138-63L150-72L152-84M135-41L122-43L114-52"/>
+   <path d="M154-28Q164-48 158-68L162-87M161-54L176-63L179-78M159-66L150-78M163-42L179-46L187-57"/>
+  </g>
+  <ellipse cx="161" cy="-12" rx="1.9" ry="2.3" fill="#292723"/><circle cx="161.5" cy="-12.7" r=".55" fill="#fff8df"/>
+  <path d="M157-17Q161-19 164-16M177 8L183 7" fill="none" stroke="#705037" stroke-width=".9" stroke-linecap="round"/>
+  <!-- Collier et sangle de poitrine suivent les volumes, sans couper les épaules. -->
+  <path d="M132 4L149 15M113 27Q126 40 131 59" fill="none" stroke="#8d2938" stroke-width="5"/>
+  <path d="M114 26Q128 41 132 58" fill="none" stroke="#e5c07c" stroke-width="1"/>
+  <rect x="121" y="40" width="7" height="8" rx="1" fill="none" stroke="#efd69e" stroke-width="1.8" transform="rotate(-24 124 44)"/>
+  <circle cx="132" cy="58" r="3" fill="url(#brass)"/>
+  <!-- Une racine anatomique distincte pour chaque membre proche. -->
+  <g class="hind near" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M43 58Q27 66 33 82L45 99L36 115" fill="none" stroke="#a77b50" stroke-width="10"/>
+   <path d="M45 98L36 115L12 132" fill="none" stroke="#b68b5c" stroke-width="4.5"/>
+   <path d="M12 132L6 138" stroke="#393129" stroke-width="5"/>
+  </g>
+  <g class="front near" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M115 60Q110 79 118 95" stroke="#aa7d51" stroke-width="7"/>
+   <path d="M118 95L136 115L155 116" stroke="#bd9362" stroke-width="4.5"/>
+   <path d="M155 116L163 119" stroke="#393129" stroke-width="5"/>
+  </g>
+ </g>
+</defs>
+<style>
+ .hind{transform-origin:43px 62px;animation:hind-stride .72s ease-in-out infinite alternate}
+ .front{transform-origin:115px 62px;animation:front-stride .72s ease-in-out infinite alternate}
+ .far{animation-direction:alternate-reverse;opacity:.82}
+ .wave{transform-origin:192px 128px;animation:greeting 2.4s ease-in-out infinite}.team{animation:float .9s ease-in-out infinite alternate}
+ @keyframes hind-stride{from{transform:rotate(-15deg)}to{transform:rotate(18deg)}}
+ @keyframes front-stride{from{transform:rotate(18deg)}to{transform:rotate(-20deg)}}
+ @keyframes greeting{0%,55%,100%{transform:rotate(0)}68%,90%{transform:rotate(-18deg)}80%{transform:rotate(6deg)}}@keyframes float{to{transform:translateY(-5px)}}
+ @media(prefers-reduced-motion:reduce){.hind,.front,.wave,.team{animation:none}}
+</style>
+<!-- Original curved sleigh, portrait and harness geometry. -->
+<g opacity=".7" fill="none" stroke="#e8c98e" stroke-width="1.7"><path d="M319 174Q488 83 787 141M315 183Q508 133 800 152"/></g>
+<g class="team"><use href="#deer-body" transform="translate(415 132) scale(.97)"/><use href="#deer-body" transform="translate(635 119) scale(1.04)"/></g>
+<!-- Gifts and fabric sack -->
+<path d="M75 191Q42 137 72 111L63 91Q86 103 107 90L99 113Q143 139 131 191" fill="#64705b" stroke="#d1bc8c" stroke-width="2"/>
+<g transform="rotate(-12 131 156)"><rect x="107" y="124" width="51" height="63" rx="3" fill="#295c65"/><path d="M132 124V187M107 140H158" stroke="#f4d398" stroke-width="7"/><path d="M132 124Q100 100 114 99Q136 102 132 124Q150 95 158 108Q158 121 132 124" fill="none" stroke="#f4d398" stroke-width="4"/></g>
+<g transform="rotate(9 173 160)"><rect x="150" y="132" width="46" height="52" rx="3" fill="#b95265"/><path d="M174 133V184M150 147H196" stroke="#ead3aa" stroke-width="6"/></g>
+<!-- Père Noël original, assis de trois quarts : manteau, bras puis portrait. -->
+<!-- Jambes repliées à l'intérieur de la caisse. -->
+<path d="M207 174Q233 164 259 181L279 202L260 215L231 195L205 200Z" fill="#8d2033"/>
+<path d="M261 195Q275 190 282 204L291 209Q297 217 284 220L261 215L254 204Z" fill="#302b30"/>
+<!-- Dos arrondi, ventre et épaules : silhouette assise, sans torse triangulaire. -->
+<path d="M195 110Q177 114 173 140L175 170Q178 193 209 199Q240 205 261 185Q269 168 254 139Q247 117 230 113Z" fill="url(#ruby)" stroke="#8d2939" stroke-width="1"/>
+<path d="M183 130Q178 146 183 158" fill="none" stroke="#ff9b83" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+<path d="M216 129Q226 154 227 185" fill="none" stroke="#f2e9d7" stroke-width="11"/>
+<path d="M182 180Q215 197 251 182" fill="none" stroke="#f7eedc" stroke-width="10" stroke-linecap="round"/>
+<path d="M181 163Q216 176 256 164L258 175Q219 189 180 174Z" fill="#3e2a2a"/>
+<rect x="218" y="167" width="18" height="15" rx="2" fill="url(#brass)" transform="rotate(-3 227 174)"/><rect x="222" y="171" width="10" height="7" rx="1" fill="#443027"/><path d="M227 174H236" stroke="#edce8d" stroke-width="1.5"/>
+<!-- Bras posé sur le rebord, moufle tenant les rênes. -->
+<path d="M244 134Q252 150 262 153L280 148" fill="none" stroke="#b92d3e" stroke-width="18" stroke-linecap="round"/>
+<path d="M271 146L276 159" stroke="#f6eedc" stroke-width="10" stroke-linecap="round"/>
+<path d="M279 146Q291 140 297 146L303 150Q306 155 299 157L285 160Q277 157 279 146Z" fill="#6c3c32"/><path d="M293 146L301 143" stroke="#6c3c32" stroke-width="6" stroke-linecap="round"/>
+<path d="M296 151Q325 128 360 138" fill="none" stroke="#dfb979" stroke-width="1.5"/>
+<!-- Main levée : manche, revers et moufle, pivot à l'épaule. -->
+<g class="wave">
+ <path d="M192 128Q171 134 166 111L160 95" fill="none" stroke="#c73b46" stroke-width="17" stroke-linecap="round"/>
+ <path d="M153 100L168 94" stroke="#faf0db" stroke-width="10" stroke-linecap="round"/>
+ <path d="M153 94L147 81Q144 72 150 71Q154 70 157 79L157 68Q159 63 163 68L169 84Q171 93 162 96Z" fill="#784437"/><path d="M167 85Q176 74 177 81L173 93L166 96" fill="#784437"/>
+</g>
+<!-- Cou et masse arrière de la barbe. -->
+<path d="M201 103L202 123Q221 135 235 117L232 98Z" fill="#d69a7e"/>
+<path d="M190 81Q181 95 190 115Q191 132 213 145Q231 144 243 125Q254 111 245 85Z" fill="#ded9cd" stroke="#c8c0b1" stroke-width=".6"/>
+<!-- Visage plus petit et légèrement tourné vers les rennes. -->
+<path d="M195 70Q211 56 229 65Q242 72 242 89L239 103Q234 116 221 118Q205 116 197 104Q189 90 195 70Z" fill="url(#skin)"/>
+<ellipse cx="193" cy="91" rx="4" ry="6" fill="#d8997e"/>
+<ellipse cx="205" cy="96" rx="6" ry="4" fill="#d88778" opacity=".55"/><ellipse cx="235" cy="94" rx="4" ry="3" fill="#d88778" opacity=".5"/>
+<!-- Tempes blanches, sourcils et petits yeux expressifs. -->
+<path d="M196 74Q187 79 192 96L197 100L199 83M236 72Q246 77 242 94L238 91L237 81Z" fill="#f7f0df"/>
+<path d="M202 83Q207 79 213 82M225 80Q231 77 235 80" fill="none" stroke="#fff5e2" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M204 88Q207 85 211 88M227 86Q230 83 233 86" fill="none" stroke="#64483e" stroke-width="1.1" stroke-linecap="round"/>
+<ellipse cx="209" cy="88" rx="1.4" ry="1.7" fill="#353537"/><ellipse cx="231" cy="86" rx="1.3" ry="1.6" fill="#353537"/>
+<!-- Lunettes rondes fines, pont et nez au premier plan. -->
+<g fill="none" stroke="#b89b68" stroke-width=".8"><ellipse cx="208" cy="91" rx="7" ry="5.4"/><ellipse cx="231" cy="89" rx="6.6" ry="5.2"/><path d="M215 90Q219 87 224 89M201 89L195 86"/></g>
+<path d="M221 87Q225 90 228 96Q227 101 221 101Q215 101 215 97Q219 94 219 91" fill="#df9b80"/><path d="M220 95Q223 93 225 96" fill="none" stroke="#f8c9aa" stroke-width="1" stroke-linecap="round"/>
+<!-- Sourire visible sous la moustache, barbe en mèches souples. -->
+<path d="M214 108Q223 115 231 105Q225 120 216 114Z" fill="#80433e"/>
+<path d="M219 103Q211 96 204 102Q200 108 194 106Q202 117 220 108Q231 115 243 104Q236 108 231 101Q226 98 222 103Z" fill="#fff9eb"/>
+<path d="M196 108Q197 126 213 137Q217 128 220 125Q224 135 225 134Q239 122 241 110Q235 121 226 119L220 122L211 119Q201 118 196 108Z" fill="#f8f0df"/>
+<path d="M202 116Q205 126 212 130M232 117L226 126M215 120L218 128" fill="none" stroke="#d7cfbd" stroke-width=".8" stroke-linecap="round"/>
+<!-- Bonnet de laine affaissé vers l'arrière, bordure épaisse et pompon. -->
+<path d="M191 72Q185 50 204 40Q223 29 238 44Q245 52 242 60Q231 50 219 53Q205 56 202 68Z" fill="url(#ruby)"/>
+<path d="M205 40Q187 35 178 47Q172 57 179 68L187 64Q181 53 199 52Z" fill="#c43a43"/>
+<path d="M192 68Q217 56 239 68" fill="none" stroke="#fff3dc" stroke-width="11" stroke-linecap="round"/>
+<path d="M194 69Q215 61 235 68" fill="none" stroke="#e3dac6" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M197 49Q207 40 219 44" fill="none" stroke="#f98472" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+<circle cx="180" cy="69" r="9" fill="#f9efdd"/><path d="M175 65Q180 61 185 66" fill="none" stroke="#fff9ed" stroke-width="2" stroke-linecap="round"/>
+<!-- Deep curved coach with scrollwork and long runners -->
+<path d="M46 168Q65 181 72 204L263 206Q298 206 312 152Q335 134 346 148Q347 161 329 169L315 222Q300 251 253 250L112 250Q59 241 46 168Z" fill="url(#ruby)" stroke="url(#brass)" stroke-width="5"/>
+<path d="M75 207Q176 224 305 208M95 238Q168 252 284 237" fill="none" stroke="url(#brass)" stroke-width="3"/>
+<path d="M150 231Q132 215 122 227Q119 242 140 239L218 232Q242 222 256 231M174 228L184 219L195 228L184 237Z" fill="none" stroke="#edce91" stroke-width="2"/>
+<path d="M108 250L105 272M281 247L288 267" stroke="url(#brass)" stroke-width="6"/>
+<path d="M50 252Q31 242 25 256Q19 278 72 283L277 283Q334 281 352 250" fill="none" stroke="url(#brass)" stroke-width="7" stroke-linecap="round"/>
+</svg>

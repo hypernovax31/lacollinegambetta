@@ -1,0 +1,17 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const listeners={},animations=[],children=[];
+let hidden=false;
+const reduced={matches:false,addEventListener:(k,f)=>listeners.motion=f};
+const image={getBoundingClientRect:()=>({left:10,top:100,width:900,height:330})};
+const button={querySelector:()=>image,addEventListener:(k,f)=>listeners.click=f};
+const layer={appendChild:n=>children.push(n),replaceChildren:()=>children.splice(0)};
+const notice={};
+const document={get hidden(){return hidden},getElementById:id=>({sleigh:button,gifts:layer,notice}[id]),addEventListener:(k,f)=>listeners[k]=f,createElement:()=>({remove(){children.splice(children.indexOf(this),1)},animate(frames,options){assert.equal(frames.length,41);assert(options.duration>=1800);const a={cancel(){this.cancelled=true}};animations.push(a);return a}})};
+const window={matchMedia:()=>reduced,addEventListener:(k,f)=>listeners[k]=f};
+vm.runInNewContext(fs.readFileSync('assets/noel-original/preview.js','utf8'),{window,document,Set,Math});
+listeners.click();assert.equal(children.length,5);assert(children[0].innerHTML.includes('<svg'));
+for(let i=0;i<20;i++)listeners.click();assert.equal(children.length,50,'cap après clics répétés');
+animations[0].onfinish();assert.equal(children.length,49);
+hidden=true;listeners.visibilitychange();assert.equal(children.length,0);
+reduced.matches=true;listeners.click();assert.equal(children.length,0);assert(notice.textContent.includes('Cadeaux distribués'));
+console.log('✓ Cadeaux : 5 par clic, balistique, cap 50, suppression, masquage, mouvement réduit.');

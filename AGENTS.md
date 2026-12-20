@@ -113,3 +113,8 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 - Pâques : ne plus faire glisser un lapin figé ni afficher deux lapins. Le même point sert au centre du trou et au départ/arrivée du trajet ; le corps doit disparaître **sous** le sol, pas en fondu hors de l’écran. Conserver les œufs/fleurs sans changement.
 
 - Correctif scroll mobile Pâques : ne jamais reconstruire le décor sur un `resize` de hauteur seule (barre d’adresse mobile). Distance de chute figée en pixels à la création via `--fall-mid`/`--fall-end`, sans `dvh` animé. Seul un changement de largeur reconstruit le décor. Test de régression : plusieurs variations de hauteur doivent conserver les mêmes particules, distances, terriers et minuteries.
+
+## Traîneau original validé
+- Le Père Noël et les rennes de `assets/noel-original/traineau.svg?v=4` sont validés par le propriétaire : utiliser ce dessin dans le décor Noël, ne pas restaurer l’ancien. Aucun tracé ou code Movix importé. Les références Movix ne doivent pas être incluses dans le site.
+- `assets/js/christmas.js` conserve neige, calendrier, parcours, miroir et protections existantes ; le traîneau est maintenant un bouton qui projette cinq cadeaux à chaque clic/toucher/activation clavier. Le point de sortie suit le sac, inversé dans le sens retour. Cap de 50 acteurs, suppression en fin d’animation/masquage/sortie du thème.
+- Intégration sur les cinq pages avec cache `202612-original-v1`. Aucun autre thème ni logo de Noël modifié. Test `tools/check_christmas.cjs` et atelier `tools/check_noel_original.cjs`.

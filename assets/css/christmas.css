@@ -10,7 +10,9 @@
 #xmas-snow.on { display:block; }
 #xmas-sleigh {
   position:fixed; left:0; top:0; z-index:9980;
-  display:none; pointer-events:none;
+  display:none; pointer-events:auto;
+  border:0; padding:0; margin:0; cursor:pointer; touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
   background:transparent;
   box-shadow:none;
   transform:translate(0,0);
@@ -32,3 +34,12 @@ html.carte-doc #xmas-sleigh { display:none !important; }
 }
 
 @media (prefers-reduced-motion: reduce) { #xmas-snow, #xmas-sleigh { display:none !important; } }
+
+/* Cadeaux du traîneau original : ne bloquent aucun contrôle de la page. */
+#xmas-sleigh:focus-visible {outline:2px solid #edd39b;outline-offset:5px;border-radius:16px}
+#xmas-gifts {position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9981}
+.xmas-gift {position:absolute;left:0;top:0;width:32px;height:37px;will-change:transform;filter:drop-shadow(0 4px 5px #0005)}
+.xmas-gift svg {display:block;width:100%;height:100%}
+html.carte-doc #xmas-gifts {display:none!important}
+@media print {#xmas-gifts{display:none!important}}
+@media(prefers-reduced-motion:reduce){#xmas-gifts{display:none!important}}
