@@ -62,3 +62,42 @@ assert snow.get('pointer-events')=='none'
 for event,file in CATALOG.items():
  if event!='noel':assert E.parse('assets/cover/medaillon-logo-'+file+'.svg').getroot().find(".//*[@id='christmas-snow']") is None
 print('✓ Neige Noël : feuillage/branches/couronne, tracés historiques inchangés, autres fêtes intactes.')
+
+# Proposition éditoriale : contrôle de l'aperçu uniquement, jamais ajoutée au logo public.
+preview_path=Path('previews/medaillon-noel-signature.svg')
+if preview_path.exists():
+ preview=E.parse(preview_path).getroot()
+ editorial=preview.find(".//*[@id='preview-signature-editoriale']")
+ assert editorial is not None, 'Signature éditoriale absente de l’aperçu'
+ assert len(preview.findall(".//*[@id='preview-signature-editoriale']"))==1
+ lines=list(editorial)
+ assert len(lines)==1 and lines[0].tag==t('text')
+ assert lines[0].get('font-size')=='68', 'Lettrage agrandi sur l’anneau'
+ arc_text=lines[0].find(t('textPath'))
+ assert arc_text is not None and arc_text.text=='NOËL À LA COLLINE · Le plaisir de se retrouver'
+ assert arc_text.get('href')=='#preview-top-arc' and arc_text.get('startOffset')=='50%'
+ arc_defs=preview.find(".//*[@id='preview-signature-arc-defs']")
+ assert arc_defs is not None
+ assert arc_defs.find(t('path')).get('d')=='M 307.18 600 A 800 800 0 0 1 1692.82 600'
+ preview.remove(arc_defs)
+ # Retirer seulement l’ajout puis comparer l’intégralité des tracés et attributs.
+ preview.remove(editorial)
+ public=E.parse('assets/cover/medaillon-logo-noel-full.svg').getroot()
+ def canonical(root):
+  return E.canonicalize(E.tostring(root,encoding='unicode'),strip_text=True)
+ assert canonical(preview)==canonical(public), 'L’aperçu ne doit ni déplacer ni altérer le médaillon existant'
+ assert public.find(".//*[@id='preview-signature-editoriale']") is None, 'Aperçu non validé intégré au site public'
+ html_preview=Path('preview-signature-noel.html')
+ if html_preview.exists():
+  html=html_preview.read_text()
+  from build_signature_preview import preview_html,preview_js
+  assert html==preview_html(Path('index.html').read_text()), 'La mise en page de test doit être celle du vrai accueil'
+  registry=Path('previews/fetes-signature-test.js').read_text()
+  assert registry==preview_js(Path('assets/js/fetes-medaillon.js').read_text())
+  assert 'previews/medaillon-noel-signature.svg?v=6' in registry
+  assert 'noindex,nofollow' in html
+  assert 'data-signature-preview' in html
+  print('✓ HTML de test : copie exacte de l’accueil, seuls forçage Noël/indexation et source du médaillon changent.')
+ print('✓ Aperçu éditorial Noël : anneau supérieur, lettres agrandies, médaillon et site public inchangés.')
+else:
+ print('ℹ Aperçu éditorial Noël absent : contrôle local non exécuté, tests du site public conservés.')

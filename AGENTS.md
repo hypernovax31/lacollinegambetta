@@ -130,3 +130,5 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 - Correction congères boutons : motif peint dans un span `inset:0; border-radius:inherit` suivant exactement les angles du bouton ; aucune partie positionnée hors du contrôle ni ombre détachée. Style posé sur le bord comme « Menu et carte », sans lévitation sur les pilules. Cache Noël `202612-button-snow-v3`.
 
 - Suppression du vide supérieur des congères : les trois motifs sont désormais opaques dès y=0 sur toute leur largeur ; seul le contour inférieur est irrégulier. Span `inset:-1px` pour recouvrir également le trait de bordure sans changer la taille du bouton. Cache motifs v2, intégration Noël `202612-button-snow-v4`.
+
+- Noël : les deux anciennes courbes blanches ondulées traversant les collines (`M520,1050…` et `M620,1080…`) sont supprimées à la demande du propriétaire. Préserver les collines dorées et les nouveaux amas sur l’arbre/couronne. Générateur et baseline mis à jour uniquement pour ce retrait ciblé. Cache médaillons `202612-snow-v6`.

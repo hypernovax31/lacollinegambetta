@@ -7,6 +7,11 @@ E.register_namespace('',NS)
 def t(n):return '{'+NS+'}'+n
 def add(p,n,**a):return E.SubElement(p,t(n),{k.replace('_','-'):str(v) for k,v in a.items()})
 def apply_snow(root):
+ # Anciennes courbes blanches devant les collines : retirées à la demande du propriétaire.
+ obsolete={'M520,1050 Q760,985 1000,1040 Q1240,985 1480,1050','M620,1080 Q800,1035 1000,1070 Q1200,1035 1380,1080'}
+ for parent in root.iter():
+  for child in list(parent):
+   if child.get('d') in obsolete:parent.remove(child)
  for p in root.iter():
   for c in list(p):
    if c.get('id') in ('christmas-snow-defs','christmas-snow'):p.remove(c)

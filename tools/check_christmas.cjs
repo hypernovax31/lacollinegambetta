@@ -78,11 +78,11 @@ console.log('✓ Aperçus, désactivation, limites Noël, économie de données,
   const doc=logo.window.document;
   assert.equal(doc.querySelectorAll('g[transform] > path[fill="#ffffff"]').length,0,'Pas de points blancs fixes sur les lettres');
   assert(doc.querySelector('#or') && doc.querySelector('#feuillage'),'Lettrage doré et feuillage conservés');
-  assert.equal(doc.querySelectorAll('path[stroke="#ffffff"]').length,2,'Ornements blancs sous l’arbre conservés');
+  assert.equal(doc.querySelectorAll('path[stroke="#ffffff"]').length,0,'Courbes blanches ondulées retirées des collines');
   logo.window.close();
   const t=setup('index.html','?fete=noel');
   const F=t.w.FeteMedaillon;
-  assert(F.href(F.choisir('?fete=noel')).endsWith('?v=202612-snow-v5'),'Nouvelle version du logo, sans ancien cache');
+  assert(F.href(F.choisir('?fete=noel')).endsWith('?v=202612-snow-v6'),'Nouvelle version du logo, sans ancien cache');
   t.dom.window.close();
   console.log('✓ Logo Noël : points figés retirés, autres ornements et rafraîchissement du cache préservés.');
 }
