@@ -20,7 +20,44 @@
   function powerSaving() {
     return !!(connection && connection.saveData) || !!(battery && !battery.charging && battery.level <= 0.22);
   }
+  // Décoration statique : aucune mesure ni reconstruction au défilement.
+  var capObserver=null,capFrame=0;
+  var capSelector='button, [role="button"], a.btn, a.button, a.bouton, a.contact-link, a.footer-link, a.footer-download, a.google-reviews-all, a.control-btn, a.nav-btn, a[class*="-btn"], a[class*="-button"]';
+  function refreshCaps(){
+    capFrame=0;
+    document.querySelectorAll(capSelector).forEach(function(button){
+      if(button.id==='xmas-sleigh' || button.closest('#xmas-gifts') || button.namespaceURI==='http://www.w3.org/2000/svg')return;
+      if(button.querySelector(':scope > .xmas-button-snow'))return;
+      if(getComputedStyle(button).position==='static')button.classList.add('xmas-snow-anchor');
+      button.classList.add('xmas-snow-button');
+      var cap=document.createElement('span');cap.className='xmas-button-snow';cap.setAttribute('aria-hidden','true');
+      // Motif stable : aucune variation aléatoire pendant les interactions.
+      var name=button.id||button.className,hash=0;
+      for(var i=0;i<name.length;i++)hash=(hash+name.charCodeAt(i))%3;
+      cap.style.backgroundImage='url("assets/noel-original/bouton-neige-'+hash+'.svg?v=1")';
+      button.appendChild(cap);
+    });
+  }
+  function reconcileCaps(){
+    var F=window.FeteMedaillon,holiday=F&&F.choisir(location.search,F.aujourdhui());
+    var active=holiday&&holiday.id==='noel'&&!printing&&!document.documentElement.classList.contains('carte-doc');
+    if(active){
+      if(capObserver)return;
+      refreshCaps();
+      capObserver=new MutationObserver(function(records){
+        if(records.every(function(r){if(r.target.nodeType===1&&r.target.closest('#xmas-gifts'))return true;return [...r.addedNodes,...r.removedNodes].every(function(n){return n.nodeType===1&&n.classList.contains('xmas-button-snow');});}))return;
+        if(!capFrame)capFrame=requestAnimationFrame(refreshCaps);
+      });
+      capObserver.observe(document.body,{childList:true,subtree:true});
+    }else{
+      if(capObserver)capObserver.disconnect();capObserver=null;
+      if(capFrame)cancelAnimationFrame(capFrame);capFrame=0;
+      document.querySelectorAll('.xmas-button-snow').forEach(function(n){n.remove();});
+      document.querySelectorAll('.xmas-snow-button,.xmas-snow-anchor').forEach(function(n){n.classList.remove('xmas-snow-button','xmas-snow-anchor');});
+    }
+  }
   function reconcile() {
+    reconcileCaps();
     api.active = selected();
     if (!api.active) {
       if (running) running.destroy();

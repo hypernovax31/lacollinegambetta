@@ -122,3 +122,7 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 ## Neige du médaillon Noël
 - Demande propriétaire : dépôts naturels sur le haut du médaillon et arbre chargé de neige. `tools/build_christmas_snow.py` ajoute deux groupes dédiés à la seule variante `medaillon-logo-noel-full.svg` : amas asymétriques suivant la courbure supérieure, croissants neigeux sur les 75 feuilles et charges sur les branches. Tronc, texte, signature à trois boules et géométrie historique conservés.
 - Le générateur de signatures réapplique cette décoration ; contrôle d’intégrité excluant uniquement ces groupes ajoutés, sans changer le baseline historique. Cache partagé `202612-snow-v5`. Le logo habituel et les autres fêtes restent inchangés.
+
+## Congères sur les boutons à Noël
+- `christmas.js` décore les boutons natifs, rôles button et liens de type btn/button des cinq pages avec un span aria-hidden à motif SVG original (`assets/noel-original/bouton-neige-{0,1,2}.svg`). Trois silhouettes irrégulières stables, dégradé blanc/bleuté et ombre de contact, couche mince pour préserver les libellés. Aucun pseudo-élément écrasé, aucun événement de clic ajouté. Le traîneau et les cadeaux sont exclus.
+- Position relative ajoutée uniquement aux contrôles statiques, dimensions inchangées, pointer-events none ; contrôles dynamiques et traductions suivis via MutationObserver groupé par frame. Pas de calcul sur scroll/resize. Neige statique conservée en mouvement réduit, retirée hors Noël/en impression/carte-doc. Cache Noël `202612-button-snow-v2`.

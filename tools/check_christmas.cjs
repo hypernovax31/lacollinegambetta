@@ -33,6 +33,9 @@ for(const file of pages) {
   assert(read(file).includes('href="assets/css/christmas.css?'));
   const t=setup(file),{w}=t;
   assert(w.__xmas.active);
+  assert(w.document.querySelectorAll('.xmas-button-snow').length>0,'boutons enneigés');
+  assert.equal(w.document.querySelector('#xmas-sleigh .xmas-button-snow'),null);
+  const cap=w.document.querySelector('.xmas-button-snow');assert.equal(cap.getAttribute('aria-hidden'),'true');
   assert.equal(w.document.querySelectorAll('#xmas-snow').length,1);
   assert.equal(w.document.querySelector('#xmas-snow').getAttribute('aria-hidden'),'true');
   assert(w.__xmas.flakeCount()>=28);
@@ -44,12 +47,12 @@ for(const file of pages) {
   w.innerWidth=1440;w.innerHeight=900;w.dispatchEvent(new w.Event('resize'));
   for(const [id,timer]of [...t.timeouts])if(timer.delay===180){t.timeouts.delete(id);timer.fn();}
   assert.equal(w.document.querySelector('#xmas-snow').style.width,'1440px');
-  w.dispatchEvent(new w.Event('beforeprint'));assert.equal(w.document.querySelector('#xmas-snow'),null);assert.equal(t.frames.size,0);
+  w.dispatchEvent(new w.Event('beforeprint'));assert.equal(w.document.querySelector('#xmas-snow'),null);assert.equal(w.document.querySelector('.xmas-button-snow'),null);assert.equal(t.frames.size,0);
   w.dispatchEvent(new w.Event('afterprint'));assert.equal(w.document.querySelectorAll('#xmas-snow').length,1);
   t.motion.matches=true;t.motionListeners.forEach(fn=>fn());assert.equal(t.frames.size,0);assert.equal(w.document.querySelector('#xmas-snow'),null);
   t.motion.matches=false;t.motionListeners.forEach(fn=>fn());assert.equal(t.frames.size,1);
   w.__xmas.fly({dir:'rtl',duration:1000});t.frame();assert(w.document.querySelector('#xmas-sleigh').classList.contains('flip'));
-  t.season('2026-11-15T12:00:00Z');assert.equal(w.__xmas.active,false);assert.equal(t.frames.size,0);
+  t.season('2026-11-15T12:00:00Z');assert.equal(w.__xmas.active,false);assert.equal(w.document.querySelector('.xmas-button-snow'),null);assert.equal(t.frames.size,0);
   t.season('2026-12-15T12:00:00Z');assert(w.__xmas.active);assert.equal(w.document.querySelectorAll('#xmas-snow').length,1);
   t.dom.window.close();console.log('✓ Neige et traîneau :',file,'(mobile/bureau, pause, retour, impression, mouvement réduit, calendrier)');
 }
