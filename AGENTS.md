@@ -118,3 +118,7 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 - Le Père Noël et les rennes de `assets/noel-original/traineau.svg?v=4` sont validés par le propriétaire : utiliser ce dessin dans le décor Noël, ne pas restaurer l’ancien. Aucun tracé ou code Movix importé. Les références Movix ne doivent pas être incluses dans le site.
 - `assets/js/christmas.js` conserve neige, calendrier, parcours, miroir et protections existantes ; le traîneau est maintenant un bouton qui projette cinq cadeaux à chaque clic/toucher/activation clavier. Le point de sortie suit le sac, inversé dans le sens retour. Cap de 50 acteurs, suppression en fin d’animation/masquage/sortie du thème.
 - Intégration sur les cinq pages avec cache `202612-original-v1`. Aucun autre thème ni logo de Noël modifié. Test `tools/check_christmas.cjs` et atelier `tools/check_noel_original.cjs`.
+
+## Neige du médaillon Noël
+- Demande propriétaire : dépôts naturels sur le haut du médaillon et arbre chargé de neige. `tools/build_christmas_snow.py` ajoute deux groupes dédiés à la seule variante `medaillon-logo-noel-full.svg` : amas asymétriques suivant la courbure supérieure, croissants neigeux sur les 75 feuilles et charges sur les branches. Tronc, texte, signature à trois boules et géométrie historique conservés.
+- Le générateur de signatures réapplique cette décoration ; contrôle d’intégrité excluant uniquement ces groupes ajoutés, sans changer le baseline historique. Cache partagé `202612-snow-v5`. Le logo habituel et les autres fêtes restent inchangés.

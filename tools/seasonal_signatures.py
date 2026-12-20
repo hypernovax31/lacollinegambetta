@@ -178,6 +178,10 @@ def decorate(root,event):
  render(g,event)
 def main():
  for event,file in CATALOG.items():
-  p=Path('assets/cover/medaillon-logo-'+file+'.svg');root=E.parse(p).getroot();decorate(root,event);E.ElementTree(root).write(p,encoding='utf-8',xml_declaration=True)
+  p=Path('assets/cover/medaillon-logo-'+file+'.svg');root=E.parse(p).getroot();decorate(root,event)
+  if event=='noel':
+   from build_christmas_snow import apply_snow
+   apply_snow(root)
+  E.ElementTree(root).write(p,encoding='utf-8',xml_declaration=True)
  print('✓ 15 signatures SVG régénérées ; logo habituel inchangé.')
 if __name__=='__main__':main()

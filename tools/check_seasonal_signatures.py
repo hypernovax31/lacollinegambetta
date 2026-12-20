@@ -12,7 +12,7 @@ beans=set(re.findall(r'[Mm][^Mm]*',source.find(".//*[@id='or']").get('d'))[6:12]
 def outside_signature(root):
  for parent in root.iter():
   for c in list(parent):
-   if c.get('id') in ['seasonal-signature','seasonal-signature-defs'] or re.match(r'translate\((920|1000|1080)[ ,]+17(45|55)\)',c.get('transform','')):parent.remove(c)
+   if c.get('id') in ['seasonal-signature','seasonal-signature-defs','christmas-snow','christmas-snow-defs'] or re.match(r'translate\((920|1000|1080)[ ,]+17(45|55)\)',c.get('transform','')):parent.remove(c)
  for p in root.iter(t('path')):
   if p.get('d'):p.set('d',''.join(x for x in re.findall(r'[Mm][^Mm]*',p.get('d')) if x not in beans))
  return hashlib.sha256(E.canonicalize(E.tostring(root,encoding='unicode'),strip_text=True).encode()).hexdigest()
@@ -53,3 +53,12 @@ balls=christmas.find(".//*[@id='seasonal-signature']")
 assert len(balls)==3
 assert [g.find(t('circle')).get('fill') for g in balls]==['url(#signature-ruby)','url(#signature-green)','url(#signature-gold)']
 print('✓ Noël : trois boules rubis, émeraude et or, boule centrale plus haute.')
+
+christmas=E.parse('assets/cover/medaillon-logo-noel-full.svg').getroot()
+snow=christmas.find(".//*[@id='christmas-snow']")
+assert snow is not None and len(snow)==28
+assert christmas.find(".//*[@id='snow-leaf-tops']") is not None
+assert snow.get('pointer-events')=='none'
+for event,file in CATALOG.items():
+ if event!='noel':assert E.parse('assets/cover/medaillon-logo-'+file+'.svg').getroot().find(".//*[@id='christmas-snow']") is None
+print('✓ Neige Noël : feuillage/branches/couronne, tracés historiques inchangés, autres fêtes intactes.')
