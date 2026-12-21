@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://lacollinegambetta.com"
 OG = f"{BASE}/assets/cover/og-cover.jpg"
 ALT = "Medaillon dore de La Colline Gambetta, bar restaurant a Paris 20e"
-THEME = '<meta name="theme-color" content="#24102e">\n<meta name="color-scheme" content="dark light">'
+THEME = '<meta name="theme-color" content="#24102e">\n<meta name="color-scheme" content="light">\n<style id="site-color-scheme">:root { color-scheme: only light; }</style>'
 
 
 def inserer_apres_charset(s: str, bloc: str) -> str:

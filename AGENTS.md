@@ -166,3 +166,13 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 ## Bouton Menu & Carte en paysage
 - La `.cover-action` de l'accueil conserve au minimum le gabarit portrait : texte .96rem, padding 10px 18px, hauteur minimale 44px, largeur naturelle limitée à 100 %. Ne pas rétablir sa miniaturisation selon la hauteur de fenêtre.
 - `tools/check_cover_action_browser.cjs` compare dimensions et taille du texte sur deux paires portrait/paysage en Chromium. Médaillon et autres boutons inchangés.
+
+## Palette stable et préférence système sombre
+- Le site conserve sa palette conçue (violet/or, panneaux clairs) indépendamment de `prefers-color-scheme`. Les cinq pages publiques déclarent `meta color-scheme=light` et `:root { color-scheme: only light; }` dès le head, avant le rendu, sans JS.
+- Ne pas annoncer `dark light` sans véritable palette sombre testée. Ne pas filtrer les photos, inverser les couleurs ni désactiver `forced-colors` : préserver les préférences d'accessibilité.
+- `tools/seo_meta.py` conserve cette déclaration pour les métadonnées générées. Régénérer les deux aperçus après modification.
+- Test `tools/check_color_scheme_browser.cjs` : cinq pages, portrait/paysage/PC, comparaison des couleurs/fonds/filtres/styles natifs en préférences light/dark dans Chromium. Le test ne garantit pas le rendu des extensions de recoloration forcée ni Safari réel.
+
+## Descriptions des entrées sans puce
+- `.food-card__note` dans `#entrees` : bloc sous le nom, sans pseudo-élément décoratif, sans retrait horizontal. Chaque accompagnement occupe sa propre ligne alignée avec le h5 ; textes/prix/traductions inchangés.
+- `tools/check_description_alignment_browser.cjs` vérifie les descriptions des entrées : absence de puce CSS, position sous le nom et même bord gauche, en portrait/paysage/PC dans Chromium. Ne pas appliquer aux véritables listes de choix des formules.

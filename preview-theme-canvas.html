@@ -3,7 +3,10 @@
 <head><meta name="robots" content="noindex,nofollow"><script>var u=new URL(location.href);u.searchParams.set("fete","noel");history.replaceState(null,"",u);</script>
 <meta charset="UTF-8">
 <meta name="theme-color" content="#24102e">
-<meta name="color-scheme" content="dark light">
+<meta name="color-scheme" content="light">
+<!-- Préserver la palette du restaurant, même si le système préfère le sombre.
+     Ne pas désactiver forced-colors : les réglages d'accessibilité restent actifs. -->
+<style id="site-color-scheme">:root { color-scheme: only light; }</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>La Colline Gambetta — Bar • Restaurant Paris 20ᵉ</title>
 <meta name="description" content="Bar-brasserie au 4 rue Belgrand, Paris 20ᵉ (métro Gambetta) : cuisine maison en continu, Happy Hour 17h-23h, terrasse.">
@@ -9345,18 +9348,22 @@ html:not(.carte-doc) #interior-menu > .interior-header > p {
   text-align: left !important;
 }
 #entrees .food-card__note {
-  display: inline;
+  display: block;
   margin: 0;
   color: var(--muted);
   font-style: italic;
   line-height: 1.35;
   text-align: left !important;
 }
-#entrees .food-card__note::before {
-  content: ' · ';
-  color: var(--gold-700);
-  font-style: normal;
-  white-space: pre;
+/* Description sous le nom, sans puce ni retrait décoratif. */
+html:not(.carte-doc) #entrees .food-card__note {
+  display:block;
+  margin-inline:0;
+  padding-inline:0;
+  text-indent:0;
+}
+html:not(.carte-doc) #entrees .food-card__note::before {
+  content:none;
 }
 #entrees .food-card__head > strong {
   grid-column: 2;
