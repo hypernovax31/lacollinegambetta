@@ -158,3 +158,11 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 - `assets/js/card-layout.js` harmonise les hauteurs par `.price-list` / `.hh-list`, sur le maximum naturel de la rubrique. Recalcul à la navigation, au redimensionnement, à la traduction et au chargement des polices. Les photos ouvertes ne déterminent pas la hauteur commune.
 - Les hauteurs fixes universelles sont interdites : chaque rubrique garde son propre maximum, recalculé en paysage/portrait. Le supplément sans photo suit aussi la hauteur de sa rubrique.
 - Le test navigateur `tools/check_price_layout_browser.cjs` vérifie aussi l'égalité des hauteurs et la pleine largeur des cartes dans les listes à une colonne, sur cinq formats. Le recalcul différé utilise setTimeout pour ne pas dépendre de la boucle d'animation du défilement.
+
+## Bouton de réservation — libellé et visibilité
+- Sur la couverture, libellé français exact `RÉSERVER MA TABLE`, destination `reservation.html` conservée. Traductions dans les 14 langues de `assets/js/i18n.js` ; test de traduction, retour français et destination dans `tools/check_i18n.cjs`.
+- Mise en avant discrète : fond doré translucide renforcé, bordure dorée claire et ombre légère. Garder les dimensions, la police et la disposition de la rangée existante, sans animation supplémentaire.
+
+## Bouton Menu & Carte en paysage
+- La `.cover-action` de l'accueil conserve au minimum le gabarit portrait : texte .96rem, padding 10px 18px, hauteur minimale 44px, largeur naturelle limitée à 100 %. Ne pas rétablir sa miniaturisation selon la hauteur de fenêtre.
+- `tools/check_cover_action_browser.cjs` compare dimensions et taille du texte sur deux paires portrait/paysage en Chromium. Médaillon et autres boutons inchangés.

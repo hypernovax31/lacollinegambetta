@@ -15,6 +15,14 @@ if (file === 'reservation.html') {
   if (w.document.querySelector('.hours__minimal-note a').textContent !== 'Formules Petits-Déjeuners jusqu’à 12 h') throw Error('Breakfast FR restore');
 }
 if (file === 'index.html') {
+  for (const lang of ['en','es','de','it','pt','nl','ar','zh','uk','ja','ko','pl','tr','hi']) {
+    set(lang);
+    const book = w.document.querySelector('.contact-link--book');
+    if (!book || !book.textContent.trim() || book.textContent.trim() === 'RÉSERVER MA TABLE') throw Error('Booking CTA translation ' + lang);
+    if (book.getAttribute('href') !== 'reservation.html') throw Error('Booking CTA target');
+  }
+  set('fr');
+  if (w.document.querySelector('.contact-link--book').textContent.trim() !== 'RÉSERVER MA TABLE') throw Error('Booking CTA FR restore');
   const localNutella = { ar: 'نوتيلا', zh: '能多益', uk: 'Нутелла', ja: 'ヌテラ', ko: '누텔라', hi: 'नुटेला' };
   for (const [lang, name] of Object.entries(localNutella)) {
     set(lang);
