@@ -146,3 +146,9 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 ## Aperçus des rubans thématiques
 - Ruban retenu comme direction graphique ; galerie `preview-rubans.html`, accueil de test `preview-rubans-canvas.html`, SVG dans `previews/rubans/`. Générateur `tools/build_ribbon_gallery.py` : 15 palettes et libellés, Noël « JOYEUX NOËL », sans modification de la disposition du site. Les rubans sont encore dans les aperçus, pas dans les médaillons publics. Préparer les traductions avant intégration publique.
 - Les anciennes pages `preview-noel-original.html`, `preview-signature-noel.html`, `preview-signature-oktoberfest.html` sont supprimées à la demande du propriétaire. Ne pas les régénérer. Les dessins de travail sont conservés.
+
+## Prix boissons et cocktails — correctif de grille
+- Ne jamais positionner `.price-line__price`, `.price-line__chevron`, `.hh-line__price`, `.hh-line__hh` ou `.hh-line__chevron` en absolu avec des coordonnées communes. Ces éléments doivent rester dans leurs colonnes de grille, `position:static`, prix et HH séparés.
+- Dans `#cocktails .duo-grid`, ne pas rediviser `.hh-list--cols` en deux : chaque panneau occupe déjà une demi-page. Listes et colonnes internes empilées, pour éviter quatre cartes trop étroites en paysage/PC.
+- Test géométrique Chromium : `tools/check_price_layout_browser.cjs`, largeurs 320,390,844,932,1440, contrôle de chaque prix dans son cadre, absence de chevauchement tarifs/nom et retour accueil. Captures hors Git dans `.cache/price-layout/`.
+- Chromium utilisable ici via `@sparticuz/chromium@133.0.0` et `playwright-core` avec `AWS_EXECUTION_ENV=AWS_Lambda_nodejs20.x` défini avant chargement (bibliothèques du paquet). Tests validés Chromium ; Safari iOS réel reste à contrôler.

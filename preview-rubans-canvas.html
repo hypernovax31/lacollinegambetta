@@ -9452,9 +9452,8 @@ html:not(.carte-doc) #boissons .price-line__name {
 html:not(.carte-doc) #boissons .price-line__price {
   grid-column:2;
   grid-row:1;
-  position:absolute;
-  right:max(3px, env(safe-area-inset-right, 0px));
-  bottom:4px;
+  position:static;
+  justify-self:end;
   white-space:nowrap;
   text-transform:none;
   align-self:baseline;
@@ -9471,12 +9470,12 @@ html:not(.carte-doc) #boissons .price-line__dots {
 html:not(.carte-doc) #boissons .price-line__chevron {
   grid-column:3;
   grid-row:1;
-  position:absolute;
-  right:max(3px, env(safe-area-inset-right, 0px));
-  bottom:4px;
+  position:static;
+  justify-self:end;
   white-space:nowrap;
   text-transform:none;
   margin-left:0;
+  align-self:center;
 }
 html:not(.carte-doc) #boissons .price-list__note {
   grid-column:1;
@@ -9535,9 +9534,8 @@ html:not(.carte-doc) #cocktails .hh-line__name::after {
 html:not(.carte-doc) #cocktails .hh-line__price {
   grid-column:2;
   grid-row:1;
-  position:absolute;
-  right:max(3px, env(safe-area-inset-right, 0px));
-  bottom:4px;
+  position:static;
+  justify-self:end;
   white-space:nowrap;
   text-transform:none;
   align-self:baseline;
@@ -9548,9 +9546,8 @@ html:not(.carte-doc) #cocktails .hh-line__price {
 html:not(.carte-doc) #cocktails .hh-line__hh {
   grid-column:3;
   grid-row:1;
-  position:absolute;
-  right:max(3px, env(safe-area-inset-right, 0px));
-  bottom:4px;
+  position:static;
+  justify-self:end;
   white-space:nowrap;
   text-transform:none;
   align-self:baseline;
@@ -9561,11 +9558,11 @@ html:not(.carte-doc) #cocktails .hh-line__hh {
 html:not(.carte-doc) #cocktails .hh-line__chevron {
   grid-column:4;
   grid-row:1;
-  position:absolute;
-  right:max(3px, env(safe-area-inset-right, 0px));
-  bottom:4px;
+  position:static;
+  justify-self:end;
   white-space:nowrap;
   text-transform:none;
+  align-self:center;
 }
 html:not(.carte-doc) #cocktails .price-list__note {
   grid-column:1;
@@ -9589,6 +9586,20 @@ html:not(.carte-doc) #cocktails .hh-head {
     grid-template-columns:minmax(0,1fr) repeat(2,minmax(max-content,96px)) 14px !important;
     column-gap:16px !important;
   }
+}
+
+/* Un panneau cocktail déjà dans .duo-grid occupe une demi-page.
+   Ne pas encore diviser sa liste en deux : cela créait quatre colonnes,
+   trop étroites pour réserver séparément Nom / Prix / HH. */
+html:not(.carte-doc) #interior-menu #cocktails .duo-grid .hh-list--cols,
+html:not(.carte-doc) #interior-menu #cocktails .duo-grid .hh-list__col {
+  display:flex !important;
+  flex-direction:column;
+  gap:12px;
+  min-width:0;
+}
+html:not(.carte-doc) #interior-menu #cocktails .duo-grid .hh-head--ghost {
+  display:none !important;
 }
 
 /* Vins : le producteur devient la seconde ligne de l'appellation ; les
