@@ -552,9 +552,9 @@ def extract_cover(src: str) -> str:
     start = src.find('<div class="cover-page">')
     node, _ = take_element(src[start:], "div")
     node = node.replace(' onclick="showView(\'menu\')"', "")
-    node = node.replace('href="#menu-nav-anchor"', 'href="https://lacollinegambetta.com/#menu-nav-anchor"')
-    node = node.replace('href="index.html#menu-nav-anchor"', 'href="https://lacollinegambetta.com/#menu-nav-anchor"')
-    node = node.replace('href="https://lacollinegambetta.fr/#menu-nav-anchor"', 'href="https://lacollinegambetta.com/#menu-nav-anchor"')
+    node = node.replace('href="#menu-nav-anchor"', 'href="https://lacollinegambetta.com/index.html#menu-nav-anchor"')
+    node = node.replace('href="index.html#menu-nav-anchor"', 'href="https://lacollinegambetta.com/index.html#menu-nav-anchor"')
+    node = node.replace('href="https://lacollinegambetta.fr/#menu-nav-anchor"', 'href="https://lacollinegambetta.com/index.html#menu-nav-anchor"')
     while '<a class="download-card"' in node:
         a = node.find('<a class="download-card"')
         frag, rest = take_element(node[a:], "a")
@@ -582,20 +582,19 @@ def extract_cover(src: str) -> str:
     # Fond métallique vectoriel, mêmes teintes que les pastilles crêpes.
     gold = '''<svg class="pdf-menu-gold" viewBox="0 0 360 64" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
-<linearGradient id="pdfMenuGold" x1="0" y1="0" x2="1" y2=".38">
-<stop stop-color="#b38119"/><stop offset=".13" stop-color="#ddb342"/>
-<stop offset=".30" stop-color="#f4dfa1"/><stop offset=".40" stop-color="#fffdf0"/>
-<stop offset=".45" stop-color="#fffef7"/><stop offset=".51" stop-color="#f1d57c"/>
-<stop offset=".62" stop-color="#c69625"/><stop offset=".76" stop-color="#e4be59"/>
-<stop offset=".88" stop-color="#fbefba"/><stop offset="1" stop-color="#b38219"/>
+<linearGradient id="pdfMenuGold" x1="0" y1="0" x2="1" y2=".55">
+<stop stop-color="#d5aa42"/><stop offset=".12" stop-color="#e4c56e"/>
+<stop offset=".30" stop-color="#f3f3df"/><stop offset=".47" stop-color="#e8e6bf"/>
+<stop offset=".66" stop-color="#dbcf91"/><stop offset=".83" stop-color="#c7a447"/>
+<stop offset="1" stop-color="#a77b20"/>
 </linearGradient>
-<linearGradient id="pdfMenuShine" x1="0" y1="0" x2="0" y2="1">
-<stop stop-color="#fffff1"/><stop offset=".32" stop-color="#fff9dc"/><stop offset="1" stop-color="#ecd18a"/>
+<linearGradient id="pdfMenuShine" x1="0" y1="0" x2="1" y2=".55">
+<stop stop-color="#d5aa42"/><stop offset=".30" stop-color="#f3f3df"/><stop offset="1" stop-color="#a77b20"/>
 </linearGradient>
-<linearGradient id="pdfMenuRim" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff6c5"/><stop offset=".5" stop-color="#d1a337"/><stop offset="1" stop-color="#96650f"/></linearGradient>
+<linearGradient id="pdfMenuRim" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d9ca92"/><stop offset="1" stop-color="#ab8737"/></linearGradient>
 </defs>
 <rect x="1" y="1" width="358" height="62" rx="31" fill="url(#pdfMenuGold)" stroke="#ba902c" stroke-width="1.5"/>
-<path d="M32 2 H328 A30 30 0 0 1 353 16 Q180 26 7 16 A30 30 0 0 1 32 2Z" fill="url(#pdfMenuShine)"/>
+
 <rect x="2.8" y="2.8" width="354.4" height="58.4" rx="29.2" fill="none" style="stroke:url(#pdfMenuRim)!important;stroke-width:1.5"/>
 </svg>'''
     node = re.sub(r'(<a\b[^>]*class="contact-link cover-action"[^>]*>)', lambda m: m[1] + gold, node, count=1)

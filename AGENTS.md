@@ -215,3 +215,6 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 - Bouton PDF MENU & CARTE : doré plus contrasté, deux bandes lumineuses diagonales, reflet clair sur le haut et liseré métallique. Dégradés SVG opaques (sans masque alpha ni ombre floue), texte violet lisible, dimensions inchangées.
 - Attention : `show_pdf_page` préserve le dessin mais perd les annotations de lien. `render_carte_vector.mjs` relève le rectangle réel du bouton et sa destination dans cover-link.json ; update_download_pdf.py réinsère explicitement une annotation URI invisible dans le PDF assemblé. Aucune URL imprimée sur le bouton.
 - check_download_pdf.py vérifie le lien dans le PDF final (une seule annotation vers https://lacollinegambetta.com/#menu-nav-anchor, rectangle contenant MENU), pas uniquement dans le HTML.
+
+### Correction couleur du bouton PDF (référence photo utilisateur)
+Le dégradé doux doré/crème remplace désormais les bandes de reflet et la calotte brillante : or clair à gauche, crème lumineux vers le premier tiers, or plus soutenu à droite. Conserver les dimensions et le texte ✦ MENU & CARTE ✦. Cette consigne remplace le précédent reflet métallique renforcé. La destination invisible exacte est désormais https://lacollinegambetta.com/index.html#menu-nav-anchor ; contrôlée dans le PDF final. Aucun changement du site.

@@ -68,7 +68,7 @@ def main():
         # show_pdf_page conserve les dessins mais pas les annotations :
         # rétablir explicitement le lien invisible sur la surface du bouton.
         link = json.loads((vector_dir/'cover-link.json').read_text())
-        assert link['uri'] == 'https://lacollinegambetta.com/#menu-nav-anchor'
+        assert link['uri'] == 'https://lacollinegambetta.com/index.html#menu-nav-anchor'
         vector[0].insert_link({'kind':fitz.LINK_URI, 'from':fitz.Rect(link['rect']), 'uri':link['uri']})
         vector.save(args.generated, garbage=4, deflate=True)
         vector.close()
