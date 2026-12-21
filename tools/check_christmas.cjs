@@ -35,6 +35,7 @@ for(const file of pages) {
   assert(w.__xmas.active);
   assert(w.document.querySelectorAll('.xmas-button-snow').length>0,'boutons enneigés');
   assert.equal(w.document.querySelector('#xmas-sleigh .xmas-button-snow'),null);
+  for(const title of w.document.querySelectorAll('.panel__title')) assert.equal(title.querySelectorAll(':scope > .xmas-button-snow').length,1,'un dépôt par titre de rubrique');
   const cap=w.document.querySelector('.xmas-button-snow');assert.equal(cap.getAttribute('aria-hidden'),'true');
   assert.equal(w.document.querySelectorAll('#xmas-snow').length,1);
   assert.equal(w.document.querySelector('#xmas-snow').getAttribute('aria-hidden'),'true');

@@ -211,6 +211,8 @@ async function main() {
         document.fonts.load('400 10px Montserrat'),
       ]);
     });
+    // Capture papier : aucune mise à l'échelle de l'aperçu responsive.
+    await page.addStyleTag({content:'html.carte-doc { --carte-scale:1 !important; }'});
     const pages = await page.evaluate(() => document.querySelectorAll('#print-document .print-page').length);
     if (!pages) throw new Error(`aucune feuille .print-page dans ${SRC}`);
     if (EXPECTED_PAGES && pages !== EXPECTED_PAGES) {
@@ -321,9 +323,9 @@ async function main() {
     return;
   }
 
-  const built = imagesToPdf({ images: jpgs, out: join(ROOT, OUT_NAME), tolerate: 0.005, annotations });
+  const built = imagesToPdf({ images: jpgs, out: resolve(ROOT, OUT_NAME), tolerate: 0.005, annotations });
   if (!IS_IMPRIMEUR && OUT_NAME === 'carte-a4.pdf') {
-    copyFileSync(join(ROOT, OUT_NAME), join(ROOT, 'Carte_LaCollineGambetta.pdf'));
+    copyFileSync(resolve(ROOT, OUT_NAME), join(ROOT, 'Carte_LaCollineGambetta.pdf'));
   }
   rmSync(STAGE, { recursive: true, force: true });
   const ko = (n) => Math.round(n / 1024).toLocaleString('fr-FR');   // n en octets

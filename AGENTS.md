@@ -176,3 +176,17 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 ## Descriptions des entrées sans puce
 - `.food-card__note` dans `#entrees` : bloc sous le nom, sans pseudo-élément décoratif, sans retrait horizontal. Chaque accompagnement occupe sa propre ligne alignée avec le h5 ; textes/prix/traductions inchangés.
 - `tools/check_description_alignment_browser.cjs` vérifie les descriptions des entrées : absence de puce CSS, position sous le nom et même bord gauche, en portrait/paysage/PC dans Chromium. Ne pas appliquer aux véritables listes de choix des formules.
+
+## Neige sur les titres de rubrique (Noël uniquement)
+- Les `.panel__title` sont inclus dans `assets/js/christmas.js` : un seul dépôt enfant `.xmas-button-snow`, ancrage relatif sans modifier les dimensions. Motif fin 10px, décalage vertical -3px dans christmas.css. Préserver les lettres et les étoiles existantes.
+- Cache neige CSS/JS des cinq pages : `202612-button-snow-v6`. Hors Noël et à l'impression, aucun dépôt ; statique en mouvement réduit comme les boutons.
+- Tests : `node tools/check_christmas.cjs` et `node tools/check_christmas_titles_browser.mjs` (toutes les rubriques des huit onglets, portrait/paysage/PC, gabarit et position des lettres, absence hors Noël).
+
+## PDF téléchargeable : publication ciblée autorisée
+- Demande explicite : PDF neuf pages ; page 2 = Entrées, Planches & croques, Omelettes, **Salades en dernier** ; page 3 = Plats, Burgers, Pâtes, accompagnements, **Couscous en dernier** (six recettes + disponibilité vendredi/samedi midi et soir). La Royale contient poulet/agneau/bœuf, sans merguez. Répartition uniquement PDF : ordre du site inchangé.
+- Les pages 2/3 suivent les descriptions du site sans puces ; page 5 place Sirop à l'eau avant Supplément Sirop. Tous les prix utilisent la virgule décimale.
+- Préserver les pages approuvées 1/4/6/7/9 et le dessin original de la page crêpes (8). La version publiée du PDF constitue cette référence ; ne pas la remplacer par l'ancien brouillon local des crêpes. Sur la page 8, seuls les sept prix sont réécrits avec virgules et les mêmes familles de fontes, tailles, couleurs et positions.
+- Pipeline ciblée : `pip install -r tools/requirements-pdf.txt`, `npm install`, puis **`npm run build:download`**. Elle compose avec build_carte.py, rend vers `.cache/pdf-download/generated.pdf`, vérifie les données, puis `tools/update_download_pdf.py` remplace les seules pages 2/3/5 du PDF publié et conserve les autres. Publication atomique. Pour une autre rubrique, étendre explicitement les pages remplacées plutôt que publier un rendu brut : les anciennes commandes de rendu brut ne préservent pas la page crêpes approuvée.
+- Correction de rendu papier : forcer `--carte-scale:1` à la capture (pas de réduction responsive de l'aperçu). --out accepte un chemin absolu. Aucun contournement des contrôles de débordement/cadrage.
+- Tests : `node tools/check_download_pdf.cjs` (données/site, descriptions/prix, pagination, sirops) ; `python3 tools/check_download_pdf.py` (neuf pages A4 non vides, sept prix crêpes). Options `--generated chemin` et `--reference chemin` : comparaison au pixel des pages actualisées et des cinq pages inchangées. Contrôle visuel réalisé sur pages 2/3/5/8 avant publication.
+- Seul `Carte_LaCollineGambetta.pdf` est versionné ; HTML/JPEG de composition et références de contrôle restent ignorés. Cette demande autorise explicitement la modification du PDF auparavant exclu des envois.

@@ -22,7 +22,7 @@
   }
   // Décoration statique : aucune mesure ni reconstruction au défilement.
   var capObserver=null,capFrame=0;
-  var capSelector='button, [role="button"], a.btn, a.button, a.bouton, a.contact-link, a.footer-link, a.footer-download, a.google-reviews-all, a.control-btn, a.nav-btn, a[class*="-btn"], a[class*="-button"]';
+  var capSelector='.panel__title, button, [role="button"], a.btn, a.button, a.bouton, a.contact-link, a.footer-link, a.footer-download, a.google-reviews-all, a.control-btn, a.nav-btn, a[class*="-btn"], a[class*="-button"]';
   function refreshCaps(){
     capFrame=0;
     document.querySelectorAll(capSelector).forEach(function(control){

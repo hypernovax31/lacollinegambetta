@@ -59,3 +59,9 @@ html.carte-doc #xmas-gifts {display:none!important}
 @media(max-width:600px){.xmas-button-snow{background-size:100% 12px;background-position:center -3px}}
 @media print{.xmas-button-snow{display:none!important}}
 html.carte-doc .xmas-button-snow{display:none!important}
+
+/* Titres de rubrique : dépôt fin au bord supérieur, sans changer le gabarit. */
+.panel__title > .xmas-button-snow {
+  background-size:100% 10px;
+  background-position:center -3px;
+}

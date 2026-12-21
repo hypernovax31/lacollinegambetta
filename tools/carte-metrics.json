@@ -1,7 +1,7 @@
 {
  "generator": "tools/measure_carte.mjs",
- "index_hash": "a872929d7a0c7e95",
- "css_hash": "81b657e20ebf7fc7",
+ "index_hash": "d49ca90ecef4bca4",
+ "css_hash": "0b76ed48def046f4",
  "viewport": 1180,
  "base_width": 1180,
  "fonts": [
@@ -34,6 +34,12 @@
      "tag": "block",
      "cls": "",
      "h": 333.98
+    },
+    {
+     "i": 3,
+     "tag": "block",
+     "cls": "",
+     "h": 291.44
     }
    ],
    "variants": [
@@ -45,9 +51,10 @@
      "heights": [
       293.2,
       354.38,
-      333.98
+      333.98,
+      271.05
      ],
-     "count": 3,
+     "count": 4,
      "heights2col": null,
      "overflow2col": null
     },
@@ -59,9 +66,10 @@
      "heights": [
       293.2,
       354.38,
-      333.98
+      333.98,
+      291.44
      ],
-     "count": 3,
+     "count": 4,
      "heights2col": null,
      "overflow2col": null
     },
@@ -73,9 +81,10 @@
      "heights": [
       293.2,
       354.38,
-      333.98
+      333.98,
+      291.44
      ],
-     "count": 3,
+     "count": 4,
      "heights2col": null,
      "overflow2col": null
     },
@@ -87,9 +96,10 @@
      "heights": [
       293.2,
       354.38,
-      333.98
+      333.98,
+      291.44
      ],
-     "count": 3,
+     "count": 4,
      "heights2col": null,
      "overflow2col": null
     },
@@ -101,9 +111,10 @@
      "heights": [
       293.2,
       354.38,
-      333.98
+      333.98,
+      291.44
      ],
-     "count": 3,
+     "count": 4,
      "heights2col": null,
      "overflow2col": null
     },
@@ -115,9 +126,10 @@
      "heights": [
       293.2,
       374.77,
-      333.98
+      333.98,
+      291.44
      ],
-     "count": 3,
+     "count": 4,
      "heights2col": null,
      "overflow2col": null
     },
@@ -129,9 +141,10 @@
      "heights": [
       293.2,
       374.77,
-      333.98
+      333.98,
+      291.44
      ],
-     "count": 3,
+     "count": 4,
      "heights2col": null,
      "overflow2col": null
     },
@@ -143,9 +156,10 @@
      "heights": [
       293.2,
       374.77,
-      333.98
+      333.98,
+      291.44
      ],
-     "count": 3,
+     "count": 4,
      "heights2col": null,
      "overflow2col": null
     },
@@ -156,10 +170,11 @@
      "overflow": 0,
      "heights": [
       293.2,
-      395.16,
-      333.98
+      374.77,
+      333.98,
+      291.44
      ],
-     "count": 3,
+     "count": 4,
      "heights2col": null,
      "overflow2col": null
     },
@@ -171,9 +186,10 @@
      "heights": [
       293.2,
       395.16,
-      333.98
+      333.98,
+      291.44
      ],
-     "count": 3,
+     "count": 4,
      "heights2col": null,
      "overflow2col": null
     },
@@ -185,9 +201,10 @@
      "heights": [
       316.14,
       395.16,
-      333.98
+      333.98,
+      311.83
      ],
-     "count": 3,
+     "count": 4,
      "heights2col": null,
      "overflow2col": null
     },
@@ -199,9 +216,10 @@
      "heights": [
       316.14,
       395.16,
-      333.98
+      333.98,
+      332.22
      ],
-     "count": 3,
+     "count": 4,
      "heights2col": null,
      "overflow2col": null
     },
@@ -213,9 +231,10 @@
      "heights": [
       339.08,
       395.16,
-      333.98
+      333.98,
+      332.22
      ],
-     "count": 3,
+     "count": 4,
      "heights2col": null,
      "overflow2col": null
     }
@@ -242,19 +261,19 @@
      "i": 2,
      "tag": "block",
      "cls": "",
-     "h": 291.44
+     "h": 209.88
     },
     {
      "i": 3,
      "tag": "block",
      "cls": "",
-     "h": 209.88
+     "h": 117.41
     },
     {
      "i": 4,
      "tag": "block",
      "cls": "",
-     "h": 117.41
+     "h": 379.52
     }
    ],
    "variants": [
@@ -266,9 +285,9 @@
      "heights": [
       417.31,
       291.44,
-      271.05,
       209.88,
-      117.41
+      117.41,
+      359.13
      ],
      "count": 5,
      "heights2col": null,
@@ -282,9 +301,9 @@
      "heights": [
       417.31,
       291.44,
-      291.44,
       209.88,
-      117.41
+      117.41,
+      359.13
      ],
      "count": 5,
      "heights2col": null,
@@ -298,9 +317,9 @@
      "heights": [
       417.31,
       291.44,
-      291.44,
       209.88,
-      117.41
+      117.41,
+      379.52
      ],
      "count": 5,
      "heights2col": null,
@@ -314,9 +333,9 @@
      "heights": [
       417.31,
       291.44,
-      291.44,
       209.88,
-      117.41
+      117.41,
+      379.52
      ],
      "count": 5,
      "heights2col": null,
@@ -330,9 +349,9 @@
      "heights": [
       417.31,
       291.44,
-      291.44,
       209.88,
-      117.41
+      117.41,
+      379.52
      ],
      "count": 5,
      "heights2col": null,
@@ -346,9 +365,9 @@
      "heights": [
       417.31,
       291.44,
-      291.44,
       209.88,
-      117.41
+      117.41,
+      379.52
      ],
      "count": 5,
      "heights2col": null,
@@ -362,9 +381,9 @@
      "heights": [
       417.31,
       311.83,
-      291.44,
       209.88,
-      117.41
+      117.41,
+      379.52
      ],
      "count": 5,
      "heights2col": null,
@@ -378,9 +397,9 @@
      "heights": [
       417.31,
       311.83,
-      291.44,
       209.88,
-      117.41
+      117.41,
+      379.52
      ],
      "count": 5,
      "heights2col": null,
@@ -394,9 +413,9 @@
      "heights": [
       417.31,
       311.83,
-      291.44,
       209.88,
-      117.41
+      117.41,
+      379.52
      ],
      "count": 5,
      "heights2col": null,
@@ -410,9 +429,9 @@
      "heights": [
       417.31,
       332.22,
-      291.44,
       209.88,
-      117.41
+      117.41,
+      420.3
      ],
      "count": 5,
      "heights2col": null,
@@ -426,9 +445,9 @@
      "heights": [
       417.31,
       332.22,
-      311.83,
       209.88,
-      117.41
+      117.41,
+      420.3
      ],
      "count": 5,
      "heights2col": null,
@@ -442,9 +461,9 @@
      "heights": [
       417.31,
       352.61,
-      332.22,
       232.81,
-      117.41
+      117.41,
+      420.3
      ],
      "count": 5,
      "heights2col": null,
@@ -458,9 +477,9 @@
      "heights": [
       417.31,
       375.55,
-      332.22,
       255.75,
-      117.41
+      117.41,
+      440.69
      ],
      "count": 5,
      "heights2col": null,
@@ -808,7 +827,7 @@
      ],
      "count": 7,
      "heights2col": [
-      312.64,
+      334.39,
       260.7,
       201.41,
       139.95,
@@ -834,7 +853,7 @@
      ],
      "count": 7,
      "heights2col": [
-      312.64,
+      334.39,
       260.7,
       201.41,
       139.95,
@@ -860,7 +879,7 @@
      ],
      "count": 7,
      "heights2col": [
-      312.64,
+      334.39,
       260.7,
       201.41,
       139.95,
@@ -886,7 +905,7 @@
      ],
      "count": 7,
      "heights2col": [
-      312.64,
+      334.39,
       260.7,
       201.41,
       139.95,
@@ -912,7 +931,7 @@
      ],
      "count": 7,
      "heights2col": [
-      312.64,
+      334.39,
       260.7,
       201.41,
       139.95,
@@ -938,7 +957,7 @@
      ],
      "count": 7,
      "heights2col": [
-      312.64,
+      334.39,
       260.7,
       201.41,
       139.95,
@@ -964,7 +983,7 @@
      ],
      "count": 7,
      "heights2col": [
-      312.64,
+      334.39,
       260.7,
       201.41,
       139.95,
@@ -990,7 +1009,7 @@
      ],
      "count": 7,
      "heights2col": [
-      356.97,
+      378.72,
       260.7,
       201.41,
       139.95,
@@ -1016,7 +1035,7 @@
      ],
      "count": 7,
      "heights2col": [
-      356.73,
+      378.48,
       260.7,
       201.41,
       139.95,
@@ -1596,7 +1615,7 @@
      "i": 1,
      "tag": "block",
      "cls": "",
-     "h": 229.7
+     "h": 372.84
     }
    ],
    "variants": [
@@ -1607,7 +1626,7 @@
      "overflow": 0,
      "heights": [
       236.88,
-      229.7
+      372.84
      ],
      "count": 2,
      "heights2col": null,
@@ -1620,7 +1639,7 @@
      "overflow": 0,
      "heights": [
       236.88,
-      229.7
+      372.84
      ],
      "count": 2,
      "heights2col": null,
@@ -1633,7 +1652,7 @@
      "overflow": 0,
      "heights": [
       236.88,
-      229.7
+      372.84
      ],
      "count": 2,
      "heights2col": null,
@@ -1646,7 +1665,7 @@
      "overflow": 0,
      "heights": [
       236.88,
-      229.7
+      372.84
      ],
      "count": 2,
      "heights2col": null,
@@ -1659,7 +1678,7 @@
      "overflow": 0,
      "heights": [
       236.88,
-      229.7
+      372.84
      ],
      "count": 2,
      "heights2col": null,
@@ -1672,7 +1691,7 @@
      "overflow": 0,
      "heights": [
       236.88,
-      229.7
+      372.84
      ],
      "count": 2,
      "heights2col": null,
@@ -1685,7 +1704,7 @@
      "overflow": 0,
      "heights": [
       236.88,
-      229.7
+      372.84
      ],
      "count": 2,
      "heights2col": null,
@@ -1698,7 +1717,7 @@
      "overflow": 0,
      "heights": [
       236.88,
-      229.7
+      372.84
      ],
      "count": 2,
      "heights2col": null,
@@ -1711,7 +1730,7 @@
      "overflow": 0,
      "heights": [
       236.88,
-      229.7
+      372.84
      ],
      "count": 2,
      "heights2col": null,
@@ -1724,7 +1743,7 @@
      "overflow": 0,
      "heights": [
       236.88,
-      229.7
+      372.84
      ],
      "count": 2,
      "heights2col": null,
@@ -1737,7 +1756,7 @@
      "overflow": 0,
      "heights": [
       236.88,
-      229.7
+      372.84
      ],
      "count": 2,
      "heights2col": null,
@@ -1750,7 +1769,7 @@
      "overflow": 0,
      "heights": [
       236.88,
-      229.7
+      372.84
      ],
      "count": 2,
      "heights2col": null,
@@ -1763,7 +1782,7 @@
      "overflow": 0,
      "heights": [
       236.88,
-      229.7
+      372.84
      ],
      "count": 2,
      "heights2col": null,

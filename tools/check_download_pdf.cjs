@@ -1,0 +1,25 @@
+/* Après build_carte.py : comparer les lignes des pages corrigées au site. */
+const assert=require('node:assert/strict'),fs=require('node:fs'),{JSDOM}=require('jsdom');
+const site=new JSDOM(fs.readFileSync('index.html','utf8')).window.document;
+const print=new JSDOM(fs.readFileSync('carte.html','utf8')).window.document;
+const norm=s=>s.replace(/\s+/g,' ').trim();
+const titles=n=>[...n.querySelectorAll('.panel__title')].map(e=>norm(e.textContent));
+const p2=print.querySelector('#carte-p2'),p3=print.querySelector('#carte-p3');
+assert.deepEqual(titles(p2),['Entrées','Planches & croques','Omelettes','Salades']);
+assert.deepEqual(titles(p3),['Plats','Burgers','Pâtes','Couscous']);
+assert.equal(print.querySelectorAll('.print-page').length,9);
+const name=c=>{const n=c.querySelector('.food-card__head h5,.price-line__name').cloneNode(true);n.querySelectorAll('.carte-inline-note').forEach(e=>e.remove());return norm(n.textContent);};
+const lines=root=>[...root.querySelectorAll('.food-card,.price-line')].map(c=>({
+ name:name(c),
+ price:norm(c.querySelector('.food-card__head strong,.price-line__price').textContent),
+ // Les notes boissons sont remontées à côté du nom dans le PDF.
+ notes:[...c.querySelectorAll('.food-card__note,.price-list__note,.carte-inline-note')].map(e=>norm(e.textContent)).join('|')
+})).sort((a,b)=>a.name.localeCompare(b.name));
+const expected=lines(site.querySelector('#entrees')).concat(lines(site.querySelector('#plats'))).sort((a,b)=>a.name.localeCompare(b.name));
+const actual=lines(p2).concat(lines(p3)).sort((a,b)=>a.name.localeCompare(b.name));
+assert.deepEqual(actual,expected,'aucun plat/description/prix perdu ou doublé');
+assert.deepEqual(lines(print.querySelector('#carte-p5')),lines(site.querySelector('#boissons')),'boissons identiques');
+const drinks=[...print.querySelectorAll('#carte-p5 .price-line')].map(name);
+assert.equal(drinks.indexOf('Supplément Sirop'),drinks.indexOf('Sirop à l’eau')+1);
+assert(p3.textContent.includes('vendredi et samedi (midi et soir)'));
+console.log('✓ PDF : 9 pages ; salades fin p2 ; six couscous fin p3 ; plats/descriptions/prix conformes au site ; sirops dans le bon ordre');

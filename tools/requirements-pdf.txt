@@ -1,0 +1,2 @@
+PyMuPDF>=1.26,<2
+fonttools[woff]>=4.55,<5

@@ -2873,6 +2873,18 @@ def aerate_pages(infos: dict[int, dict], pages: list[str], css: str,
 def main() -> None:
     src = index_text()
     flows = {sid: split_duo_grids(split_flow(section_flow(src, sid))) for sid in SECTIONS}
+    # Pagination demandée : salades à la fin des entrées (page 2),
+    # couscous à la fin des plats (page 3). Aucun changement sur le site.
+    salads = [b for b in flows["plats"] if re.search(r'class="panel__title">Salades<', b)]
+    if len(salads) != 1:
+        raise SystemExit("Le panneau Salades doit exister exactement une fois")
+    flows["plats"].remove(salads[0])
+    flows["entrees"].append(salads[0])
+    couscous = [b for b in flows["plats"] if re.search(r'class="panel__title">Couscous<', b)]
+    if len(couscous) != 1:
+        raise SystemExit("Le panneau Couscous doit exister exactement une fois")
+    flows["plats"].remove(couscous[0])
+    flows["plats"].append(couscous[0])
     # Les blocs insécables (MERGE) portent data-merge="1" dans la carte comme
     # dans le document de mesure : la CSS de la carte les reconnait ainsi.
     for sid, groups in MERGE.items():
