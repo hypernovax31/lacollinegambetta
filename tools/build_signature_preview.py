@@ -9,7 +9,4 @@ def preview_html(source):
 def preview_js(source):
  return source.replace("function hrefDe(f) { return 'assets/cover/' + f.fichier + '?v=' + VERSION; }", "function hrefDe(f) { if(f.id==='noel')return 'previews/medaillon-noel-signature.svg?v=6'; return 'assets/cover/' + f.fichier + '?v=' + VERSION; }")
 if __name__=='__main__':
- Path('previews').mkdir(exist_ok=True)
- Path('preview-signature-noel.html').write_text(preview_html(Path('index.html').read_text()))
- Path('previews/fetes-signature-test.js').write_text(preview_js(Path('assets/js/fetes-medaillon.js').read_text()))
- print('✓ Accueil copié à l’identique pour le test ; seul le médaillon Noël est substitué.')
+ print('Les anciennes pages de test ont été retirées ; aucune page générée.')

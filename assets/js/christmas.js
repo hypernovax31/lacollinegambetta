@@ -25,7 +25,11 @@
   var capSelector='button, [role="button"], a.btn, a.button, a.bouton, a.contact-link, a.footer-link, a.footer-download, a.google-reviews-all, a.control-btn, a.nav-btn, a[class*="-btn"], a[class*="-button"]';
   function refreshCaps(){
     capFrame=0;
-    document.querySelectorAll(capSelector).forEach(function(button){
+    document.querySelectorAll(capSelector).forEach(function(control){
+      // Les commandes photo sont à l’intérieur d’une carte rembourrée :
+      // ancrer la neige sur son encadrement, pas 12px plus bas sur le bouton.
+      var button=control.matches('.food-card__toggle,.hh-line__toggle,.price-line__toggle,.beer-row__toggle')
+        ? control.parentElement : control;
       if(button.id==='xmas-sleigh' || button.closest('#xmas-gifts') || button.namespaceURI==='http://www.w3.org/2000/svg')return;
       if(button.querySelector(':scope > .xmas-button-snow'))return;
       if(getComputedStyle(button).position==='static')button.classList.add('xmas-snow-anchor');

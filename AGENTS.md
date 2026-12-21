@@ -134,3 +134,15 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 - Noël : les deux anciennes courbes blanches ondulées traversant les collines (`M520,1050…` et `M620,1080…`) sont supprimées à la demande du propriétaire. Préserver les collines dorées et les nouveaux amas sur l’arbre/couronne. Générateur et baseline mis à jour uniquement pour ce retrait ciblé. Cache médaillons `202612-snow-v6`.
 
 - Communication et publication : ne pas citer de sites tiers utilisés comme références visuelles dans le site, les aperçus ou la documentation. Conserver les références de travail hors du dépôt publié. Cette règle ne dispense pas de respecter les licences et attributions obligatoires des dépendances réellement utilisées.
+
+- Ordre des boutons de contact : téléphone avant Instagram, sur la couverture et dans les pieds de page des cinq pages. Conserver les liens, icônes et libellés ; ne pas rétablir l’ancien ordre lors de la génération.
+
+## Cartes photo et neige : ancrage / navigation
+- La neige des commandes `.food-card__toggle`, `.hh-line__toggle`, `.price-line__toggle`, `.beer-row__toggle` se fixe sur la **carte parente encadrée**, pas sur le bouton intérieur décalé par le padding. Aucun double amas intérieur/extérieur ; pas de changement des dimensions des cartes.
+- `LCGClosePhotoPanels()` ferme tiroirs et visionneuse avant de quitter la carte ou de changer de rubrique, remet les attributs ARIA et commandes « Tout voir » en phase, sans détruire ni recharger les images déjà chargées. Ne pas restaurer le focus dans une section qu’on masque.
+- `stopCoverMotion()` invalide aussi `__menuSwitchGen` et les deux RAF différées des photos ; les callbacks vérifient section active et menu visible. Empêcher un défilement vers un élément masqué après retour à l’accueil.
+- Tests : `node tools/check_drink_navigation.cjs` (DOM réel, 3 cycles, conservation des nœuds images, neige sur cadre, annulation de scroll) et tests Noël/i18n. Cache Noël `202612-button-snow-v5`. Ces tests DOM ne remplacent pas la vérification visuelle sur téléphone.
+
+## Aperçus des rubans thématiques
+- Ruban retenu comme direction graphique ; galerie `preview-rubans.html`, accueil de test `preview-rubans-canvas.html`, SVG dans `previews/rubans/`. Générateur `tools/build_ribbon_gallery.py` : 15 palettes et libellés, Noël « JOYEUX NOËL », sans modification de la disposition du site. Les rubans sont encore dans les aperçus, pas dans les médaillons publics. Préparer les traductions avant intégration publique.
+- Les anciennes pages `preview-noel-original.html`, `preview-signature-noel.html`, `preview-signature-oktoberfest.html` sont supprimées à la demande du propriétaire. Ne pas les régénérer. Les dessins de travail sont conservés.

@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-<meta name="robots" content="noindex,nofollow">
-<script data-signature-preview>var u=new URL(location.href);u.searchParams.set("fete","noel");history.replaceState(null,"",u);</script>
+<head><meta name="robots" content="noindex,nofollow"><script>var u=new URL(location.href);u.searchParams.set("fete","noel");history.replaceState(null,"",u);</script>
 <meta charset="UTF-8">
 <meta name="theme-color" content="#24102e">
 <meta name="color-scheme" content="dark light">
@@ -11085,7 +11083,7 @@ html:not(.carte-doc) .lightbox--food-wide .lightbox__img {
 <link rel="stylesheet" href="assets/css/google-reviews.css?v=2026100810">
 <script src="assets/js/i18n-common.js?v=20261104-all-titles" defer></script>
 <script src="assets/js/i18n.js?v=20261104-best-recent" defer></script>
-<script src="previews/fetes-signature-test.js?v=2"></script>
+<script src="previews/fetes-options-test.js?v=1"></script>
 <script src="assets/js/halloween.js?v=20261101-big-leaves" defer></script>
 <link rel="stylesheet" href="assets/css/cover-medallion-size.css?v=4">
 <link rel="stylesheet" href="assets/css/epiphanie.css?v=2">
@@ -14206,5 +14204,10 @@ else sizeCoverMedallion();
 
   <script src="assets/js/itineraire.js?v=20261104-ratp-gps"></script>
 <script src="assets/js/map-links.js"></script>
-</body>
+<script>
+if(new URLSearchParams(location.search).get('option')==='bouton'){
+ var b=document.querySelector('#cover-section .cover-action');
+ if(b){b.innerHTML='<span style="display:flex;flex-direction:column;align-items:center;line-height:1.25"><span>Menu &amp; Carte</span><span style="font:10px/1.3 Georgia,serif;letter-spacing:1.3px;text-transform:none;color:inherit">✧ Noël à La Colline ✧</span></span>';}
+}
+</script></body>
 </html>
