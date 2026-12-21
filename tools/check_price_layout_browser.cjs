@@ -27,6 +27,17 @@ const engine=require('@sparticuz/chromium'),{chromium}=require('playwright-core'
        if(name){const nr=name.getBoundingClientRect();if(Math.min(nr.right,r.right)-Math.max(nr.left,r.left)>1 && Math.min(nr.bottom,r.bottom)-Math.max(nr.top,r.top)>1)failures.push('prix sur le nom : '+card.textContent.trim().slice(0,50));}
        rects.push(r);
       }
+     }
+     for(const list of document.querySelectorAll('#'+section+' .price-list, #'+section+' .hh-list')){
+      const cards=[...list.querySelectorAll(selector)].filter(c=>c.getBoundingClientRect().width);
+      const heights=cards.map(c=>c.getBoundingClientRect().height);
+      if(heights.length && Math.max(...heights)-Math.min(...heights)>1)failures.push('hauteurs différentes dans la rubrique');
+      for(const card of cards){
+       const r=card.getBoundingClientRect(), parent=card.parentElement;
+       const frame=(getComputedStyle(parent).display==='contents'?list:parent).getBoundingClientRect();
+       const other=cards.some(c=>c!==card && Math.abs(c.getBoundingClientRect().top-r.top)<1);
+       if(!other && getComputedStyle(list).gridTemplateColumns.split(' ').length<2 && Math.abs(r.width-frame.width)>2)failures.push('carte seule trop étroite');
+      }
      }return failures;
     },section);
     assert.deepEqual(failures,[],width+'×'+height+' '+section);

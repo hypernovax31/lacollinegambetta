@@ -152,3 +152,9 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 - Dans `#cocktails .duo-grid`, ne pas rediviser `.hh-list--cols` en deux : chaque panneau occupe déjà une demi-page. Listes et colonnes internes empilées, pour éviter quatre cartes trop étroites en paysage/PC.
 - Test géométrique Chromium : `tools/check_price_layout_browser.cjs`, largeurs 320,390,844,932,1440, contrôle de chaque prix dans son cadre, absence de chevauchement tarifs/nom et retour accueil. Captures hors Git dans `.cache/price-layout/`.
 - Chromium utilisable ici via `@sparticuz/chromium@133.0.0` et `playwright-core` avec `AWS_EXECUTION_ENV=AWS_Lambda_nodejs20.x` défini avant chargement (bibliothèques du paquet). Tests validés Chromium ; Safari iOS réel reste à contrôler.
+
+## Largeur et hauteur des cartes boissons/cocktails
+- Les `.price-line` et `.hh-line` remplissent 100 % de leur colonne (border-box), sans modifier les marges des panneaux ni les colonnes de prix.
+- `assets/js/card-layout.js` harmonise les hauteurs par `.price-list` / `.hh-list`, sur le maximum naturel de la rubrique. Recalcul à la navigation, au redimensionnement, à la traduction et au chargement des polices. Les photos ouvertes ne déterminent pas la hauteur commune.
+- Les hauteurs fixes universelles sont interdites : chaque rubrique garde son propre maximum, recalculé en paysage/portrait. Le supplément sans photo suit aussi la hauteur de sa rubrique.
+- Le test navigateur `tools/check_price_layout_browser.cjs` vérifie aussi l'égalité des hauteurs et la pleine largeur des cartes dans les listes à une colonne, sur cinq formats. Le recalcul différé utilise setTimeout pour ne pas dépendre de la boucle d'animation du défilement.

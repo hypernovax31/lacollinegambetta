@@ -9602,6 +9602,21 @@ html:not(.carte-doc) #interior-menu #cocktails .duo-grid .hh-head--ghost {
   display:none !important;
 }
 
+/* Cartes : pleine largeur de leur colonne, hauteur commune par rubrique. */
+html:not(.carte-doc) #boissons .price-line,
+html:not(.carte-doc) #cocktails .hh-line {
+  width:100% !important;
+  max-width:none !important;
+  box-sizing:border-box;
+  justify-self:stretch;
+}
+html:not(.carte-doc) .price-line__toggle,
+html:not(.carte-doc) .hh-line__toggle {
+  min-height:var(--lcg-rubric-height, 0px);
+  box-sizing:border-box;
+  align-content:start;
+}
+
 /* Vins : le producteur devient la seconde ligne de l'appellation ; les
    colonnes de contenances restent à droite et la table garde son repli. */
 html:not(.carte-doc) #vins .wine-name {
@@ -11879,6 +11894,7 @@ function showMenuSection(sectionId, btnElement, targetId) {
   document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
   const targetSection = document.getElementById(sectionId);
   targetSection.classList.add('active');
+  if (window.LCGSyncCardLayout) window.LCGSyncCardLayout();
   btnElement.classList.add('active');
   centerMenuNavButton(btnElement);
   syncMenuNavHints();
@@ -14239,5 +14255,6 @@ else sizeCoverMedallion();
 
   <script src="assets/js/itineraire.js?v=20261104-ratp-gps"></script>
 <script src="assets/js/map-links.js"></script>
+<script src="assets/js/card-layout.js?v=20261012-1"></script>
 </body>
 </html>
