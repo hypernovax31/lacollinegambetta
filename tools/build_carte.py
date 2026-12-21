@@ -569,28 +569,18 @@ def extract_cover(src: str) -> str:
             a = node.find('<a', a + 1)
         else:
             break
-    inner_start = node.find('<svg class="relief-inner-svg"')
-    if inner_start < 0:
-        raise SystemExit("cover inner medallion missing")
-    # Suppression de la pastille « ● Ouvert » (statut dynamique du site).
+    # Conserver le SVG original du site. Aucun script de fête n'est chargé
+    # dans carte.html ; retirer aussi la couronne décorative présente au repos.
+    node = re.sub(r'<img\b[^>]*class="epiphany-crown[^>]*>', '', node)
     while True:
         p = node.find('<div class="cover-hours__status')
         if p < 0:
             break
         _, rest = take_element(node[p:], "div")
         node = node[:p] + rest
-    inner_end = node.find("</svg>", inner_start)
-    if inner_end < 0:
-        raise SystemExit("cover inner medallion unclosed")
-    inner_end += len("</svg>")
-    facade = (
-        '<svg class="relief-inner-svg" viewBox="0 0 280 280" '
-        'xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
-        '<image href="Logo_LaColline_Gambetta.png" x="-69" y="-16" width="418" height="312" '
-        'preserveAspectRatio="none"/>'
-        "</svg>"
-    )
-    return node[:inner_start] + facade + node[inner_end:]
+    node = re.sub(r'<script\b[^>]*>.*?</script>', '', node, flags=re.S)
+    return node
+
 
 
 HEADER = """<header class="print-page__header">
@@ -2161,6 +2151,43 @@ def compose_css(src: str) -> tuple[str, dict]:
 
 {CARD_OVERRIDES.replace('@@OFFRE_H@@', f'{OFFRE_H:g}')}
 """
+    full += """
+/* Accompagnements papier : beige clair et contraste violet royal. */
+html.carte-doc #print-document .carte-flow[data-sec="plats"] .panel--accent {
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+html.carte-doc #print-document .carte-flow[data-sec="plats"] .accent-band {
+  background:#f6efdf !important;
+  border:6px solid #432155 !important;
+  color:#321340 !important;
+  box-shadow:none !important;
+}
+html.carte-doc #print-document .carte-flow[data-sec="plats"] .panel--accent * {
+  color:#321340 !important;
+  opacity:1 !important;
+}
+html.carte-doc #print-document .carte-flow[data-sec="plats"] .accent-band__title {
+  font-size:1.25rem !important;
+}
+html.carte-doc #print-document .carte-flow[data-sec="plats"] .accent-band p {
+  font-size:1.05rem !important;
+}
+html.carte-doc #print-document .carte-flow[data-sec="plats"] .accent-band__sauce {
+  font-size:1rem !important;
+}
+html.carte-doc #print-document .carte-flow[data-sec="plats"] .accent-band__motif {
+  filter:brightness(0) !important;
+  opacity:.55 !important;
+}
+html.carte-doc #print-document .print-page--cover .medallion-photo--web {
+  display:block !important;
+}
+html.carte-doc #print-document .print-page--cover .medallion-photo--print {
+  display:none !important;
+}
+"""
     return full, stats
 
 
@@ -2884,7 +2911,12 @@ def main() -> None:
     if len(couscous) != 1:
         raise SystemExit("Le panneau Couscous doit exister exactement une fois")
     flows["plats"].remove(couscous[0])
-    flows["plats"].append(couscous[0])
+    # Le bandeau accompagnements ferme impérativement la page, après le couscous.
+    sides = [b for b in flows["plats"] if 'panel--accent' in b]
+    if len(sides) != 1:
+        raise SystemExit("Le bandeau accompagnements doit exister exactement une fois")
+    flows["plats"].remove(sides[0])
+    flows["plats"].extend([couscous[0], sides[0]])
     # Les blocs insécables (MERGE) portent data-merge="1" dans la carte comme
     # dans le document de mesure : la CSS de la carte les reconnait ainsi.
     for sid, groups in MERGE.items():

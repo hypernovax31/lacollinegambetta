@@ -22,10 +22,17 @@ for price in ['3,00','3,50','4,00','5,00','5,50','6,50','7,50']:
 assert not re.search(r'\d+\.\d{2}',text)
 if a.generated:
     generated=fitz.open(a.generated)
-    for i in [1,2,4]:
+    for i in range(9):
+        if i == 7: continue
         assert doc[i].get_pixmap().samples==generated[i].get_pixmap().samples,f'Page {i+1} publiée différente du rendu vérifié'
 if a.reference:
     reference=fitz.open(a.reference)
-    for i in [0,3,5,6,8]:
-        assert doc[i].get_pixmap().samples==reference[i].get_pixmap().samples,f'Page approuvée {i+1} modifiée'
+    assert doc[7].get_pixmap().samples==reference[7].get_pixmap().samples,'Page crêpes approuvée modifiée'
 print('✓ PDF final : neuf pages A4 non vides, sept prix crêpes avec virgule, comparaisons visuelles demandées validées')
+
+for i,page in enumerate(doc):
+    assert len(page.get_text().strip())>100,f'Page {i+1} non vectorielle / texte absent'
+    assert page.get_fonts(), f'Page {i+1} : fontes absentes'
+assert doc[2].get_text().casefold().index('couscous') < doc[2].get_text().casefold().index('assiette de frites')
+assert '22,90' in doc[2].get_text()
+print('✓ Textes sélectionnables et fontes embarquées sur les neuf pages ; frites après couscous')

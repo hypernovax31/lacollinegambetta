@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
-"""Publie les pages corrigées 2/3/5 sans refaire les autres pages approuvées.
+"""PDF A4 haute définition : textes et dessins vectoriels, crêpes approuvées conservées.
 
-Préparation : python3 tools/build_carte.py, puis
-node tools/build_carte_pdf.mjs --out .cache/pdf-download/generated.pdf
+npm run build:download : composition, rendu vectoriel, contrôles et assemblage.
 Dépendances : pip install -r tools/requirements-pdf.txt
-La source par défaut est le PDF publié : la page crêpes reste inchangée,
-sauf ses séparateurs décimaux. --source permet une référence explicite.
+La page crêpes est reprise du PDF publié, sans perdre sa mise en page.
 """
 from pathlib import Path
 import argparse
@@ -57,14 +55,24 @@ def main():
     if args.build:
         args.generated.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(['python3', str(ROOT/'tools/build_carte.py')], cwd=ROOT, check=True)
-        subprocess.run(['node', str(ROOT/'tools/build_carte_pdf.mjs'), '--out', str(args.generated)], cwd=ROOT, check=True)
+        vector_dir = args.generated.parent/'vector-pages'
+        subprocess.run(['node', str(ROOT/'tools/render_carte_vector.mjs'), str(vector_dir)], cwd=ROOT, check=True)
+        vector = fitz.open()
+        for number in range(1, 10):
+            sheet = fitz.open(vector_dir/f'page-{number}.pdf')
+            assert len(sheet) == 1, 'Une seule feuille par capture vectorielle'
+            page = vector.new_page(width=595.276, height=841.89)
+            page.show_pdf_page(page.rect, sheet, clip=fitz.Rect(0, 0, 595.276, 841.89))
+            sheet.close()
+        vector.save(args.generated, garbage=4, deflate=True)
+        vector.close()
         subprocess.run(['node', str(ROOT/'tools/check_download_pdf.cjs')], cwd=ROOT, check=True)
     baseline, generated = fitz.open(args.source), fitz.open(args.generated)
     assert len(baseline) == len(generated) == 9, 'La carte doit conserver ses neuf pages'
     changed = commas(baseline[7])
     out = fitz.open()
     for i in range(9):
-        doc = generated if i in [1, 2, 4] else baseline
+        doc = baseline if i == 7 else generated
         out.insert_pdf(doc, from_page=i, to_page=i)
     out.set_metadata({'title':'La Colline Gambetta — Menu & Carte', 'author':'La Colline Gambetta'})
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -77,7 +85,7 @@ def main():
     temporary.replace(args.out)
     if args.build and args.out.resolve() == (ROOT/'Carte_LaCollineGambetta.pdf').resolve():
         subprocess.run(['python3', str(ROOT/'tools/check_download_pdf.py'), '--generated', str(args.generated)], cwd=ROOT, check=True)
-    print(f'✓ {args.out.name} : 9 pages, pages 2/3/5 actualisées, {changed} points remplacés par des virgules sur la page crêpes')
+    print(f'✓ {args.out.name} : 9 pages, textes vectoriels et médaillon original, bandeau après couscous, {changed} points remplacés par des virgules sur la page crêpes')
 
 
 if __name__ == '__main__':

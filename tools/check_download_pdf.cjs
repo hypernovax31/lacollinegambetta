@@ -23,3 +23,11 @@ const drinks=[...print.querySelectorAll('#carte-p5 .price-line')].map(name);
 assert.equal(drinks.indexOf('Supplément Sirop'),drinks.indexOf('Sirop à l’eau')+1);
 assert(p3.textContent.includes('vendredi et samedi (midi et soir)'));
 console.log('✓ PDF : 9 pages ; salades fin p2 ; six couscous fin p3 ; plats/descriptions/prix conformes au site ; sirops dans le bon ordre');
+
+const flow=p3.querySelector('.tab-flow');
+assert(flow.lastElementChild.matches('.panel--accent'),'Le bandeau frites doit fermer la page 3');
+assert.equal(flow.lastElementChild.previousElementSibling.querySelector('.panel__title').textContent,'Couscous');
+const cover=print.querySelector('#carte-p1');
+assert(cover.querySelector('#medallion-web').getAttribute('href').startsWith('assets/cover/medaillon-logo-noir-brillant.svg'));
+assert(!cover.querySelector('.epiphany-crown,script'),'Aucun thème de fête sur la couverture');
+console.log('✓ Médaillon original sans thème ; bandeau frites dernier bloc après couscous');
