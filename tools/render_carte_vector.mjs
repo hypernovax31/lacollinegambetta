@@ -36,6 +36,16 @@ try{
  html.carte-doc #print-document {width:1180px!important;margin:0!important;padding:0!important;display:block!important}
  html.carte-doc .print-page-frame {margin:0!important;width:210mm!important;height:297mm!important;box-shadow:none!important}
  `});
+ // Relief imprimé sans alpha ni flou : dégradé opaque très clair vers blanc.
+ // Aucun masque de transparence susceptible de devenir un rectangle gris.
+ await page.evaluate(()=>{
+  document.querySelectorAll('.print-page:not(.print-page--cover) :is(.panel:not(.panel--accent),.food-card,.fmb-card,.fmb-choice)').forEach((card,i)=>{
+   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+   svg.classList.add('pdf-card-relief');svg.setAttribute('viewBox','0 0 100 5');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
+   svg.innerHTML=`<defs><linearGradient id="cardRelief${i}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#eeeaf0"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs><path d="M0 0H100Q100 5 96 5H4Q0 5 0 0Z" style="fill:url(#cardRelief${i});stroke:none"/>`;
+   card.appendChild(svg);
+  });
+ });
  const frames=page.locator('.print-page-frame'),count=await frames.count();
  if(count!==9)throw new Error('Neuf pages attendues');
  for(let i=0;i<count;i++){
@@ -50,6 +60,19 @@ try{
    if(f.bottom>z.bottom+2||f.right>z.right+2)return 'Contenu hors cadre';
    return '';
   });
+  if(i!==0){
+   const defects=await frames.nth(i).evaluate(el=>{
+    const result=[];
+    const sheet=el.querySelector('.print-page');
+    if(getComputedStyle(sheet).backgroundColor!=='rgb(255, 255, 255)')result.push('papier non blanc');
+    for(const n of sheet.querySelectorAll('*')){
+     const s=getComputedStyle(n);
+     if(s.boxShadow!=='none'||/blur|drop-shadow/.test(s.filter))result.push(n.className+' : effet flou');
+    }
+    return result;
+   });
+   if(defects.length)throw new Error(defects.join(';'));
+  }
   if(i===2){
    const band=await frames.nth(i).locator('.accent-band').evaluate(e=>{
     const s=getComputedStyle(e),title=e.querySelector('strong');

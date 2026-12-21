@@ -198,3 +198,15 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 - Page 3 : Plats, Burgers, Pâtes, Couscous, puis **bandeau Assiette de frites en dernier**, en bas de page. La présence du bandeau après le couscous est vérifiée dans le DOM et le texte du PDF.
 - Bandeau PDF uniquement : `.accent-band` fond beige #f6efdf, contour 6px de composition #432155, tous les textes #321340, opacité 1 ; motif assombri. Contraste mesuré 14,1:1. Titre/notes un peu renforcés pour la lecture. Ne pas seulement recolorer `.panel--accent` : le fond visible appartient à son enfant `.accent-band`.
 - Contrôles : pipeline `npm run build:download`, test DOM/site `check_download_pdf.cjs`, contrôle Python des neuf pages A4 et des fontes/textes, preuve au pixel de la page crêpes avec `--reference`, vérification des couleurs/bordure/contraste et du cadrage à chaque capture. Visuel de couverture et page 3 contrôlé avant livraison.
+
+## Bouton MENU & CARTE du PDF : doré brillant vectoriel
+- Le fond de `.cover-action` dans le PDF est un SVG natif `.pdf-menu-gold` injecté par extract_cover : dégradé #d4a634 / #faf5d6 / #e7dfb4 / #b2821b inspiré des pastilles Classique/Gourmande, reflet blanc translucide. Pas de bitmap, pas de box-shadow CSS rasterisée sur ce bouton.
+- Le SVG est absolu derrière le texte, sans modifier la taille ni le lien. Neutraliser le stroke hérité des icônes sur ses chemins pour éviter une ligne traversant le libellé. La page d'accueil web et la page crêpes restent inchangées.
+- Pipeline vectorielle et check_download_pdf.cjs vérifient les deux dégradés et la destination du lien ; contrôle visuel du bouton dans le PDF.
+
+## Ombres du PDF : papier blanc et relief sans masque gris
+- Sur les pages de contenu du PDF : fond blanc #fff ; panneaux blancs, couleurs internes des formules conservées. Aucun changement sur le site.
+- Désactiver `box-shadow`, `text-shadow` et les filtres flous des encarts, pastilles et icônes : certains lecteurs mobiles affichent leurs masques de transparence comme des cadres gris. Conserver le traitement de couverture et la page crêpes approuvée.
+- Relief très discret via `.pdf-card-relief` : SVG natif de 5px de composition sous le bord inférieur des panneaux/cartes, dégradé **opaque** #eeeaf0 vers #fff, sans filtre, alpha ni masque. Position absolue : aucune modification de la pagination ou des dimensions.
+- Le rendu contrôle la blancheur du papier, l'absence de box-shadow/blur/drop-shadow sur chaque page générée, le cadrage et les données. Page Formules contrôlée visuellement après rendu final ; la marge de papier des huit pages de contenu est vérifiée blanche au pixel.
+- L'envoi inclut aussi le fond doré/reflet vectoriel du bouton de couverture préparé à la demande précédente.

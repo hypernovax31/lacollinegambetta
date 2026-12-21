@@ -31,3 +31,8 @@ const cover=print.querySelector('#carte-p1');
 assert(cover.querySelector('#medallion-web').getAttribute('href').startsWith('assets/cover/medaillon-logo-noir-brillant.svg'));
 assert(!cover.querySelector('.epiphany-crown,script'),'Aucun thème de fête sur la couverture');
 console.log('✓ Médaillon original sans thème ; bandeau frites dernier bloc après couscous');
+
+assert(cover.querySelector('.cover-action > svg.pdf-menu-gold linearGradient#pdfMenuGold'));
+assert(cover.querySelector('.cover-action > svg.pdf-menu-gold linearGradient#pdfMenuShine'));
+assert.equal(cover.querySelector('.cover-action').getAttribute('href'),'https://lacollinegambetta.com/#menu-nav-anchor');
+console.log('✓ Bouton de couverture : fond or et reflet vectoriels, lien conservé');

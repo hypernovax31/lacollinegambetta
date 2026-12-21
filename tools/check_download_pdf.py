@@ -36,3 +36,6 @@ for i,page in enumerate(doc):
 assert doc[2].get_text().casefold().index('couscous') < doc[2].get_text().casefold().index('assiette de frites')
 assert '22,90' in doc[2].get_text()
 print('✓ Textes sélectionnables et fontes embarquées sur les neuf pages ; frites après couscous')
+for page in list(doc)[1:]:
+    assert page.get_pixmap().pixel(29,450)==(255,255,255), 'Le papier doit rester blanc'
+print('✓ Papier blanc vérifié sur les huit pages de contenu')

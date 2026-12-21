@@ -579,6 +579,17 @@ def extract_cover(src: str) -> str:
         _, rest = take_element(node[p:], "div")
         node = node[:p] + rest
     node = re.sub(r'<script\b[^>]*>.*?</script>', '', node, flags=re.S)
+    # Fond métallique vectoriel, mêmes teintes que les pastilles crêpes.
+    gold = '''<svg class="pdf-menu-gold" viewBox="0 0 360 64" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="pdfMenuGold" x1="0" y1="0" x2="1" y2=".58"><stop stop-color="#d4a634"/><stop offset=".35" stop-color="#faf5d6"/><stop offset=".64" stop-color="#e7dfb4"/><stop offset="1" stop-color="#b2821b"/></linearGradient>
+<linearGradient id="pdfMenuShine" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".52"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<rect x="1" y="1" width="358" height="62" rx="31" fill="url(#pdfMenuGold)" stroke="#ba902c" stroke-width="1.5"/>
+<path d="M32 2 H328 A30 30 0 0 1 357 26 Q180 45 3 26 A30 30 0 0 1 32 2Z" fill="url(#pdfMenuShine)"/>
+<path d="M32 3 H328" fill="none" stroke="#fff7d7" stroke-width="1" opacity=".8"/>
+</svg>'''
+    node = re.sub(r'(<a\b[^>]*class="contact-link cover-action"[^>]*>)', lambda m: m[1] + gold, node, count=1)
     return node
 
 
@@ -2181,11 +2192,67 @@ html.carte-doc #print-document .carte-flow[data-sec="plats"] .accent-band__motif
   filter:brightness(0) !important;
   opacity:.55 !important;
 }
+/* Métal et reflet en SVG natif : ni bitmap ni ombre CSS rasterisée. */
+html.carte-doc #print-document .print-page--cover a.contact-link.cover-action {
+  background:none !important;
+  background-image:none !important;
+  border-color:transparent !important;
+  box-shadow:none !important;
+  isolation:isolate;
+}
+html.carte-doc #print-document .print-page--cover .cover-action > .pdf-menu-gold {
+  display:block !important;
+  position:absolute !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:none !important;
+  margin:0 !important;
+  padding:0 !important;
+  z-index:-1;
+  pointer-events:none;
+}
+html.carte-doc #print-document .print-page--cover .pdf-menu-gold path {
+  stroke:none !important;
+}
+html.carte-doc #print-document .print-page--cover .pdf-menu-gold rect {
+  stroke:#ba902c !important;
+}
 html.carte-doc #print-document .print-page--cover .medallion-photo--web {
   display:block !important;
 }
 html.carte-doc #print-document .print-page--cover .medallion-photo--print {
   display:none !important;
+}
+"""
+    full += """
+/* Papier blanc ; aucune ombre floue/transparente rasterisée (certains lecteurs
+   PDF mobiles affichent ses masques comme des rectangles gris). */
+html.carte-doc #print-document .print-page:not(.print-page--cover) {
+  background:#fff !important;
+}
+html.carte-doc #print-document .print-page:not(.print-page--cover) * {
+  box-shadow:none !important;
+  text-shadow:none !important;
+  filter:none !important;
+}
+html.carte-doc #print-document .print-page:not(.print-page--cover) .panel:not(.panel--accent) {
+  background:#fff !important;
+}
+html.carte-doc #print-document .print-page:not(.print-page--cover) :is(.panel,.food-card,.fmb-card,.fmb-choice) {
+  position:relative;
+  overflow:visible !important;
+}
+html.carte-doc #print-document .pdf-card-relief {
+  display:block !important;
+  position:absolute !important;
+  left:6px !important;
+  top:100% !important;
+  width:calc(100% - 12px) !important;
+  height:5px !important;
+  margin:0 !important;
+  padding:0 !important;
+  pointer-events:none;
 }
 """
     return full, stats
