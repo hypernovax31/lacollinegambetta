@@ -8,6 +8,7 @@ La page crêpes est reprise du PDF publié, sans perdre sa mise en page.
 from pathlib import Path
 import argparse
 import io
+import json
 import re
 import subprocess
 import pymupdf as fitz
@@ -64,6 +65,11 @@ def main():
             page = vector.new_page(width=595.276, height=841.89)
             page.show_pdf_page(page.rect, sheet, clip=fitz.Rect(0, 0, 595.276, 841.89))
             sheet.close()
+        # show_pdf_page conserve les dessins mais pas les annotations :
+        # rétablir explicitement le lien invisible sur la surface du bouton.
+        link = json.loads((vector_dir/'cover-link.json').read_text())
+        assert link['uri'] == 'https://lacollinegambetta.com/#menu-nav-anchor'
+        vector[0].insert_link({'kind':fitz.LINK_URI, 'from':fitz.Rect(link['rect']), 'uri':link['uri']})
         vector.save(args.generated, garbage=4, deflate=True)
         vector.close()
         subprocess.run(['node', str(ROOT/'tools/check_download_pdf.cjs')], cwd=ROOT, check=True)

@@ -39,3 +39,9 @@ print('✓ Textes sélectionnables et fontes embarquées sur les neuf pages ; fr
 for page in list(doc)[1:]:
     assert page.get_pixmap().pixel(29,450)==(255,255,255), 'Le papier doit rester blanc'
 print('✓ Papier blanc vérifié sur les huit pages de contenu')
+
+links=[link for link in doc[0].get_links() if link.get('uri')=='https://lacollinegambetta.com/#menu-nav-anchor']
+assert len(links)==1, 'Un lien invisible doit couvrir le bouton Menu & Carte'
+assert 'MENU' in doc[0].get_text(clip=links[0]['from']).upper(), 'Lien mal positionné'
+assert 'https://lacollinegambetta.com' not in doc[0].get_text(), 'URL ne doit pas être imprimée'
+print('✓ Lien PDF invisible réellement présent et positionné sur le bouton Menu & Carte')

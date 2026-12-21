@@ -1,6 +1,6 @@
 /** Rendu vectoriel : textes/fontes/SVG conservés, pas d'image pleine page. */
 import {createServer} from 'node:http';
-import {readFileSync,existsSync,mkdirSync} from 'node:fs';
+import {readFileSync,existsSync,mkdirSync,writeFileSync} from 'node:fs';
 import {resolve,extname,join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {chromium} from 'playwright';
@@ -60,6 +60,13 @@ try{
    if(f.bottom>z.bottom+2||f.right>z.right+2)return 'Contenu hors cadre';
    return '';
   });
+  if(i===0){
+   const link=await frames.nth(i).locator('a.cover-action').evaluate(el=>{
+    const r=el.getBoundingClientRect();
+    return {rect:[r.left*.75,r.top*.75,r.right*.75,r.bottom*.75],uri:el.href};
+   });
+   writeFileSync(join(out,'cover-link.json'),JSON.stringify(link));
+  }
   if(i!==0){
    const defects=await frames.nth(i).evaluate(el=>{
     const result=[];

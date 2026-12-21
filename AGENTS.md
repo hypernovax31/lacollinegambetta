@@ -210,3 +210,8 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 - Relief très discret via `.pdf-card-relief` : SVG natif de 5px de composition sous le bord inférieur des panneaux/cartes, dégradé **opaque** #eeeaf0 vers #fff, sans filtre, alpha ni masque. Position absolue : aucune modification de la pagination ou des dimensions.
 - Le rendu contrôle la blancheur du papier, l'absence de box-shadow/blur/drop-shadow sur chaque page générée, le cadrage et les données. Page Formules contrôlée visuellement après rendu final ; la marge de papier des huit pages de contenu est vérifiée blanche au pixel.
 - L'envoi inclut aussi le fond doré/reflet vectoriel du bouton de couverture préparé à la demande précédente.
+
+## Reflet métallique renforcé et lien PDF vérifié
+- Bouton PDF MENU & CARTE : doré plus contrasté, deux bandes lumineuses diagonales, reflet clair sur le haut et liseré métallique. Dégradés SVG opaques (sans masque alpha ni ombre floue), texte violet lisible, dimensions inchangées.
+- Attention : `show_pdf_page` préserve le dessin mais perd les annotations de lien. `render_carte_vector.mjs` relève le rectangle réel du bouton et sa destination dans cover-link.json ; update_download_pdf.py réinsère explicitement une annotation URI invisible dans le PDF assemblé. Aucune URL imprimée sur le bouton.
+- check_download_pdf.py vérifie le lien dans le PDF final (une seule annotation vers https://lacollinegambetta.com/#menu-nav-anchor, rectangle contenant MENU), pas uniquement dans le HTML.
