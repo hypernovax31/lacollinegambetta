@@ -36,3 +36,11 @@ assert(cover.querySelector('.cover-action > svg.pdf-menu-gold linearGradient#pdf
 assert(cover.querySelector('.cover-action > svg.pdf-menu-gold linearGradient#pdfMenuShine'));
 assert.equal(cover.querySelector('.cover-action').getAttribute('href'),'https://lacollinegambetta.com/index.html#menu-nav-anchor');
 console.log('✓ Bouton de couverture : fond or et reflet vectoriels, lien conservé');
+const gold=cover.querySelector('#pdfMenuGold');
+assert.deepEqual([...gold.querySelectorAll('stop')].map(s=>[s.getAttribute('offset')||'0',s.getAttribute('stop-color')]),[['0','#d4a634'],['.35','#faf5d6'],['.64','#e7dfb4'],['1','#b2821b']]);
+assert(site.querySelector('style') || site.querySelector('link'));
+assert(fs.readFileSync('index.html','utf8').includes('linear-gradient(120deg,#d4a634,#faf5d6 35%,#e7dfb4 64%,#b2821b)'),'Le dégradé de référence du site a changé : resynchroniser le PDF');
+assert.equal(gold.getAttribute('gradientUnits'),'userSpaceOnUse');
+assert.equal(gold.getAttribute('x1'),'31.143594');
+assert.equal(gold.getAttribute('y2'),'117.942286');
+console.log('✓ Dégradé PDF synchronisé avec les quatre couleurs, positions et angle des boutons crêpes du site');

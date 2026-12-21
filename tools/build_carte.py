@@ -582,15 +582,14 @@ def extract_cover(src: str) -> str:
     # Fond métallique vectoriel, mêmes teintes que les pastilles crêpes.
     gold = '''<svg class="pdf-menu-gold" viewBox="0 0 360 64" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
-<linearGradient id="pdfMenuGold" x1="0" y1="0" x2="1" y2=".55">
-<stop stop-color="#d5aa42"/><stop offset=".12" stop-color="#e4c56e"/>
-<stop offset=".30" stop-color="#f3f3df"/><stop offset=".47" stop-color="#e8e6bf"/>
-<stop offset=".66" stop-color="#dbcf91"/><stop offset=".83" stop-color="#c7a447"/>
-<stop offset="1" stop-color="#a77b20"/>
+<!-- Équivalent SVG exact du CSS crêpes : linear-gradient(120deg,
+ #d4a634 0%, #faf5d6 35%, #e7dfb4 64%, #b2821b 100%).
+ Coordonnées userSpaceOnUse calculées pour 360 × 64, angle CSS 120°. -->
+<linearGradient id="pdfMenuGold" gradientUnits="userSpaceOnUse" x1="31.143594" y1="-53.942286" x2="328.856406" y2="117.942286">
+<stop stop-color="#d4a634"/><stop offset=".35" stop-color="#faf5d6"/>
+<stop offset=".64" stop-color="#e7dfb4"/><stop offset="1" stop-color="#b2821b"/>
 </linearGradient>
-<linearGradient id="pdfMenuShine" x1="0" y1="0" x2="1" y2=".55">
-<stop stop-color="#d5aa42"/><stop offset=".30" stop-color="#f3f3df"/><stop offset="1" stop-color="#a77b20"/>
-</linearGradient>
+<linearGradient id="pdfMenuShine" href="#pdfMenuGold"/>
 <linearGradient id="pdfMenuRim" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d9ca92"/><stop offset="1" stop-color="#ab8737"/></linearGradient>
 </defs>
 <rect x="1" y="1" width="358" height="62" rx="31" fill="url(#pdfMenuGold)" stroke="#ba902c" stroke-width="1.5"/>

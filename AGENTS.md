@@ -218,3 +218,6 @@ Cette consigne concerne les interventions sur le dépôt : elle ne constitue pas
 
 ### Correction couleur du bouton PDF (référence photo utilisateur)
 Le dégradé doux doré/crème remplace désormais les bandes de reflet et la calotte brillante : or clair à gauche, crème lumineux vers le premier tiers, or plus soutenu à droite. Conserver les dimensions et le texte ✦ MENU & CARTE ✦. Cette consigne remplace le précédent reflet métallique renforcé. La destination invisible exacte est désormais https://lacollinegambetta.com/index.html#menu-nav-anchor ; contrôlée dans le PDF final. Aucun changement du site.
+
+### Synchronisation exacte du doré crêpes vers la couverture PDF
+Le fond de MENU & CARTE reprend maintenant la règle finale du site `html:not(.carte-doc) #crepes .crepe-formula-card__label` : `linear-gradient(120deg,#d4a634,#faf5d6 35%,#e7dfb4 64%,#b2821b)`. Ne plus approximer les couleurs depuis une photo. L'équivalent SVG utilise userSpaceOnUse, ligne (31.143594,-53.942286)→(328.856406,117.942286) pour le viewBox 360×64 : cela respecte l'angle CSS malgré la forme allongée. Test DOM des couleurs/positions et de la présence de la règle source. Lien invisible inchangé et contrôlé dans le PDF final. Le reflet est fixe, sans animation ; aucune modification du site ou de la page crêpes approuvée.
